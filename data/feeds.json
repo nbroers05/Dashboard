@@ -4,6 +4,12 @@
    "name": "NOS",
    "items": [
     {
+     "title": "Dieven verstoppen voor 10.000 euro aan gestolen boodschappen in vakantiehuisje",
+     "link": "https://nos.nl/l/2641472",
+     "time": "2026-11-29T01:06:56+01:00",
+     "img": "https://images.cdn.nos.nl/1/6/w/4/6/F/Mo5VGNeibm1ptaDSx9pP41w1AnF7ipXupRacXV2/3x72x1008x567-1008x567.jpg"
+    },
+    {
      "title": "Netanyahu wil premierschap delen met oppositieleider Eisenkot in 'eenheidsregering'",
      "link": "https://nos.nl/l/2641450",
      "time": "2026-11-28T21:56:50+01:00",
@@ -86,12 +92,6 @@
      "link": "https://nos.nl/l/2641390",
      "time": "2026-11-28T14:21:33+01:00",
      "img": "https://images.cdn.nos.nl/3/3/J/g/B/K/182x1WE33zPKjonyrecnkHZFkcd71rpJ88TgtEe/0x208x4000x2250-1024x576.webp"
-    },
-    {
-     "title": "Stroomvoorziening in VS komt weer op gang na dagenlang noodweer",
-     "link": "https://nos.nl/l/2641389",
-     "time": "2026-11-28T13:53:49+01:00",
-     "img": "https://images.cdn.nos.nl/6/D/k/N/b/y/BTy3iLFg6apNLCqKfZ1evh2AnEtmGsT753qkcEY/547x1064x1664x936-1024x576.webp"
     }
    ]
   },
@@ -99,13 +99,25 @@
    "name": "NOS Sport",
    "items": [
     {
+     "title": "Real Madrid thuis onderuit tegen Alavés, rood voor Bellingham na schwalbe",
+     "link": "https://nos.nl/l/2641463",
+     "time": "2026-11-28T23:18:17+01:00",
+     "img": "https://images.cdn.nos.nl/5/B/W/w/o/s/VvYBN6GvPJMvvyf7jRYNXToSAZJ3oXTMo5UEczZ/8x243x3984x2241-1024x576.webp"
+    },
+    {
+     "title": "Vermakelijk duel tussen Cambuur en Sparta levert geen winnaar op",
+     "link": "https://nos.nl/l/2641458",
+     "time": "2026-11-28T23:00:56+01:00",
+     "img": "https://images.cdn.nos.nl/8/F/V/E/x/q/kCxS7UuLiCt6WwF9BodQTQhmbwSQfCSGvSC9BQr/7x517x3200x1800-1024x576.webp"
+    },
+    {
      "title": "Problemen Red Bull nog niet opgelost, blijkt in Qatar: 'Krijgen balans niet op orde'",
      "link": "https://nos.nl/l/2641454",
      "time": "2026-11-28T22:30:32+01:00",
      "img": "https://images.cdn.nos.nl/4/C/1/W/m/F/Zn9U3xpbcvkWVyZRs9uYS4go9VUBGH24iiSmih9/532x355x3360x1890-1024x576.webp"
     },
     {
-     "title": "Van Gerwen en Zonneveld naar kwartfinales Players Championship Finals",
+     "title": "Van Gerwen, Zonneveld en Doets naar kwartfinales Players Championship Finals",
      "link": "https://nos.nl/l/2641453",
      "time": "2026-11-28T22:24:33+01:00",
      "img": "https://images.cdn.nos.nl/8/4/j/3/v/u/8zEb37nPZM5UFP85h6bkprrcc4rWvwTLnbgtVaW/394x1x1456x819-1024x576.webp"
@@ -114,7 +126,7 @@
      "title": "Bokser Kraus na weer een overtuigende zege Europees kampioen bij twee bonden",
      "link": "https://nos.nl/l/2641452",
      "time": "2026-11-28T22:19:04+01:00",
-     "img": "https://images.cdn.nos.nl/3/8/g/p/F/i/KjzQbufrYWg8paL8wt4yZfdG5sJ5FWajwgvyU73/8x64x3984x2241-1024x576.webp"
+     "img": "https://images.cdn.nos.nl/2/G/h/x/J/8/Fu9mHUSAYreMchaFjeqiCNy4wjb52oc3BzdgKNn/8x4x3984x2241-1024x576.webp"
     },
     {
      "title": "Vollering verkozen tot beste renster van het jaar, ook Velo d'Or voor Pogacar",
@@ -175,18 +187,6 @@
      "link": "https://nos.nl/l/2641379",
      "time": "2026-11-28T13:00:32+01:00",
      "img": "https://images.cdn.nos.nl/5/G/t/J/z/m/KUaq9MTvwXG4NNs1WrrbGchQQoesWCYwbVzWdP8/7x160x3952x2223-1024x576.webp"
-    },
-    {
-     "title": "'Toppers hebben niets te winnen tegen Kraus', waardoor grote gevechten uitblijven",
-     "link": "https://nos.nl/l/2641365",
-     "time": "2026-11-28T11:08:16+01:00",
-     "img": "https://images.cdn.nos.nl/5/5/d/n/S/k/35cSekA9wvmjwpHXb6Hxvgj425erLcfeLAbw9DC/188x207x3808x2142-1024x576.webp"
-    },
-    {
-     "title": "Geen titelprolongatie voor Messi in VS: Inter Miami uitgeschakeld in play-offs",
-     "link": "https://nos.nl/l/2641364",
-     "time": "2026-11-28T10:59:55+01:00",
-     "img": "https://images.cdn.nos.nl/5/A/T/X/q/R/PdK7tsnfuZviyd5YFA2HMiELTZQ2DFXJM8chhbL/361x619x3632x2043-1024x576.webp"
     }
    ]
   },
@@ -194,10 +194,22 @@
    "name": "NU.nl",
    "items": [
     {
-     "title": "Video | Bokser Kraus slaat tegenstander knockout met snoeiharde leverstoot",
-     "link": "https://www.nu.nl/332734/video/bokser-gradus-kraus-slaat-tegenstander-knockout-met-snoeiharde-leverstoot.html",
+     "title": "Kinderen omgekomen bij Myanmarese luchtaanvallen op school en bruiloft",
+     "link": "https://www.nu.nl/buitenland/6418141/kinderen-omgekomen-bij-myanmarese-luchtaanvallen-op-school-en-bruiloft.html",
+     "time": "2026-11-28T22:53:40+01:00",
+     "img": "https://images.nu.nl/m/zb9xr9aatafw_sqr256/1802/0/3603/3603/kinderen-omgekomen-bij-myanmarese-luchtaanvallen-op-school-en-bruiloft.jpg"
+    },
+    {
+     "title": "Video | Bokser Kraus slaat tegenstander knock-out met snoeiharde leverstoot",
+     "link": "https://www.nu.nl/332734/video/bokser-gradus-kraus-slaat-tegenstander-knock-out-met-snoeiharde-leverstoot.html",
      "time": "2026-11-28T22:39:05+01:00",
-     "img": "https://images.nu.nl/m/ojkxes7ap83x_sqr256/225/0/1080/1080/bokser-gradus-kraus-slaat-tegenstander-knockout-met-snoeiharde-leverstoot.jpg"
+     "img": "https://images.nu.nl/m/ojkxes7ap83x_sqr256/225/0/1080/1080/bokser-gradus-kraus-slaat-tegenstander-knock-out-met-snoeiharde-leverstoot.jpg"
+    },
+    {
+     "title": "Kelly Osbourne over reacties op gewichtsverlies: 'Nog nooit zo wreed behandeld'",
+     "link": "https://www.nu.nl/achterklap/6418149/kelly-osbourne-over-reacties-op-gewichtsverlies-nog-nooit-zo-wreed-behandeld.html",
+     "time": "2026-11-28T22:32:39+01:00",
+     "img": "https://images.nu.nl/m/k5sxh7fancmp_sqr256/264/0/1944/1944/kelly-osbourne-over-reacties-op-gewichtsverlies-nog-nooit-zo-wreed-behandeld.jpg"
     },
     {
      "title": "Gradus Kraus imponeert opnieuw met knock-out in bokspartij om Europese titels",
@@ -222,12 +234,6 @@
      "link": "https://www.nu.nl/binnenland/6418137/gemeente-utrecht-betaalt-mee-aan-uitvaart-van-in-vrieskist-gevonden-man.html",
      "time": "2026-11-28T21:05:33+01:00",
      "img": "https://images.nu.nl/m/887xopxadmc7_sqr256/0/0/4092/4092/gemeente-utrecht-betaalt-mee-aan-uitvaart-van-in-vrieskist-gevonden-man.jpg"
-    },
-    {
-     "title": "Video | Márquez springt net op tijd van brandende motor vlak voor sprintrace",
-     "link": "https://www.nu.nl/332730/video/marquez-springt-net-op-tijd-van-brandende-motor-vlak-voor-start-sprintrace.html",
-     "time": "2026-11-28T20:37:02+01:00",
-     "img": "https://images.nu.nl/m/nfpxrrha24i9_sqr256/124/1/867/867/marquez-springt-net-op-tijd-van-brandende-motor-vlak-voor-start-sprintrace.jpg"
     },
     {
      "title": "PSV wint ruim van Go Ahead dankzij goals Van Bommel en reddingen Kovár",
@@ -276,12 +282,6 @@
      "link": "https://www.nu.nl/binnenland/6418122/borden-met-namen-vermoorde-vrouwen-wageningen-verdwenen-respectloos.html",
      "time": "2026-11-28T17:06:28+01:00",
      "img": "https://images.nu.nl/m/d3mx8u4asn88_sqr256/135/0/542/542/borden-met-namen-vermoorde-vrouwen-wageningen-verdwenen-respectloos.jpg"
-    },
-    {
-     "title": "Verstappen opnieuw ver achter Mercedes in derde vrije training GP Qatar",
-     "link": "https://www.nu.nl/formule-1/6418118/verstappen-opnieuw-ver-achter-mercedes-in-derde-vrije-training-gp-qatar.html",
-     "time": "2026-11-28T16:33:02+01:00",
-     "img": "https://images.nu.nl/m/wy0xqjjay5t1_sqr256/926/0/3992/3992/verstappen-opnieuw-ver-achter-mercedes-in-derde-vrije-training-gp-qatar.jpg"
     }
    ]
   }
