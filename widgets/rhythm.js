@@ -134,6 +134,9 @@ DASH.widget('w-rhythm', (card, body, guard) => {
       name: 'Gym', sub: `${g.done} of ${goal} this week${g.planned ? ` · ${g.planned} planned` : ''}`, cls: 'gym',
       marks: days.map((d) => (gymLog.has(iso(d)) || gymCal.has(iso(d)) ? 'on' : d > todayMs ? 'later' : '')),
       streak: g.done >= goal ? '✓' : '',
+      today: gymLog.has(today) || gymCal.has(today),
+      // A circle for today like the other habits (1.18.0); a gym event in the agenda already counts, so then no untick
+      onToday: window.DASH_GYM && DASH_GYM.toggleToday && !gymCal.has(today) ? guard(() => DASH_GYM.toggleToday()) : null,
     }));
 
     // Own habits
@@ -176,7 +179,7 @@ DASH.widget('w-rhythm', (card, body, guard) => {
     if (phoneMin != null) rows.push(['Phone today', hm(phoneMin)]);
     const pcKeys = pc ? Object.keys(pc).sort() : [];
     const pcDay = pcKeys.length ? pcKeys[pcKeys.length - 1] : null;
-    if (pcDay) rows.push([pcDay === today ? 'Pc today' : `Pc ${new Date(`${pcDay}T12:00`).toLocaleDateString('en-GB', { weekday: 'short' })}`, hm(Number(pc[pcDay]))]);
+    if (pcDay) rows.push([pcDay === today ? 'PC today' : `PC on ${new Date(`${pcDay}T12:00`).toLocaleDateString('en-GB', { weekday: 'long' })}`, hm(Number(pc[pcDay]))]);
     const focusMin = P ? P.focus.week(ws) : 0;
     if (focusMin) rows.push(['Focus this week', hm(focusMin)]);
     if (rows.length) {

@@ -70,6 +70,14 @@ window.DASH_SHOP = (() => {
     const hr = Math.round(m / 60);
     return hr < 24 ? `${hr} h ago` : `${Math.round(hr / 24)} days ago`;
   };
+  // Dates the same way as the rest of the dashboard: "Mon 7 Dec" (+ ", 10:00" when there's a time) (1.18.0)
+  const p2 = (n) => String(n).padStart(2, '0');
+  const fmtDay = (s) => {
+    const m = String(s || '').match(/^(\d{4})-(\d{2})-(\d{2})(?:[T ](\d{2}):(\d{2}))?/);
+    if (!m) return String(s || '');
+    const day = new Date(+m[1], +m[2] - 1, +m[3]).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
+    return m[4] && `${m[4]}:${m[5]}` !== '00:00' ? `${day}, ${m[4]}:${m[5]}` : day;
+  };
   const dayLabel = (t) => {
     const diff = Math.round((DASH.startOfDay(Date.now()) - DASH.startOfDay(new Date(`${t.slice(0, 10)}T12:00:00`).getTime())) / 86400000);
     return diff === 0 ? 'Today' : diff === 1 ? 'Yesterday' : new Date(`${t.slice(0, 10)}T12:00:00`).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
@@ -223,7 +231,7 @@ window.DASH_SHOP = (() => {
       } else r.append(h('span', 'sh-kind', '€'));
       const txt = h('div', 'sh-txt');
       txt.append(h('b', null, t.text));
-      const sub = [t.due ? `by ${t.due}` : '', t.item ? itemTitle(t.item) : '', t.kind === 'approve' && t.price != null ? eur(t.price) : '', t.reason || ''].filter(Boolean).join(' · ');
+      const sub = [t.due ? `by ${fmtDay(t.due)}` : '', t.item ? itemTitle(t.item) : '', t.kind === 'approve' && t.price != null ? eur(t.price) : '', t.reason || ''].filter(Boolean).join(' · ');
       const subEl = h('span', 'w-sub', sub);
       if (t.url) { subEl.append(sub ? ' · ' : '', vlink(t.url, 'view ↗')); }
       if (sub || t.url) txt.append(subEl);
@@ -267,9 +275,11 @@ window.DASH_SHOP = (() => {
       const r = h('div', `sh-act${a.who === 'noah' ? ' you' : ''}`);
       r.append(h('time', 'w-sub', a.t.slice(11, 16)));
       const txt = h('div', 'sh-txt');
-      txt.append(h('span', null, a.text));
+      // Older lines say "Quiet run, nothing new" with why "Not run: …": the run never happened (1.18.0)
+      const skipped = a.type === 'system' && /^Not run\b/.test(a.why || '');
+      txt.append(h('span', null, skipped ? 'Run skipped' : a.text));
       if (a.why || a.link) {
-        const why = h('span', 'w-sub', a.why || '');
+        const why = h('span', 'w-sub', skipped ? a.why.replace(/^Not run:?\s*/, '') : a.why || '');
         if (a.link) why.append(a.why ? ' · ' : '', vlink(a.link, 'open on Vinted ↗'));
         txt.append(why);
       }
@@ -301,7 +311,7 @@ window.DASH_SHOP = (() => {
       else r.append(h('span', 'sh-thumb sh-nothumb', (i.title || '?').slice(0, 1)));
       const txt = h('div', 'sh-txt');
       txt.append(i.url ? vlink(i.url, i.title) : h('b', null, i.title));
-      txt.append(h('span', 'w-sub', [i.status, i.listed ? `listed ${i.listed.slice(0, 10)}` : '', `${i.views ?? '-'} views · ${i.likes ?? '-'} likes`, i.relist ? 'relist queued' : ''].filter(Boolean).join(' · ')));
+      txt.append(h('span', 'w-sub', [i.status, i.listed ? `listed ${fmtDay(i.listed.slice(0, 10))}` : '', `${i.views ?? '-'} ${i.views === 1 ? 'view' : 'views'} · ${i.likes ?? '-'} ${i.likes === 1 ? 'like' : 'likes'}`, i.relist ? 'relist queued' : ''].filter(Boolean).join(' · ')));
       r.append(txt);
       const price = h('div', 'sh-price');
       price.append(h('b', null, ['sold', 'shipped'].includes(i.status) ? eur(i.soldPrice ?? i.price) : eur(i.price)));
@@ -355,7 +365,7 @@ window.DASH_SHOP = (() => {
       const bar = h('i');
       bar.style.height = `${(w.sum / max) * 100}%`;
       const d = new Date(w.from);
-      col.append(h('span', 'w-sub', w.sum ? eur(w.sum) : ''), bar, h('span', 'w-sub', `${d.getDate()}/${d.getMonth() + 1}`));
+      col.append(h('span', 'w-sub', w.sum ? eur(w.sum) : ''), bar, h('span', 'w-sub', d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })));
       chart.append(col);
     }
     // Costs form + list
@@ -363,18 +373,20 @@ window.DASH_SHOP = (() => {
     const what = h('input', 'sh-input'); Object.assign(what, { placeholder: 'What (API credit, packaging…)', maxLength: 200 }); what.setAttribute('aria-label', 'What the cost was');
     const amt = h('input', 'sh-input sh-amt'); Object.assign(amt, { type: 'number', min: 0.01, step: 0.01, placeholder: '€' }); amt.setAttribute('aria-label', 'Amount in euros');
     const vatL = h('label', 'w-sub sh-vat'); const vat = h('input'); vat.type = 'checkbox'; vatL.append(vat, ' +21% VAT');
-    const date = h('input', 'sh-input sh-date'); date.type = 'date'; date.value = new Date().toISOString().slice(0, 10); date.setAttribute('aria-label', 'Date');
+    const date = h('input', 'sh-input sh-date'); const now = new Date(); Object.assign(date, { placeholder: 'dd-mm-yyyy', value: `${p2(now.getDate())}-${p2(now.getMonth() + 1)}-${now.getFullYear()}` }); date.setAttribute('aria-label', 'Date (dd-mm-yyyy)');
     f.append(what, amt, vatL, date, h('button', 'w-btn', 'Add'));
     f.onsubmit = async (e) => {
       e.preventDefault();
       const amount = Number(amt.value);
       if (!what.value.trim() || !(amount > 0)) return toast('Enter what it was and an amount');
-      if (await send('expense', { what: what.value.trim(), amount, vat: vat.checked, date: date.value })) { what.value = ''; amt.value = ''; vat.checked = false; toast(sentMsg('Cost added', 'Cost sent.')); }
+      const dm = date.value.trim().match(/^(\d{1,2})-(\d{1,2})-(\d{4})$/);
+      if (!dm) return toast('Write the date as dd-mm-yyyy');
+      if (await send('expense', { what: what.value.trim(), amount, vat: vat.checked, date: `${dm[3]}-${p2(dm[2])}-${p2(dm[1])}` })) { what.value = ''; amt.value = ''; vat.checked = false; toast(sentMsg('Cost added', 'Cost sent.')); }
     };
     const costs = h('div', 'sh-list');
     for (const e of [...S.expenses].reverse().slice(0, 12)) {
       const r = h('div', 'sh-cost-row');
-      r.append(h('span', 'w-sub', e.date), h('span', 'sh-txt', e.what), h('b', null, eur(e.amount)));
+      r.append(h('span', 'w-sub', fmtDay(e.date)), h('span', 'sh-txt', e.what), h('b', null, eur(e.amount)));
       if (e.id) {
         const x = button('✕', 'ghost sh-x', async () => { if (confirm(`Remove "${e.what}"?`) && await send('expense', { remove: e.id })) toast(sentMsg('Cost removed', 'Sent.')); });
         x.setAttribute('aria-label', `Remove ${e.what}`);

@@ -91,7 +91,7 @@ DASH.widget('w-health', (card, body, guard) => {
     const p = Math.min(1, (todaySteps || 0) / GOAL);
     const ring = h('div', 'hl-ring');
     ring.innerHTML = `<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="42" class="hl-ring-bg"/>${p > 0 ? `<circle cx="50" cy="50" r="42" class="hl-ring-fg" pathLength="100" stroke-dasharray="${(p * 100).toFixed(1)} 100"/>` : ''}</svg>`;
-    ring.append(h('span', 'hl-num', todaySteps != null ? `${Math.round(((todaySteps || 0) / GOAL) * 100)}%` : '–'));
+    ring.append(h('span', 'hl-num', todaySteps != null ? `${Math.round(((todaySteps || 0) / GOAL) * 100)}%` : ''));   // no number yet: one dash (next to it) is enough
     ring.title = `${Math.round(p * 100)}% of your daily goal`;
 
     const side = h('div', 'hl-side');
@@ -102,8 +102,7 @@ DASH.widget('w-health', (card, body, guard) => {
     goalBtn.onclick = () => editGoal(goalBtn);
     const stepsSub = h('span', 'w-sub', 'steps · ');
     stepsSub.append(goalBtn);
-    stepsCell.append(h('b', 'hl-num', todaySteps != null ? todaySteps.toLocaleString('en-GB') : '–'), stepsSub);
-    side.append(stepsCell);
+    stepsCell.append(h('b', 'hl-num', todaySteps != null ? todaySteps.toLocaleString('en-GB') : '–'), stepsSub);    side.append(stepsCell);
     stepsBox.append(ring, side);
 
     const bars = h('div', 'hl-bars');

@@ -63,7 +63,7 @@
       return b;
     };
     const prev = btn('btn', 'Previous', ICON.prev, 'prev');
-    const play = btn('btn pill play-btn', 'Afspelen/pauzeren', ICON.play, 'playpause');
+    const play = btn('btn pill play-btn', 'Play/pause', ICON.play, 'playpause');
     const next = btn('btn', 'Next', ICON.next, 'next');
     main.append(prev, play, next);
     // The same buttons on the right as for Spotify, so the layout doesn't jump; dimmed here with an explanation
@@ -95,6 +95,13 @@
     el.addEventListener('click', () => { if (el.dataset.pos !== '0') choose(id); });
     stack.append(el);
     const card = { el, refs: { app, title, artist, cover, fill, pos, dur, prev, play, next, device, progress } };
+    // The helper's cover can't be loaded (gone, or no picture for this source): the letter block instead of a broken image (1.18.0)
+    cover.onerror = () => {
+      const fb = fallbackCover(card.data && card.data.app);
+      if (cover.src === fb) return;
+      cover.src = fb;
+      el.style.setProperty('--cover', 'none');
+    };
     cards.set(id, card);
     return card;
   }

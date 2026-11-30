@@ -267,7 +267,7 @@
   // Tiles are separate blocks with a fixed place (row, column); on a move they slide to their new place with a CSS
   // transition, merged tiles "pop". State in games.2048.state (an old state without tiles: new game).
   let g2 = store.get('games.2048.state');
-  if (!g2 || !Array.isArray(g2.tiles)) g2 = null;
+  if (!g2 || !Array.isArray(g2.tiles) || !g2.tiles.length) g2 = null;   // an empty board (old bug): new game
   let tileId = g2 ? Math.max(0, ...g2.tiles.map((t) => t.id)) + 1 : 1;
   let boardEl = null, scoreEl = null, msgEl = null;
   const els = new Map();   // tegel-id -> element
@@ -388,6 +388,11 @@
     store.set('games.tab', id);
     for (const b of tabs.children) b.setAttribute('aria-pressed', b.dataset.game === id);
     stage.dataset.game = id;
+    // Window title bar in the house style (Daily has its own tiles with bars)
+    const win = { hl: ['higherlower.exe', '比較'], poster: ['poster.exe', '映画'], '2048': ['2048.exe', '数字'] }[id];
+    stage.classList.toggle('nh-win', !!win);
+    if (win) Object.assign(stage.dataset, { nhExe: win[0], nhName: win[0].replace(/\.exe$/, ''), nhKanji: win[1] });
+    else for (const k of ['nhExe', 'nhName', 'nhKanji']) delete stage.dataset[k];
     if (id === 'daily') return window.DASH_DAILY ? DASH_DAILY.render(stage) : stage.replaceChildren(h('p', 'w-note', 'Daily puzzles are loading…'));
     if (id === 'hl') return hl ? renderHL() : startHL();
     if (id === 'poster') return pz && !pz.done ? renderPoster() : startPoster();

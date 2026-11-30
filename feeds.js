@@ -31,11 +31,11 @@
     const ms = Date.now() - (typeof t === 'number' ? t * 1000 : Date.parse(t));
     if (!Number.isFinite(ms)) return '';
     const m = Math.round(ms / 60000);
-    if (m < 60) return `${Math.max(1, m)} min`;
+    if (m < 60) return `${Math.max(1, m)} min ago`;
     const hr = Math.round(m / 60);
-    if (hr < 24) return `${hr} h`;
+    if (hr < 24) return `${hr} h ago`;
     const d = Math.round(hr / 24);
-    return d < 14 ? `${d} d` : new Date(ms > 0 ? Date.now() - ms : Date.now()).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+    return d < 14 ? `${d} d ago` : new Date(ms > 0 ? Date.now() - ms : Date.now()).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
   }
   const k = (n) => (n >= 10000 ? `${Math.round(n / 1000)}k` : n >= 1000 ? `${(n / 1000).toFixed(1).replace('.', ',')}k` : String(n));
   const link = (cls, href) => { const a = h('a', cls); a.href = href; a.target = '_blank'; a.rel = 'noopener'; return a; };
@@ -80,7 +80,7 @@
       const a = link('fd-item fd-news-item', it.link);
       if (it.img) a.append(DASH.img(it.img, 'fd-thumb', ''));
       const txt = h('span', 'fd-txt');
-      txt.append(h('b', null, it.title), h('span', 'w-sub', `${src.name} · ${it.time ? `${DASH.fmtTime(Date.parse(it.time))} · ${ago(it.time)} geleden` : ''}`));
+      txt.append(h('b', null, it.title), h('span', 'w-sub', `${src.name} · ${it.time ? `${DASH.fmtTime(Date.parse(it.time))} · ${ago(it.time)}` : ''}`));
       a.append(txt);
       ul.append(a);
     }
@@ -100,7 +100,7 @@
       const txt = h('span', 'fd-txt');
       txt.append(h('b', null, it.title));
       if (it.intro) txt.append(h('span', 'fd-intro', it.intro));
-      txt.append(h('span', 'w-sub', [it.category, list.length > 1 ? it.src : null, it.time ? `${ago(it.time)} geleden` : null].filter(Boolean).join(' · ')));
+      txt.append(h('span', 'w-sub', [it.category, list.length > 1 ? it.src : null, it.time ? `${ago(it.time)}` : null].filter(Boolean).join(' · ')));
       a.append(txt);
       ul.append(a);
     }
@@ -115,7 +115,7 @@
       const a = link('fd-yt-item', v.link);
       a.append(DASH.img(v.thumb, 'fd-yt-thumb', ''));
       const txt = h('span', 'fd-txt');
-      txt.append(h('b', null, v.title), h('span', 'w-sub', `${v.channel} · ${ago(v.time)} geleden`));
+      txt.append(h('b', null, v.title), h('span', 'w-sub', `${v.channel} · ${ago(v.time)}`));
       a.append(txt);
       ul.append(a);
     }

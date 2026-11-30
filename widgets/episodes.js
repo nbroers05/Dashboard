@@ -16,7 +16,7 @@ DASH.widget('w-episodes', (card, body, guard) => {
 
   function emptyState() {
     const box = h('div', 'w-empty');
-    box.append(h('p', null, 'No data from Episodes Left yet.'));
+    box.append(h('p', null, 'No episodes yet. They come from the Episodes Left extension in Firefox.'));
     const a = h('a', 'w-btn', 'Open LiveChart');
     a.href = 'https://www.livechart.me/users/library';
     a.target = '_blank';

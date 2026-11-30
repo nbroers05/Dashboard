@@ -1403,6 +1403,9 @@ html.desk-mode .feeds-page { padding-bottom: 12px; }
 html.desk-mode .feeds-grid > .fd-card, html.desk-mode #fd-yt, html.desk-mode #fd-mkt { grid-column: span 1; }
 html.desk-mode #fd-news, html.desk-mode #fd-film { height: auto; min-height: 0; }
 html.desk-mode .fd-yt-grid { grid-template-columns: 1fr; }
+/* Portrait (1.18.0): News and Film news grow to fill the screen instead of leaving an empty strip above the dock */
+html.tall-mode #feeds .feeds-grid { height: 100%; min-height: 1400px; grid-template-rows: minmax(0, 1fr) auto auto; }
+html.tall-mode #feeds :is(#fd-news, #fd-film) { height: auto; min-height: 0; }
 /* Portrait: two columns, YouTube and markets below them */
 @media (max-width: 1279px), (orientation: portrait) {
   html:not(.desk-mode) #fd-yt { grid-column: span 12; }
@@ -1704,6 +1707,8 @@ html.th-still .th-bulb, html.th-still .th-deco, html.th-still .th-deco * { anima
 .tb-settings[aria-pressed="true"] { color: var(--accent); background: var(--surface-hover); }
 .panel-dialog.settings-dialog { --st: #b48cff; width: min(660px, calc(100vw - 24px)); height: fit-content; max-height: calc(100dvh - 24px); display: none; flex-direction: column; }
 .panel-dialog.settings-dialog[open] { display: flex; }
+/* Big screens (1.18.0): Settings is a large window like a page, not a small box in the middle */
+html:is(.tall-mode, .desk-mode) .panel-dialog.settings-dialog { width: min(1100px, calc(100vw - 64px)); min-height: min(70dvh, 1400px); font-size: 1.08rem; }
 .settings-dialog .panel-head { gap: 10px; border-top-color: var(--st); }
 .settings-dialog .panel-head b { flex: 1; font-size: 1.15rem; }
 .st-hint { color: var(--muted); font-size: .8rem; }
@@ -2617,7 +2622,7 @@ html.desk-mode body:not(.minimal) .dashboard.desk { padding-left: 68px; }
 html.desk-mode body:not(.minimal) :is(.feeds-page, .md-page, .gm-page) { left: 56px; }
 html.desk-mode body:not(.minimal) .topbar :is(.tb-feeds, .tb-mydata, .tb-settings, .tb-games, .tb-shop, .tb-min) { display: none; }
 /* Agenda as its own layer, like Feeds and My data */
-.ag-layer { position: fixed; top: 120px; left: 68px; right: 12px; bottom: 12px; z-index: 4; display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 12px; min-height: 0; animation: fd-in .35s ease; }
+.ag-layer { position: fixed; top: 120px; left: 68px; right: 12px; bottom: 12px; z-index: 4; display: grid; grid-template-columns: minmax(0, 1fr) 480px; gap: 12px; min-height: 0; animation: fd-in .35s ease; }
 .ag-layer[hidden] { display: none; }
 .ag-layer #calendar { min-height: 0; }
 .ag-layer #w-todo { min-height: 0; }
@@ -2812,11 +2817,13 @@ html[data-mood="titlecard"] .gb-zzz { color: #f2efe8; }
 .rail.dock .rail-dot { top: 9px; right: calc(50% - 20px); }
 html.tall-mode body:not(.minimal) .topbar :is(.tb-feeds, .tb-mydata, .tb-games, .tb-shop, .tb-settings) { display: none; }
 html.tall-mode body:not(.minimal) .dashboard.tall { padding-bottom: 80px; }
-html.tall-mode body:not(.minimal) :is(.feeds-page, .md-page, .gm-page) { bottom: 64px; }
-html.tall-mode body:not(.minimal) .ag-layer { left: 12px; bottom: 76px; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; }
+html.tall-mode body:not(.minimal) :is(.feeds-page, .md-page, .gm-page) { bottom: 64px; padding-left: 32px; padding-right: 32px; }   /* same edges as Today (1.18.0) */
+html.tall-mode body:not(.minimal) .ag-layer { left: 32px; right: 32px; bottom: 76px; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; }
 html.tall-mode body:not(.minimal) .ag-layer #w-todo { max-height: 30dvh; }
 /* Check-in at the top of Data; Wishes inside Settings */
 .md-checkin { max-width: 1800px; margin: 0 auto 16px; }
+/* Landscape (1.18.0): every page uses the full width, like Today and Feeds */
+html.desk-mode :is(.md-page > *, .md-checkin, .gm-page > *, .sh-grid) { max-width: none; }
 .st-body #w-wishes { display: block; }
 /* Phone: six tabs in the bar, pages stop above it */
 .ph-bar { grid-template-columns: repeat(6, 1fr); }
@@ -2874,6 +2881,10 @@ html.phone-mode body:not(.minimal) :is(.feeds-page, .md-page, .gm-page) { bottom
 .dx-school { background: #3b3550 !important; border-left-color: #a79fe8; color: #f2efe8; }
 .dx-school b { white-space: normal; overflow: hidden; }
 .dx-school span { color: #cfcae6; opacity: 1; }
+/* Short blocks (1.18.0): the name on one line; below ~36 px the time is left out (it's in the details on click) */
+.dx-ev:is(.dx-short, .dx-mid) b { white-space: nowrap !important; flex: none; }
+.dx-ev.dx-short > span:not(.dx-act) { display: none; }
+.dx-ev.dx-short { justify-content: center; padding-top: 0; padding-bottom: 0; }
 .dx-f1 { background: #2c2a28 !important; border-left-color: #d9b46a; color: #f1dca4; }
 .dx-gym { background: #2f5a3a !important; border-left-color: #7bd18f; color: #e8f5ea; }
 .dx-gym span { color: #c3e6c9; opacity: 1; }
@@ -3259,6 +3270,15 @@ body.shop-open .tall-rot > .tile { visibility: hidden !important; }
 html.desk-mode .sh-card { grid-column: span 4; }
 html.desk-mode #sh-status, html.desk-mode #sh-items { grid-column: 1 / -1; }
 html:not(.desk-mode) #sh-money { grid-column: 1 / -1; }
+/* Landscape (1.18.0): fits the screen without scrolling the page; four columns under shop.exe, each scrolls inside */
+html.desk-mode .sh-grid { height: 100%; grid-template-rows: auto minmax(0, 1fr); }
+html.desk-mode .sh-card, html.desk-mode #sh-items { grid-column: span 3; min-height: 0; overflow: hidden; }
+html.desk-mode #sh-status { grid-column: 1 / -1; }
+html.desk-mode .sh-card > .sh-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; }
+html.desk-mode .sh-scroll, html.desk-mode #sh-items .sh-scroll { max-height: none; flex: 1 1 auto; min-height: 0; }
+html.desk-mode .sh-items { grid-template-columns: 1fr; }
+html.desk-mode #sh-money .sh-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+html.desk-mode .dl-rows { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .sh-mcols { display: grid; grid-template-columns: 1fr; gap: 10px 24px; align-items: start; }
 .sh-mcol { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 html:not(.desk-mode) .sh-mcols { grid-template-columns: repeat(2, minmax(0, 1fr)); }

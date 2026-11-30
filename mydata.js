@@ -554,7 +554,7 @@
     body.replaceChildren(row);
     // Home vs elsewhere per week
     const b = autoBucket(r, 'week');
-    const keys = ['home_min', 'work_min', 'away_min', 'travel_min'], names = ['thuis', 'werk', 'elders', 'onderweg'];
+    const keys = ['home_min', 'work_min', 'away_min', 'travel_min'], names = ['home', 'work', 'elsewhere', 'travelling'];
     const ser = keys.map((k) => series('places', k, r, b, 'sum'));
     side.append(mini(`Home vs. elsewhere ${b === 'week' ? 'per week' : 'per month'}`));
     if (ser[0].some((x) => x.value != null) || ser[2].some((x) => x.value != null)) {

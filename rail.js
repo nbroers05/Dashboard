@@ -40,7 +40,7 @@ window.DASH_RAIL = (() => {
   const logo = h('button', 'rail-logo');
   logo.type = 'button';
   logo.title = 'Minimise';
-  logo.setAttribute('aria-label', 'Minimale modus');
+  logo.setAttribute('aria-label', 'Minimal mode');
   logo.innerHTML = '<img src="favicon.svg" alt="">';
   logo.onclick = () => { const m = $('.tb-min'); if (m) m.click(); };
   // Games: the same icon as its (hidden here) top-bar button
@@ -81,10 +81,11 @@ window.DASH_RAIL = (() => {
   }
   function mark() {
     const cur = current();
-    for (const [id, b] of Object.entries(btns)) if (id !== 'settings') b.setAttribute('aria-current', id === cur ? 'page' : 'false');
-    // Settings open: the same state as its top-bar button
+    // Settings open: the same state as its top-bar button, and then it is the only marked item (1.18.0)
     const st = $('.tb-settings');
-    btns.settings.setAttribute('aria-pressed', st ? st.getAttribute('aria-pressed') || 'false' : 'false');
+    const stOpen = !!st && st.getAttribute('aria-pressed') === 'true';
+    for (const [id, b] of Object.entries(btns)) if (id !== 'settings') b.setAttribute('aria-current', id === cur && !stOpen ? 'page' : 'false');
+    btns.settings.setAttribute('aria-pressed', String(stOpen));
     if (cur === 'feeds') seen();
     checkinHome(cur === 'mydata');
   }

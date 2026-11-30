@@ -39,6 +39,21 @@ window.DASH_HOUSESTYLE = (() => {
     'w-wishes': ['wishes.exe', '願い'],
     'calendar': ['agenda.exe', '予定'],
   };
+  const PAGE_WINDOWS = {
+    'md-cov': ['coverage.db', '記録'],
+    'md-watch': ['watching.exe', '視聴'],
+    'md-places': ['places.exe', '場所'],
+    'md-check': ['checkins.csv', '気分'],
+    'md-work': ['work.exe', '仕事'],
+    'md-money': ['money.xls', 'お金'],
+    'md-body': ['body.exe', '体'],
+    'md-pc': ['computer.exe', '電脳'],
+    'md-overlap': ['overlap.exe', '重なり'],
+    'fd-news': ['news.exe', '新聞'],
+    'fd-film': ['filmnews.exe', '映画'],
+    'fd-yt': ['youtube.exe', '動画'],
+    'fd-mkt': ['markets.xls', '相場'],
+  };
 
   // ---------- Holidays and seasons (design system › Holidays, since 1.4.0) ----------
   // Per theme: mark (Japanese word for the day), holiday color for Digital Future and for Title card, corner, garland.
@@ -160,6 +175,13 @@ window.DASH_HOUSESTYLE = (() => {
       const eyebrow = el.querySelector(':scope > .eyebrow, :scope > .w-row > .eyebrow');
       if (eyebrow) Object.assign(eyebrow.dataset, { nhExe: exe, nhName: exe.replace(/\.exe$/, ''), nhKanji: kanji });
     }
+    // Data and Feeds tiles: their heading row also holds tabs, so the bar is drawn on the tile itself (.nh-win, like the player)
+    for (const [id, [exe, kanji]] of Object.entries(PAGE_WINDOWS)) {
+      const el = document.getElementById(id);
+      if (!el) continue;
+      el.classList.add('nh-win');
+      Object.assign(el.dataset, { nhExe: exe, nhName: exe.replace(/\.[a-z0-9]+$/, ''), nhKanji: kanji });
+    }
     // Other media cards (YouTube etc. from the helper)
     for (const card of document.querySelectorAll('.media-card:not([data-nh-exe])')) {
       const app = (card.dataset.mediaId || card.querySelector('.app-badge')?.textContent || 'media').toLowerCase();
@@ -190,7 +212,7 @@ window.DASH_HOUSESTYLE = (() => {
 
   refresh();
   setInterval(refresh, 60 * 1000);
-  for (const ev of ['dash:weather', 'dash:layout', 'dash:wake', 'resize']) window.addEventListener(ev, () => refresh());
+  for (const ev of ['dash:weather', 'dash:layout', 'dash:wake', 'dash:page', 'resize']) window.addEventListener(ev, () => refresh());
   document.addEventListener('DOMContentLoaded', refresh);
   // Media cards arrive later (widgets/media.js): keep watching
   new MutationObserver(() => { if (active()) label(); }).observe(document.getElementById('media-stack') || document.body, { childList: true });

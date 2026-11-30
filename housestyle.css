@@ -147,14 +147,16 @@ html.nh :is(.tile > .eyebrow, #lyrics .eyebrow)[data-nh-kanji]::after {
 }
 /* Three small flat squares on the right: decoration only (1.7.6: smaller, no outline, so they don't look like buttons to click) */
 html.nh .tile > .eyebrow,
-html.nh :is(.player, #calendar) {
+html.nh :is(.player, #calendar, .nh-win) {
   --nh-ctl: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='38' height='10'%3E%3Cg fill='%23fff' fill-opacity='.38'%3E%3Crect width='10' height='10'/%3E%3Crect x='14' width='10' height='10'/%3E%3Crect x='28' width='10' height='10'/%3E%3C/g%3E%3C/svg%3E");
 }
 html.nh .tile > .eyebrow { background: var(--nh-ctl) right 8px center / 38px 10px no-repeat, var(--titlebar); }
 
 /* Player and agenda have no heading-as-bar: title bar via ::before, Japanese word + buttons via ::after */
 html.nh :is(.player, #calendar) { position: relative; padding-top: calc(var(--nh-bar) + 16px) !important; overflow: hidden; }
-html.nh :is(.player, #calendar)::before {
+html.nh .nh-win { overflow: hidden; }
+html.nh .nh-win:not(.md-masonry > *) { position: relative; }   /* Data's masonry tiles are already absolute */
+html.nh :is(.player, #calendar, .nh-win)::before {
   content: attr(data-nh-exe);
   position: absolute;
   inset: 0 0 auto 0;
@@ -171,7 +173,7 @@ html.nh :is(.player, #calendar)::before {
   filter: none;
   transform: none;
 }
-html.nh :is(.player, #calendar)::after {
+html.nh :is(.player, #calendar, .nh-win)::after {
   content: attr(data-nh-kanji);
   position: absolute;
   inset: 0 6px auto auto;
@@ -186,14 +188,20 @@ html.nh :is(.player, #calendar)::after {
   letter-spacing: .1em;
 }
 
+/* Data, Feeds and game tiles (1.18.0): same bar; the heading row keeps only its tabs */
+html.nh .nh-win { padding-top: calc(var(--nh-bar) + 12px) !important; }
+html.nh .nh-win :is(.md-tile-head, .fd-head) > .eyebrow { display: none; }
+html.nh .nh-win :is(.md-tile-head, .fd-head) { justify-content: flex-end; }
+html.nh .nh-win :is(.md-tile-head, .fd-head):not(:has(> :not(.eyebrow))) { display: none; }
+
 /* Digital Future: a glossy title bar; the decoration squares have round corners, the last one red */
 html.nh[data-mood="digital"] .tile > .eyebrow,
 html.nh[data-mood="digital"] #lyrics > .w-row,
-html.nh[data-mood="digital"] :is(.player, #calendar)::before {
+html.nh[data-mood="digital"] :is(.player, #calendar, .nh-win)::before {
   background: linear-gradient(180deg, rgba(255, 255, 255, .42) 0%, rgba(255, 255, 255, .08) 48%, rgba(0, 0, 0, 0) 52%), var(--titlebar);
 }
 html.nh[data-mood="digital"] .tile > .eyebrow,
-html.nh[data-mood="digital"] :is(.player, #calendar) {
+html.nh[data-mood="digital"] :is(.player, #calendar, .nh-win) {
   --nh-ctl: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='38' height='10'%3E%3Crect width='10' height='10' rx='2' fill='%23fff' fill-opacity='.5'/%3E%3Crect x='14' width='10' height='10' rx='2' fill='%23fff' fill-opacity='.5'/%3E%3Crect x='28' width='10' height='10' rx='2' fill='%23f08a76'/%3E%3C/svg%3E");
 }
 html.nh[data-mood="digital"] .tile > .eyebrow { background: var(--nh-ctl) right 8px center / 38px 10px no-repeat, linear-gradient(180deg, rgba(255, 255, 255, .42) 0%, rgba(255, 255, 255, .08) 48%, rgba(0, 0, 0, 0) 52%), var(--titlebar); }
@@ -202,16 +210,16 @@ html.nh[data-mood="digital"] .tile > .eyebrow { background: var(--nh-ctl) right 
 html.nh[data-mood="titlecard"] .tile > .eyebrow,
 html.nh[data-mood="titlecard"] #lyrics > .w-row { background: var(--titlebar); border-bottom-color: var(--line-soft); padding-right: 10px; }
 html.nh[data-mood="titlecard"] :is(.tile > .eyebrow, #lyrics .eyebrow)[data-nh-name]::before,
-html.nh[data-mood="titlecard"] :is(.player, #calendar)::before {
+html.nh[data-mood="titlecard"] :is(.player, #calendar, .nh-win)::before {
   content: attr(data-nh-name);
   font: 800 15px/1 var(--font-display);
   letter-spacing: .16em;
   text-transform: uppercase;
 }
-html.nh[data-mood="titlecard"] :is(.player, #calendar)::before { line-height: var(--nh-bar); border-bottom-color: var(--line-soft); }
+html.nh[data-mood="titlecard"] :is(.player, #calendar, .nh-win)::before { line-height: var(--nh-bar); border-bottom-color: var(--line-soft); }
 html.nh[data-mood="titlecard"] :is(.tile > .eyebrow, #lyrics .eyebrow)::after,
-html.nh[data-mood="titlecard"] :is(.player, #calendar)::after { color: var(--holiday); opacity: 1; }
-html.nh[data-mood="titlecard"] :is(.player, #calendar)::after { background: none; padding-right: 4px; }
+html.nh[data-mood="titlecard"] :is(.player, #calendar, .nh-win)::after { color: var(--holiday); opacity: 1; }
+html.nh[data-mood="titlecard"] :is(.player, #calendar, .nh-win)::after { background: none; padding-right: 4px; }
 
 /* ---------- Text ---------- */
 html.nh .eyebrow { color: var(--nh-muted); font-family: var(--font-pixel); font-weight: 400; letter-spacing: .02em; }
@@ -647,6 +655,9 @@ html.nh[data-mood="digital"] #w-episodes {
   background: #2a1840;
   color: #f6f0ff;
 }
+html.nh[data-mood="digital"] #w-episodes .w-btn { background: linear-gradient(180deg, #4a3566 0%, #3a2654 100%); color: #f6f0ff; border-color: #000; }
+html.nh[data-mood="digital"] #w-episodes .w-btn:hover { background: #55407a; }
+html.nh #w-episodes .w-empty p { color: var(--nh-muted); }
 html.nh[data-mood="digital"] #w-episodes .ep-cover .img-box { outline: 1px solid #000; box-shadow: 3px 3px 0 #000 !important; }
 
 /* Film tonight: the poster in a dark cinema strip with sprocket holes */
@@ -727,7 +738,7 @@ html.nh .dl-row, html.nh .dl-dcard, html.nh .dl-pop, html.nh .dl-play { border-r
 html.nh .dl-row:not(.done) { background: var(--paper); border-color: var(--ink); }
 html.nh .dl-tick { border-color: var(--ink); background: var(--paper-raised); }
 html.nh .dl-row.done .dl-tick { border-color: var(--ink); }
-html.nh .dl-play { border-color: var(--ink); }
+html.nh .dl-play { border-color: var(--ink); color: #fff; }
 html.nh .dl-seg i { border-color: var(--ink); opacity: 1; background: var(--paper); }
 html.nh .dl-seg i.on { background: var(--eva); }
 html.nh .dl-dcard { background: var(--paper); }
@@ -743,3 +754,14 @@ html.nh .sh-act.you { background: color-mix(in srgb, var(--sky) 25%, transparent
 html.nh :is(.sh-thumb, .sh-tag, .sh-col i, .tb-shop-badge) { border-radius: 0; }
 html.nh .sh-col i { background: var(--sky); }
 html.nh .sh-box { border-bottom-color: color-mix(in srgb, var(--ink) 20%, transparent); }
+
+/* 1.18.0: one look for the selected tab pill on every page (it was blue on Data, red on Feeds, purple on Games, teal on Shop) */
+html.nh :is(.fd-tabs, .gm-modes, .md-period) button[aria-pressed="true"] { background: var(--dx-red, #e0453a); border-color: var(--dx-red, #e0453a); color: #fff; }
+/* 1.18.0: readable on the light Digital Future paper (yellow and light green were too pale), and dark map buttons in every mood */
+html.nh[data-mood="digital"] .sh-tag.t-price { color: #8a5a00; }
+html.nh[data-mood="digital"] :is(.sh-tag.t-sale, .sh-tag.t-ship, .fd-mkt-chg.up) { color: #1a7a45; }
+html.nh[data-mood="digital"] .fd-spark.up polyline { stroke: #1a7a45; }
+html.nh .leaflet-bar a, html.nh .leaflet-bar a:hover { color: #16130f; }
+html.nh .leaflet-control-attribution a { color: #1556cf; }
+/* Title card: the Appie tile keeps a line of AH blue under its title bar, so it reads as AH like in Digital Future */
+html.nh[data-mood="titlecard"] #w-ah > .eyebrow { border-bottom: 2px solid var(--ah-c, #00ADE6); }

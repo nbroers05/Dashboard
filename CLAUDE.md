@@ -24,7 +24,7 @@ History (everything before 1.0.0, the long per-file notes, test logs, old decisi
 
 **Versions**: `1.MINOR.PATCH`. Big request = MINOR (PATCH back to 0), small fix = PATCH. Bump on every change: the number is in `index.html` as `?v=` after style.css, config, dash and topbar (dash.js passes it to every other script) and at the bottom as "Dashboard version …". Every version gets a row in `CHANGELOG.md` (newest first, one table per day). Current: see `DASH.VERSION` in dash.js.
 
-**Testing**: only the portrait screen, **1350 × 2294** CSS px (Windows zoom 80%), in Huisstijl, demo mode (`?demo`), with the script that looks for elements sticking out of their tile. Other sizes (landscape 2400 × 1149, phone 408 × 770, desktop-site 980 × 1912), Modern, Y2K and themes only when Noah reports a problem there.
+**Testing**: only the portrait screen, **1350 × 2348** CSS px (Firefox at 80% zoom on the 1080 × 1920 monitor, measured 30-11-2026 from Noah's screenshot; was written as 2294), in Huisstijl, demo mode (`?demo`), with the script that looks for elements sticking out of their tile. Other sizes (landscape 2400 × 1149, phone 408 × 770, desktop-site 980 × 1912), Modern, Y2K and themes only when Noah reports a problem there.
 
 **Privacy**
 - Nothing personal in this public repo: no wage, age, address, IBAN or employee number.

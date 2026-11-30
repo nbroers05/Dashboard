@@ -227,7 +227,13 @@ DASH.widget('w-day', (card, body, guard) => {
   const examHours = (ex, plan) => ({ done: P.exams.studied(ex.id) / 60, planned: plan.filter((s) => s.exam.id === ex.id).reduce((a, s) => a + (s.end - s.start) / HOUR, 0) });
   const shortCourse = (name) => { const words = (name || '').split(/\s+/).filter((w) => /^[A-Z]/.test(w)); return words.length >= 2 && name.length > 18 ? words.map((w) => w[0]).join('') : name; };
 
-  window.DASH_GYM = { goal: GOAL, suggest: () => suggest(Date.now()), slot: (d) => findSlot(d, Date.now()), week: () => { const w = week(Date.now()); return { done: w.done.size, planned: w.planned.size }; } };
+  // Tick off (or untick) gym for today straight from rhythm.exe, like the other habits (1.18.0)
+  const toggleToday = () => {
+    const day = iso(Date.now()), had = log().some((l) => l.day === day);
+    store.set(LOG, had ? log().filter((l) => l.day !== day) : [...log(), { day, at: Date.now(), start: Date.now() - GYM_MIN * MIN, end: Date.now() }]);
+    changed();
+  };
+  window.DASH_GYM = { goal: GOAL, toggleToday, suggest: () => suggest(Date.now()), slot: (d) => findSlot(d, Date.now()), week: () => { const w = week(Date.now()); return { done: w.done.size, planned: w.planned.size }; } };
 
   // ---------- Dragging (also used by tasks.exe): mouse = move a few pixels, touch = long press ----------
   const DRAG = (() => {
@@ -727,6 +733,8 @@ DASH.widget('w-day', (card, body, guard) => {
       const b = h('div', `dx-ev dx-${it.kind}${night ? ' dx-nightev' : ''}${it.kind === 'task' && it.t.dur ? ' dx-tblock' : ''}${it.ghost ? ' dx-ghostev' : ''}`);
       b.style.top = `${top}px`;
       b.style.height = `${height}px`;
+      // Short blocks: one line for the name (and the time only if it fits), never text cut in half (1.18.0)
+      if (it.kind !== 'sug' && it.kind !== 'study') b.classList.add(...(height < 36 ? ['dx-short'] : height < 58 ? ['dx-mid'] : []));
       b.style.left = `calc(${(it.col / it.n) * 100}% + 1px)`;
       b.style.width = `calc(${100 / it.n}% - 3px)`;
       if (it.kind === 'sug') {
@@ -826,6 +834,35 @@ DASH.widget('w-day', (card, body, guard) => {
 
   const fills = () => !!card.closest('.ag-layer, .desk');
   let lastH = 0;
+  // Today on the portrait screen: the week must end above the dock, so the timeline gets the height that's left
+  // (and scrolls inside, following the clock) instead of running under the dock
+  function tallRoom() {
+    if (!card.closest('.dashboard.tall') || card.closest('.ag-layer')) return 0;
+    const sr = scroll.getBoundingClientRect(), cr = card.getBoundingClientRect();
+    if (!sr.height || !cr.height) return -1;   // not laid out right now: keep what we have
+    const below = Math.max(0, cr.bottom - sr.bottom);
+    const avail = Math.floor(innerHeight - 84 - below - (sr.top + window.scrollY));
+    return Math.max(200, avail);   // very full tiles above: at least 200 px of timeline (it scrolls inside)
+  }
+  function tallFit() {
+    const avail = tallRoom();
+    if (avail < 0) return parseInt(scroll.style.maxHeight, 10) || 0;
+    scroll.style.maxHeight = avail ? `${avail}px` : '';
+    return avail;
+  }
+  // Tiles above the week load later and change height: fit again when the room changes
+  if (window.ResizeObserver) {
+    let roTimer = null;
+    new ResizeObserver(() => {
+      clearTimeout(roTimer);
+      roTimer = setTimeout(guard(() => {
+        const want = tallRoom(), cur = parseInt(scroll.style.maxHeight, 10) || 0;
+        if (want >= 0 && Math.abs(want - cur) > 8) { render(); placed = false; toNow(); }
+      }), 400);
+    }).observe(document.querySelector('.dashboard') || document.body);
+  }
+  let userScrolled = 0, autoScroll = false;
+  scroll.addEventListener('scroll', () => { if (autoScroll) autoScroll = false; else userScrolled = Date.now(); }, { passive: true });
   function render() {
     cleanup();
     setWindowTitle();
@@ -863,7 +900,9 @@ DASH.widget('w-day', (card, body, guard) => {
     const overhead = (compact ? 28 : 0) + (rows ? rows * 24 + 6 : 0) + 24 + nh;
     const base = compact ? 30 : 42;
     const hours = (hi - lo2) / 60;
-    const px = fills() && scroll.clientHeight ? Math.max(base, Math.min(90, Math.floor((scroll.clientHeight - overhead) / hours))) : base;
+    const fitH = tallFit();
+    const px = fills() && scroll.clientHeight ? Math.max(base, Math.min(90, Math.floor((scroll.clientHeight - overhead) / hours)))
+      : fitH ? Math.max(24, Math.min(base, Math.floor((fitH - overhead) / hours))) : base;
     const ctx = { px, lo, lo2, hi, now, compact, nh };
     const sc = scroll.scrollTop;
     const yMin = (m) => (m < lo2 ? (nh ? ((m - lo) / (lo2 - lo)) * nh : 0) : nh + ((m - lo2) / 60) * px);
@@ -942,17 +981,19 @@ DASH.widget('w-day', (card, body, guard) => {
     const col = scroll.querySelector('.dx-col.today') || scroll.querySelector('.dx-col');
     if (!col) return;
     const px = Number(col.dataset.px), lo2 = Number(col.dataset.lo2), nh = Number(col.dataset.nh), nowMin = (Date.now() - startOfDay(Date.now())) / MIN;
-    scroll.scrollTop = Math.max(0, nh + ((nowMin - lo2) / 60 - 1) * px);
+    const top = Math.max(0, nh + ((nowMin - lo2) / 60 - 1) * px);
+    if (Math.abs(scroll.scrollTop - top) > 2) { autoScroll = true; scroll.scrollTop = top; }
   }
   window.addEventListener('dash:calendar', guard(render));
   window.addEventListener('dash:exams', guard(render));
   window.addEventListener('dash:canvas', guard(render));
   window.addEventListener('dash:tasks', guard(render));
-  window.addEventListener('dash:layout', guard(() => { placed = false; setTimeout(toNow, 300); }));
+  window.addEventListener('dash:layout', guard(() => { placed = false; setTimeout(() => { render(); toNow(); }, 300); }));
   window.addEventListener('storage', guard((e) => { if ([LOG, SKIP, PINS, TASKS, 'exams.list', 'exams.log', 'exams.skips'].includes(e.key)) render(); }));
   window.addEventListener('dash:synced', guard((e) => { if ([LOG, SKIP, PINS].includes(e.detail.key)) { window.dispatchEvent(new CustomEvent('dash:gym')); render(); } else if (e.detail.key === TASKS || /^exams\./.test(e.detail.key)) render(); }));
-  window.addEventListener('resize', guard(() => { if (fills() && Math.abs(scroll.clientHeight - lastH) > 8) { lastH = scroll.clientHeight; render(); } }));
-  DASH.every(60 * 1000, guard(render));
+  window.addEventListener('resize', guard(() => { if ((fills() || tallFit()) && Math.abs(scroll.clientHeight - lastH) > 8) { lastH = scroll.clientHeight; render(); } }));
+  // Every minute: redraw, and on Today (portrait) keep the clock in view unless someone scrolled in the last 5 minutes
+  DASH.every(60 * 1000, guard(() => { render(); if (tallFit() && Date.now() - userScrolled > 5 * 60 * 1000) { placed = false; toNow(); } }));
   render();
   setTimeout(toNow, 600);
 });
