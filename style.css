@@ -3255,11 +3255,18 @@ body.shop-open .tall-rot > .tile { visibility: hidden !important; }
 .sh-dot::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: #2fbf71; flex: none; }
 .sh-dot.bad::before { background: #ff8a5c; }
 .sh-note { display: flex; flex-direction: column; gap: 2px; padding: 6px 8px; border-radius: 10px; background: rgba(255, 255, 255, .04); }
+/* Landscape: To-do, Activity and Money side by side; portrait: Money full width under them (1.17.1) */
 html.desk-mode .sh-card { grid-column: span 4; }
 html.desk-mode #sh-status, html.desk-mode #sh-items { grid-column: 1 / -1; }
+html:not(.desk-mode) #sh-money { grid-column: 1 / -1; }
+.sh-mcols { display: grid; grid-template-columns: 1fr; gap: 10px 24px; align-items: start; }
+.sh-mcol { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+html:not(.desk-mode) .sh-mcols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.sh-settings { gap: 12px; }
 @media (max-width: 700px) {
   .sh-grid { grid-template-columns: 1fr; gap: 12px; }
-  .sh-card, #sh-status, #sh-items { grid-column: 1 / -1; }
+  .sh-card, #sh-status, #sh-items, #sh-money { grid-column: 1 / -1; }
+  html:not(.desk-mode) .sh-mcols { grid-template-columns: 1fr; }
   .sh-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .sh-items { grid-template-columns: 1fr; }
 }

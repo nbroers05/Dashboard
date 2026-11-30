@@ -47,10 +47,17 @@ window.DASH_SHOP = (() => {
     status: card('sh-status', 'Shop', 'shop.exe', '店'),
     todo: card('sh-todo', 'To-do', 'your_todo.txt', '用事'),
     activity: card('sh-activity', 'Activity', 'activity.log', '記録'),
-    items: card('sh-items', 'Items', 'inventory.db', '在庫'),
     money: card('sh-money', 'Money', 'money.xls', 'お金'),
-    control: card('sh-control', 'Control', 'control.exe', '操縦'),
+    items: card('sh-items', 'Items', 'inventory.db', '在庫'),
+    // Control (API key, phone sync, price changes, notes) lives in Settings › Shop since 1.17.1
+    control: h('div', 'sh-body sh-settings'),
   };
+  if (window.DASH_SETTINGS) DASH_SETTINGS.add({ id: 'shop', label: 'Shop', order: 55, render(el) {
+    el.append(C.control);
+    if (S) { try { renderControl(); } catch (e) { C.control.replaceChildren(note(`Couldn't show this: ${e.message}`)); } }
+    else C.control.replaceChildren(note('Loading the shop…'));
+    load(true);
+  } });
 
   // ---------- Small helpers ----------
   const note = (t) => h('p', 'w-note', t);
@@ -197,7 +204,7 @@ window.DASH_SHOP = (() => {
       const o = h('option', null, t); o.value = v; o.selected = (c.runModel || 'auto') === v; model.append(o);
     }
     model.onchange = async () => { if (await send('model', { model: model.value })) toast(sentMsg(`Runs now use ${model.value}`, 'Model change sent.')); };
-    acts.append(model);
+    acts.append(model, button('Settings ›', 'ghost', () => { if (window.DASH_SETTINGS) DASH_SETTINGS.open('shop'); }));
     C.status.replaceChildren(row, acts, h('p', `w-sub sh-where${pcOnline() || source === 'demo' ? '' : ' bad'}`, where));
   }
 
@@ -376,7 +383,12 @@ window.DASH_SHOP = (() => {
       costs.append(r);
     }
     if (!S.expenses.length) costs.append(note('No costs yet. Add API credit, packaging or stock you bought.'));
-    C.money.replaceChildren(row, h('p', 'sh-sub', 'Sales per week'), chart, h('p', 'sh-sub', 'Costs'), f, costs);
+    const cols = h('div', 'sh-mcols');
+    const left = h('div', 'sh-mcol'), right = h('div', 'sh-mcol');
+    left.append(h('p', 'sh-sub', 'Sales per week'), chart);
+    right.append(h('p', 'sh-sub', 'Costs'), f, costs);
+    cols.append(left, right);
+    C.money.replaceChildren(row, cols);
   }
 
   function renderControl() {
@@ -441,9 +453,11 @@ window.DASH_SHOP = (() => {
     if (!S) return renderEmpty();
     badge();
     window.dispatchEvent(new CustomEvent('dash:shop'));
+    // Settings › Shop open: keep it up to date too
+    if (C.control.isConnected) { try { renderControl(); } catch (e) { console.warn('[shop]', e); } }
     if (page.hidden) return;
     const keep = page.scrollTop;
-    for (const [fn, el] of [[renderStatus, C.status], [renderTodo, C.todo], [renderActivity, C.activity], [renderItems, C.items], [renderMoney, C.money], [renderControl, C.control]]) {
+    for (const [fn, el] of [[renderStatus, C.status], [renderTodo, C.todo], [renderActivity, C.activity], [renderItems, C.items], [renderMoney, C.money]]) {
       try { fn(); } catch (e) { console.warn('[shop]', e); el.replaceChildren(note(`Couldn't show this part: ${e.message}`)); }
     }
     page.scrollTop = keep;
