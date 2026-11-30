@@ -733,3 +733,13 @@ html.nh .dl-seg i.on { background: var(--eva); }
 html.nh .dl-dcard { background: var(--paper); }
 html.nh .dock-badge { border-radius: 0; background: var(--red); }
 html.nh .dl-big, html.nh .dl-of { font-family: var(--font-display); }
+
+/* Shop page (1.17.0): flat Huisstijl boxes instead of the soft rounded ones */
+html.nh :is(.sh-stat, .sh-todo, .sh-item, .sh-note) { border-radius: 0; background: var(--paper-raised); color: var(--ink); box-shadow: 2px 2px 0 var(--ink); }
+html.nh :is(.sh-stat, .sh-todo, .sh-item, .sh-note) .w-sub { color: color-mix(in srgb, var(--ink) 65%, transparent); }
+html.nh .sh-link { color: var(--ink); }
+html.nh .sh-stat.hi b { color: #1f8f52; }
+html.nh .sh-act.you { background: color-mix(in srgb, var(--sky) 25%, transparent); }
+html.nh :is(.sh-thumb, .sh-tag, .sh-col i, .tb-shop-badge) { border-radius: 0; }
+html.nh .sh-col i { background: var(--sky); }
+html.nh .sh-box { border-bottom-color: color-mix(in srgb, var(--ink) 20%, transparent); }

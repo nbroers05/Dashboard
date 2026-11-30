@@ -411,7 +411,7 @@
     if (open) {
       window.dispatchEvent(new CustomEvent('dash:page', { detail: 'games' }));
       if (!fromHash && location.hash !== '#games') {
-        if (location.hash === '#feeds' || location.hash === '#mydata') history.replaceState(null, '', '#games');
+        if (['#feeds', '#mydata', '#shop'].includes(location.hash)) history.replaceState(null, '', '#games');
         else { history.pushState(null, '', '#games'); pushed = true; }
       }
       window.scrollTo(0, 0);

@@ -3,6 +3,12 @@
 Every dashboard version, newest first, one table per day. Version is `1.MINOR.PATCH` (big request = MINOR, small fix = PATCH).
 Everything before 1.0.0 (versions 1 to 0.60.2): `docs/archive/CHANGELOG-pre-1.0.md`.
 
+## 30 November 2026
+
+| Version | What |
+|---|---|
+| 1.17.0 | **Vinted shop in the dashboard** (replaces the separate Vinted Shop app on the PC). New **Shop** tab in the dock/rail (bag icon in the top bar, address `#shop`) with shop.exe (open/paused, last run, to-dos, profit, Pause, Start run, model), your_todo.txt (tick off, Approve/No for buys), activity.log (+ note to Claude), inventory.db (Listed/Reserved/Sold/Shipped/All, covers on the PC, new price per item), money.xls (sold, costs, profit, sales per week, add/remove costs with +21% VAT) and control.exe (API key, phone sync, price changes waiting, notes). On the PC it talks to the helper directly; elsewhere it reads the shop from Supabase and sends actions the PC picks up within a minute (runs started that way are remote: no buying). Red badge on Shop with the open to-dos, and "N Vinted parcels to ship" / "N Vinted buys to approve" in the day line. The helper (`helper/shop.py`) now does the shop's background work: actions, the Supabase sync with the Vinted phone app, photos from the phone, starting runs. `?demo` shows a made-up shop. |
+
 ## 22 November 2026
 
 | Version | What |

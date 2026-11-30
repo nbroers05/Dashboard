@@ -4,18 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0e0e0f">
-  <link rel="manifest" href="manifest.webmanifest?v=1.16.0">
+  <link rel="manifest" href="manifest.webmanifest?v=1.17.0">
   <title>Dashboard</title>
   <!-- Own logo: the dashboard in small -->
-  <link rel="icon" href="favicon.svg?v=1.16.0" type="image/svg+xml">
-  <link rel="icon" href="favicon-32.png?v=1.16.0" type="image/png" sizes="32x32">
-  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=1.16.0">
+  <link rel="icon" href="favicon.svg?v=1.17.0" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png?v=1.17.0" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=1.17.0">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400..800&family=Source+Serif+4:opsz,wght@8..60,400..700&family=VT323&family=DotGothic16&family=Shippori+Mincho+B1:wght@700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap">
   <!-- ?v=1.MINOR.PATCH: bump on every change (see CLAUDE.md); everything else gets the same number via dash.js -->
-  <link rel="stylesheet" href="style.css?v=1.16.0">
-  <link rel="stylesheet" href="housestyle.css?v=1.16.0">
+  <link rel="stylesheet" href="style.css?v=1.17.0">
+  <link rel="stylesheet" href="housestyle.css?v=1.17.0">
   <!-- One-time conversion of saved settings from before 1.7.0 (Dutch names and values became English).
        Runs on every load but only changes something once; both storages because "don't remember" uses sessionStorage. -->
   <script>window.DASH_OLD_THEME_IDS = { standaard: 'default', herfst: 'autumn', lente: 'spring', zomer: 'summer', kerst: 'christmas', oudennieuw: 'newyear', valentijn: 'valentine', pasen: 'easter', koningsdag: 'kingsday', bevrijdingsdag: 'liberationday', verjaardag: 'birthday', tentamen: 'exams' };
@@ -52,7 +52,7 @@
   <script>try { var d = document.documentElement, s = JSON.parse(localStorage.getItem('theme.settings') || '{}'), p = new URLSearchParams(location.search), q = p.get('style'), st = q || (s.styleV === 2 ? s.style : 'housestyle'); if (st !== 'legacy' && st !== 'modern') { d.classList.add('nh-want'); if (innerWidth > 700) d.classList.add('nh'); var hr = new Date().getHours(), so = p.get('mood') || (s.mood && s.mood !== 'auto' ? s.mood : null); d.setAttribute('data-mood', so || (innerWidth > 700 && (hr < 8 || hr >= 17) ? 'titlecard' : 'digital')); } } catch (e) {}</script>
 </head>
 <body>
-  <script src="room.js?v=1.16.0"></script>
+  <script src="room.js?v=1.17.0"></script>
   <main class="dashboard">
 
     <!-- Top bar: clock, date, shortcuts, search -->
@@ -79,6 +79,9 @@
         </button>
         <button class="tb-btn tb-games" aria-label="Games" aria-pressed="false" title="Games">
           <svg viewBox="0 0 24 24"><path d="M7 7h10a5 5 0 0 1 4.9 6l-.8 4a2.5 2.5 0 0 1-4.3 1.2L14.5 16h-5l-2.3 2.2A2.5 2.5 0 0 1 2.9 17l-.8-4A5 5 0 0 1 7 7zm0 3v1.5H5.5v2H7V15h2v-1.5h1.5v-2H9V10H7zm9.25 1a1.25 1.25 0 1 0 0 2.5 1.25 1.25 0 0 0 0-2.5zm-2.5 2.5a1.25 1.25 0 1 0 0 2.5 1.25 1.25 0 0 0 0-2.5z"/></svg>
+        </button>
+        <button class="tb-btn tb-shop" aria-label="Shop" aria-pressed="false" title="Shop">
+          <svg viewBox="0 0 24 24"><path d="M7 7V6a5 5 0 0 1 10 0v1h3l-1 14H5L4 7h3zm2 0h6V6a3 3 0 0 0-6 0v1zm-1 3v2h2v-2H8zm6 0v2h2v-2h-2z"/></svg>
         </button>
         <button class="tb-btn tb-focus" aria-label="Focus mode" aria-pressed="false" title="Start focus mode">
           <svg viewBox="0 0 24 24"><path d="M15 1H9v2h6V1zm-4 13h2V8h-2v6zm8.03-6.61 1.42-1.42c-.43-.51-.9-.99-1.41-1.41l-1.42 1.42A8.96 8.96 0 0 0 12 4a9 9 0 1 0 9 9c0-2.12-.74-4.07-1.97-5.61zM12 20a7 7 0 1 1 0-14 7 7 0 0 1 0 14z"/></svg>
@@ -322,19 +325,20 @@
 
   <div id="toast" role="status"></div>
 
-  <script src="config.js?v=1.16.0"></script>
-  <script src="vault.js?v=1.16.0"></script>
-  <script src="dash.js?v=1.16.0"></script>
-  <script src="sync.js?v=1.16.0"></script>
-  <script src="topbar.js?v=1.16.0"></script>
-  <script src="settings.js?v=1.16.0"></script>
-  <script src="housestyle.js?v=1.16.0"></script>
-  <script src="themes.js?v=1.16.0"></script>
-  <script src="focus.js?v=1.16.0"></script>
-  <script src="feeds.js?v=1.16.0"></script>
-  <script src="mydata.js?v=1.16.0"></script>
-  <script src="daily.js?v=1.16.0"></script>
-  <script src="games.js?v=1.16.0"></script>
+  <script src="config.js?v=1.17.0"></script>
+  <script src="vault.js?v=1.17.0"></script>
+  <script src="dash.js?v=1.17.0"></script>
+  <script src="sync.js?v=1.17.0"></script>
+  <script src="topbar.js?v=1.17.0"></script>
+  <script src="settings.js?v=1.17.0"></script>
+  <script src="housestyle.js?v=1.17.0"></script>
+  <script src="themes.js?v=1.17.0"></script>
+  <script src="focus.js?v=1.17.0"></script>
+  <script src="feeds.js?v=1.17.0"></script>
+  <script src="mydata.js?v=1.17.0"></script>
+  <script src="daily.js?v=1.17.0"></script>
+  <script src="games.js?v=1.17.0"></script>
+  <script src="shop.js?v=1.17.0"></script>
   <!-- dash.js loads the rest in this order: right away, or with ?mini=1 only when you open the full dashboard -->
   <script>
     DASH.boot([

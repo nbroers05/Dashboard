@@ -1,7 +1,7 @@
 'use strict';
 
 // The one navigation of the website (since 1.11.0, big idea "One website"): the same tabs on every screen, in the same
-// order: Today, Planner, Data, Feeds, Games, Settings. Desk/laptop: narrow icon bar on the left (with the logo that turns on
+// order: Today, Planner, Data, Feeds, Games, Shop (1.17.0), Settings. Desk/laptop: narrow icon bar on the left (with the logo that turns on
 // minimal mode). Portrait (tall): the same tabs as a dock at the bottom, where the More bar used to be; after 5 minutes
 // without mouse or keyboard it goes back to Today by itself. The phone has its own tab bar (phone.js) with the same tabs.
 // desk.js turns it on and off: DASH_RAIL.enter(dash, 'desk' | 'tall').
@@ -46,10 +46,11 @@ window.DASH_RAIL = (() => {
   // Games: the same icon as its (hidden here) top-bar button
   const copyIcon = (sel) => { const b = $(sel); const svg = b && b.querySelector('svg'); return svg ? svg.outerHTML : ''; };
   ICON.games = copyIcon('.tb-games');
+  ICON.shop = copyIcon('.tb-shop');
   const top = h('div', 'rail-top');
   top.append(logo, item('today', 'Today', () => go('today')), item('planner', 'Planner', () => go('planner')),
     item('mydata', 'Data', () => go('mydata')), item('feeds', 'Feeds', () => go('feeds')),
-    item('games', 'Games', () => go('games')));
+    item('games', 'Games', () => go('games')), ...($('.tb-shop') ? [item('shop', 'Shop', () => go('shop'))] : []));
   const dot = h('i', 'rail-dot');
   dot.hidden = true;
   btns.feeds.append(dot);
@@ -60,10 +61,19 @@ window.DASH_RAIL = (() => {
   const puzzles = () => { const n = window.DASH_DAILY ? DASH_DAILY.left() : 0; badge.hidden = !n; badge.textContent = String(n); btns.games.title = n ? `Games · ${n} puzzle${n === 1 ? '' : 's'} left` : 'Games'; };
   window.addEventListener('dash:daily', puzzles);
   puzzles();
+  // Shop: red badge with the open Vinted to-dos (shop.js)
+  if (btns.shop) {
+    const sBadge = h('span', 'dock-badge');
+    sBadge.hidden = true;
+    btns.shop.append(sBadge);
+    const shopCount = () => { const n = window.DASH_SHOP && DASH_SHOP.count ? DASH_SHOP.count() : 0; sBadge.hidden = !n; sBadge.textContent = String(n); btns.shop.title = n ? `Shop · ${n} to-do` : 'Shop'; };
+    window.addEventListener('dash:shop', shopCount);
+    shopCount();
+  }
   rail.append(top, item('settings', 'Settings', () => { const s = $('.tb-settings'); if (s) s.click(); }));
 
   // ---------- Which page is open ----------
-  const PAGES = { feeds: ['feeds-open', '.tb-feeds'], mydata: ['mydata-open', '.tb-mydata'], games: ['games-open', '.tb-games'] };
+  const PAGES = { feeds: ['feeds-open', '.tb-feeds'], mydata: ['mydata-open', '.tb-mydata'], games: ['games-open', '.tb-games'], shop: ['shop-open', '.tb-shop'] };
   function current() {
     if (document.body.classList.contains('agenda-open')) return 'planner';
     for (const [id, [cls]] of Object.entries(PAGES)) if (document.body.classList.contains(cls)) return id;
@@ -130,7 +140,7 @@ window.DASH_RAIL = (() => {
       document.body.classList.add('agenda-open');
       placeLayer();
       if (!fromHash && location.hash !== '#agenda') {
-        if (['#feeds', '#mydata', '#games'].includes(location.hash)) history.replaceState(null, '', '#agenda');
+        if (['#feeds', '#mydata', '#games', '#shop'].includes(location.hash)) history.replaceState(null, '', '#agenda');
         else { history.pushState(null, '', '#agenda'); pushed = true; }
       }
     } else {

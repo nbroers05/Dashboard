@@ -9,6 +9,9 @@ Also keeps a log (notifications-log.csv, only on this PC): per new notification 
 The notification center is read every 10 s in the background (Windows itself takes ~3 s for that); /notifications answers
 from that memory. The daily task of the private repo dashboard-data counts the notifications per app per hour from it.
 
+Since dashboard 1.17.0 it also runs the Vinted shop (shop.py): /shop/state, /shop/photo/<path>, POST /shop/<action>,
+and the shop's Supabase sync in the background.
+
 Endpoints: /notifications, /dismiss/<id>, /link (Google and Spotify linking page). The old Dutch names /meldingen,
 /weg/<id> and /koppel still work as aliases for one version (dashboard 1.7.x); remove them after that.
 /oauth and /spotify-oauth keep their names: they are registered redirect URIs.
