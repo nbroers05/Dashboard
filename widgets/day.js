@@ -847,7 +847,10 @@ DASH.widget('w-day', (card, body, guard) => {
   function tallFit() {
     const avail = tallRoom();
     if (avail < 0) return parseInt(scroll.style.maxHeight, 10) || 0;
+    const was = scroll.style.maxHeight;
     scroll.style.maxHeight = avail ? `${avail}px` : '';
+    // New height: scroll to the clock again once this drawing is done
+    if (avail && scroll.style.maxHeight !== was) setTimeout(() => { placed = false; toNow(); }, 60);
     return avail;
   }
   // Tiles above the week load later and change height: fit again when the room changes
