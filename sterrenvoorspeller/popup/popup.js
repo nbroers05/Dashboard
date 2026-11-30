@@ -6,6 +6,34 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const friendVal = id => $(id).value === '' ? null : +$(id).value;
 
+// Ingebed via het menu-item "Sterren" op Letterboxd (content/nav.js): dan is er geen
+// actieve-tab-API nodig, de pagina geeft zijn adres en titel mee in de URL.
+const EMBED = new URLSearchParams(location.search);
+const embedded = EMBED.get('embed') === '1';
+if (embedded) document.documentElement.classList.add('embedded');
+async function activeTab() {
+  if (embedded) return { id: null, url: EMBED.get('url') || '', title: EMBED.get('title') || '' };
+  const [tab] = await browser.tabs.query({ active: true, currentWindow: true });
+  return tab || null;
+}
+// Naar een adres in de Letterboxd-tab (of een nieuwe tab) en de popup dicht.
+async function goTo(url) {
+  if (embedded) { window.top.location.href = url; return; }
+  const tab = await activeTab();
+  if (tab && /^https:\/\/letterboxd\.com\//.test(tab.url || '')) await browser.tabs.update(tab.id, { url });
+  else await browser.tabs.create({ url });
+  window.close();
+}
+// Filmgegevens: ingebed zelf de pagina lezen, anders het content script van de tab vragen.
+async function filmOf(tab) {
+  if (!embedded) return browser.tabs.sendMessage(tab.id, { type: 'lbv:film' });
+  const F = globalThis.LBVfilm;
+  const slug = new URL(tab.url).pathname.split('/')[2];
+  const doc = F.html2doc(await (await F.get(tab.url)).text());
+  const [film, { ratings, known }] = await Promise.all([F.parseFilm(doc, slug), F.friendRatings(slug)]);
+  return { film, known, f: F.toFeatures(film, ratings) };
+}
+
 globalThis.LBVloadFonts();
 Object.keys(R).sort().forEach(d => { const o = document.createElement('option'); o.value = d; o.label = (R[d] > 0 ? '+' : '') + nl(R[d]) + ' ster, ' + RN[d] + ' films'; $('regielijst').appendChild(o); });
 document.querySelectorAll('select.friend').forEach(sel => { for (let s = 0.5; s <= 5; s += 0.5) { const o = document.createElement('option'); o.value = s; o.textContent = halfLabel(s) + ' ster'; sel.appendChild(o); } });
@@ -34,10 +62,12 @@ function load(f) {
   shownSlug = f.slug || null; $('open').hidden = !shownSlug;
 }
 
+// Films die je al gezien hebt vallen uit de ranglijst (lib/watched.js).
+let watched = new Set();
 const watchPredict = f => predict({ crowd: f.crowd, n: f.n || 1000, jp: !!f.japans, com: !!f.komedie, fam: !!f.familie, streng: true, loeka: f.loeka, marijn: f.marijn == null ? null : f.marijn, regie: f.regisseur }).value;
 function list() {
   const q = $('q').value.trim().toLowerCase(); const nojp = $('nojp').checked;
-  const items = W.filter(f => f.crowd != null && (!q || f.film.toLowerCase().includes(q)) && (!nojp || !f.japans))
+  const items = W.filter(f => f.crowd != null && !watched.has(f.slug) && (!q || f.film.toLowerCase().includes(q)) && (!nojp || !f.japans))
     .map(f => ({ ...f, p: watchPredict(f) }))
     .sort((a, b) => b.p - a.p);
   $('count').textContent = items.length + ' films';
@@ -65,7 +95,7 @@ function loadCurrent() {
 $('back').addEventListener('click', loadCurrent);
 
 function loadTop() {
-  const first = W.filter(f => f.crowd != null).map(f => ({ f, p: watchPredict(f) })).sort((a, b) => b.p - a.p)[0];
+  const first = W.filter(f => f.crowd != null && !watched.has(f.slug)).map(f => ({ f, p: watchPredict(f) })).sort((a, b) => b.p - a.p)[0];
   if (first) { load(first.f); const b = document.querySelector('.row'); if (b) b.classList.add('sel'); } else render();
 }
 
@@ -73,11 +103,7 @@ function loadTop() {
 let shownSlug = null;
 $('open').addEventListener('click', async () => {
   if (!shownSlug) return;
-  const url = S.filmUrl(shownSlug);
-  const [tab] = await browser.tabs.query({ active: true, currentWindow: true });
-  if (tab && /^https:\/\/letterboxd\.com\//.test(tab.url || '')) await browser.tabs.update(tab.id, { url });
-  else await browser.tabs.create({ url });
-  window.close();
+  await goTo(S.filmUrl(shownSlug));
 });
 
 // Rechterpaneel: je watchlist, of de lijst die in de actieve tab openstaat.
@@ -126,16 +152,21 @@ $('grant-btn').addEventListener('click', () => {
   browser.permissions.request(SITE).then(async ok => {
     if (!ok) return;
     $('grant').hidden = true;
-    const [tab] = await browser.tabs.query({ active: true, currentWindow: true });
-    if (tab && /^https:\/\/letterboxd\.com\//.test(tab.url || '')) browser.tabs.reload(tab.id); // content scripts laden
-    window.close();
+    const tab = await activeTab();
+    if (tab && /^https:\/\/letterboxd\.com\//.test(tab.url || '')) await goTo(tab.url); // content scripts laden
+    else window.close();
   });
 });
 
 (async () => {
-  if (!(await hasSite())) $('grant').hidden = false;
+  if (globalThis.LBVwatchedStored) {
+    const known = await globalThis.LBVwatchedStored();
+    if (known) { watched = known; list(); }
+    globalThis.LBVwatchedUpdate().then(s => { if (s && s.size !== watched.size) { watched = s; list(); } });
+  }
+  try { if (!(await hasSite())) $('grant').hidden = false; } catch (e) {}
   let tab = null;
-  try { [tab] = await browser.tabs.query({ active: true, currentWindow: true }); } catch (e) {}
+  try { tab = await activeTab(); } catch (e) {}
   const listSrc = tab && globalThis.LBVlistSource(tab.url || '');
   if (listSrc) {
     setSource(listSrc, listTitle(tab.title));
@@ -148,9 +179,16 @@ $('grant-btn').addEventListener('click', () => {
   }
   try {
     if (tab && /^https:\/\/letterboxd\.com\/film\/[^/]+\/?$/.test(tab.url || '')) {
-      const data = await browser.tabs.sendMessage(tab.id, { type: 'lbv:film' });
+      const data = await filmOf(tab);
       if (data && data.f.crowd != null) { current = data; loadCurrent(); return; }
     }
   } catch (e) { /* geen filmpagina of content script nog niet klaar */ }
   loadTop();
 })();
+
+// Ingebed: de hoogte doorgeven, zodat het venster op Letterboxd precies past.
+if (embedded) {
+  const send = () => parent.postMessage({ lbv: 'size', h: document.documentElement.scrollHeight }, '*');
+  new ResizeObserver(send).observe(document.body);
+  send();
+}

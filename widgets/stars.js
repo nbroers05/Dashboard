@@ -2,10 +2,12 @@
 
 // Film tonight: the top film of your watchlist according to the Sterrenvoorspeller, with a poster (TMDB).
 // "Predict a film" opens the real Sterrenvoorspeller popup in a panel.
-// With Sterrenvoorspeller 0.2.2+ in Firefox the extension sends your updated watchlist here.
+// With Sterrenvoorspeller 0.2.2+ in Firefox the extension sends your updated watchlist here,
+// and since 0.3.1 also the films you've watched (those drop out of the ranking).
 DASH.widget('w-stars', async (card, body, guard) => {
   const { h, store, dec, img } = DASH;
   const KEY = 'lbv:wl';
+  const WATCHED = 'lbv:watched'; // { t, slugs } - also read by the popup copy through the shim
   const POSTERS = 'tmdb.posters';
   const TMDB_KEY = (window.DASHBOARD_CONFIG || {}).tmdbApiKey || '';
   const BASE = 'sterrenvoorspeller/';
@@ -29,9 +31,7 @@ DASH.widget('w-stars', async (card, body, guard) => {
   }).value;
 
   function topFilms(n) {
-    const stored = store.get(KEY);
-    const list = (stored && stored.items) || globalThis.LBV_WATCHLIST || [];
-    return list.filter((f) => f.crowd != null).map((f) => ({ ...f, p: predict(f) })).sort((a, b) => b.p - a.p).slice(0, n);
+    return watchlist().filter((f) => f.crowd != null).map((f) => ({ ...f, p: predict(f) })).sort((a, b) => b.p - a.p).slice(0, n);
   }
   const topFilm = () => topFilms(1)[0];
 
@@ -39,7 +39,8 @@ DASH.widget('w-stars', async (card, body, guard) => {
   const norm = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '');
   function watchlist() {
     const stored = store.get(KEY);
-    return (stored && stored.items) || globalThis.LBV_WATCHLIST || [];
+    const seen = new Set((store.get(WATCHED) || {}).slugs || []);
+    return ((stored && stored.items) || globalThis.LBV_WATCHLIST || []).filter((f) => !seen.has(f.slug));
   }
   function share() {
     const list = watchlist().filter((f) => f.crowd != null);
@@ -223,10 +224,15 @@ DASH.widget('w-stars', async (card, body, guard) => {
   window.addEventListener('dash:layout', guard(() => render()));
 
   window.addEventListener('message', guard((e) => {
-    if (e.source !== window || !e.data || e.data.source !== 'sterrenvoorspeller' || !e.data.wl) return;
-    const old = store.get(KEY);
-    if (old && old.t === e.data.wl.t) return;
-    store.set(KEY, e.data.wl);
+    if (e.source !== window || !e.data || e.data.source !== 'sterrenvoorspeller') return;
+    const { wl, watched } = e.data;
+    const old = store.get(KEY) || {};
+    const oldSeen = store.get(WATCHED) || {};
+    const newWl = wl && old.t !== wl.t;
+    const newSeen = watched && (oldSeen.slugs || []).length !== watched.slugs.length;
+    if (!newWl && !newSeen) return;
+    if (newWl) store.set(KEY, wl);
+    if (newSeen) store.set(WATCHED, watched);
     share();
     render();
     const frame = pop && pop.body.querySelector('iframe');
