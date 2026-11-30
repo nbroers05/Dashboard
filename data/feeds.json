@@ -4,6 +4,18 @@
    "name": "NOS",
    "items": [
     {
+     "title": "Israël geeft groen licht voor proef met internationale troepenmacht in Gaza",
+     "link": "https://nos.nl/l/2641600",
+     "time": "2026-11-29T23:00:35+01:00",
+     "img": "https://images.cdn.nos.nl/2/e/H/k/W/Z/c8QA5TQqwoK7Yt3A7fDGpjgK9kDEeoHPeWpRwm/8x95x3984x2241-1024x576.webp"
+    },
+    {
+     "title": "14-jarige jongen verongelukt in Duitse wildwaterbaan",
+     "link": "https://nos.nl/l/2641593",
+     "time": "2026-11-29T22:12:23+01:00",
+     "img": "https://images.cdn.nos.nl/8/2/Z/k/X/6/tYmGPmzxv7dvLC3nHwBuv4gktdx7Guauj5EzhMo/0x180x512x288-512x288.webp"
+    },
+    {
      "title": "Belgische vliegclub gedupeerd door illegale nachtelijke 'car meeting'",
      "link": "https://nos.nl/l/2641591",
      "time": "2026-11-29T20:59:19+01:00",
@@ -16,10 +28,10 @@
      "img": "https://images.cdn.nos.nl/6/6/n/B/2/7/gAyKyfh4aFgjVfKwUNHXMfCBzM1eZbQ88xvzATS/458x390x3744x2106-1024x576.webp"
     },
     {
-     "title": "Exitpoll: rechts-conservatieve Partido Popular grootste bij Spaanse verkiezingen",
+     "title": "Rechts-conservatieve PP wint Spaanse verkiezingen, radicaal-rechts flink groter",
      "link": "https://nos.nl/l/2641582",
      "time": "2026-11-29T20:12:09+01:00",
-     "img": "https://images.cdn.nos.nl/5/4/Y/v/m/X/NzirGCjHRM3hyqU4MErYo79caNevBeARQ5JGQU6/8x4x3984x2241-1024x576.webp"
+     "img": "https://images.cdn.nos.nl/4/6/e/b/Z/i/qsCzbRhepU5DkNFX9CkAhze8wc7hstquySZpyva/8x340x3984x2241-1024x576.webp"
     },
     {
      "title": "Grote kans op mist, code geel in westelijke helft van het land",
@@ -80,24 +92,30 @@
      "link": "https://nos.nl/l/2641526",
      "time": "2026-11-29T14:58:22+01:00",
      "img": "https://images.cdn.nos.nl/2/H/D/r/c/Y/8CbLaDnbZNyETRQdWrAGcohkSN3fTDYUbaAGj5L/8x156x3984x2241-1024x576.webp"
-    },
-    {
-     "title": "Straatpastor met bakfiets op zoek naar daklozen in Rotterdam: 'Geen agenda'",
-     "link": "https://nos.nl/l/2641521",
-     "time": "2026-11-29T14:43:21+01:00",
-     "img": "https://images.cdn.nos.nl/1/6/S/4/z/3/W7c3U2hU3eXfUFv2EBvPJSTAMaAU2yxYmrURg6L/6x114x624x351-624x351.webp"
-    },
-    {
-     "title": "Slachtoffer schietpartij N11 is 17-jarige jongen, verdachten komen uit Turkije",
-     "link": "https://nos.nl/l/2641515",
-     "time": "2026-11-29T14:12:56+01:00",
-     "img": "https://images.cdn.nos.nl/8/G/a/e/i/Z/Hcz67GADgRn5HaApteW1FcYGvuHNQ1QEJRw1yet/280x215x2112x1188-1024x576.webp"
     }
    ]
   },
   {
    "name": "NOS Sport",
    "items": [
+    {
+     "title": "Doets haalt bij Players Championship Finals eerste majorfinale, maar verliest die",
+     "link": "https://nos.nl/l/2641603",
+     "time": "2026-11-30T00:39:58+01:00",
+     "img": "https://images.cdn.nos.nl/3/A/s/Q/2/2/ezZMwCr8Rj2RtDPg9yBj9fjqCg2x1GBLHPxGXoj/6x43x2128x1197-1024x576.webp"
+    },
+    {
+     "title": "Italianen veroveren ten koste van Spanje voor vierde keer op rij Davis Cup",
+     "link": "https://nos.nl/l/2641602",
+     "time": "2026-11-29T23:14:03+01:00",
+     "img": "https://images.cdn.nos.nl/6/3/Y/g/i/C/HminM4kbz72GZq7BxHF51cBfHxhKtjhw59MmNEv/161x130x3680x2070-1024x576.webp"
+    },
+    {
+     "title": "Twente naar tweede plaats door eenvoudige zege op teleurstellend NEC",
+     "link": "https://nos.nl/l/2641594",
+     "time": "2026-11-29T22:18:33+01:00",
+     "img": "https://images.cdn.nos.nl/8/2/c/R/A/y/zZYUTtEbsYdBFebZLiiLPiedtJx1PHBsMGarFPJ/237x356x3504x1971-1024x576.webp"
+    },
     {
      "title": "Malen scoort, geeft assist en valt geblesseerd uit bij ruime zege AS Roma",
      "link": "https://nos.nl/l/2641592",
@@ -123,7 +141,7 @@
      "img": "https://images.cdn.nos.nl/3/6/2/j/U/1/LkpxyLXfCmaN9DgWWRTciXh8AsANpyhQWetLHA8/8x99x3984x2241-1024x576.webp"
     },
     {
-     "title": "AZ profiteert met gelijkspel bij PEC Zwolle niet van puntenverlies Ajax en Feyenoord",
+     "title": "AZ profiteert met gelijkspel bij PEC niet van puntenverlies Ajax en Feyenoord",
      "link": "https://nos.nl/l/2641571",
      "time": "2026-11-29T18:59:05+01:00",
      "img": "https://images.cdn.nos.nl/2/E/1/q/u/E/u7B1WBuJ2XK2tmBHNVEUHDXAjs7oM9Ut6bp8CgY/5x503x3840x2160-1024x576.webp"
@@ -156,7 +174,7 @@
      "title": "Racelegende Márquez neemt met tweede plaats en gouden motor afscheid",
      "link": "https://nos.nl/l/2641532",
      "time": "2026-11-29T15:36:49+01:00",
-     "img": "https://images.cdn.nos.nl/6/7/K/K/y/x/kqj8gUB9WYmP9Frh8BRiWmmspmEedNSVfijMWcB/8x304x3984x2241-1024x576.webp"
+     "img": "https://images.cdn.nos.nl/3/3/q/u/n/z/U2fBsMcYttnqdEy386BKYNP51HDNpE3BKy3MawL/2x1x3776x2124-1024x576.webp"
     },
     {
      "title": "Nederlandse veldrijdsters voor het eerst sinds 2019 niet op wereldbekerpodium",
@@ -169,24 +187,6 @@
      "link": "https://nos.nl/l/2641527",
      "time": "2026-11-29T15:05:13+01:00",
      "img": "https://images.cdn.nos.nl/6/9/S/M/E/b/ZpCp7wy9tqKHaFEWt34HPrdS5PRFnXt1WvXMWsZ/6x240x3952x2223-1024x576.webp"
-    },
-    {
-     "title": "Maatoug eerste Nederlandse winnares Warandeloop sinds Hassan in 2015",
-     "link": "https://nos.nl/l/2641520",
-     "time": "2026-11-29T14:41:31+01:00",
-     "img": "https://images.cdn.nos.nl/2/B/K/i/T/9/JTFcR9Cf9HQN2N2WxUsb657cKxCs1s7VXw9v48R/0x0x3616x2034-1024x576.webp"
-    },
-    {
-     "title": "Davis Cup-loting tegen Brazilië drijft Nederlandse tennissers in het nauw",
-     "link": "https://nos.nl/l/2641519",
-     "time": "2026-11-29T14:38:28+01:00",
-     "img": "https://images.cdn.nos.nl/6/4/d/8/A/J/FnPRe8aciHLFunR7F1ZfeeoL2531ob6x1WXVVsf/8x243x3984x2241-1024x576.webp"
-    },
-    {
-     "title": "Interim Otten boekt meteen succes met FC Utrecht in spektakelstuk bij ADO",
-     "link": "https://nos.nl/l/2641516",
-     "time": "2026-11-29T14:13:34+01:00",
-     "img": "https://images.cdn.nos.nl/8/4/j/H/b/z/UAWwiHqEsw4YbknE1DMRhHnUdgAt8HEeMEDar39/8x52x3984x2241-1024x576.webp"
     }
    ]
   },
@@ -194,10 +194,34 @@
    "name": "NU.nl",
    "items": [
     {
-     "title": "Code geel tot en met maandagochtend in westen van het land vanwege dichte mist",
-     "link": "https://www.nu.nl/binnenland/6418214/code-geel-tot-en-met-maandagochtend-in-westen-van-het-land-vanwege-dichte-mist.html",
+     "title": "Sánchez klaar om oppositie in te gaan na nederlaag: 'Verdrietige avond'",
+     "link": "https://www.nu.nl/buitenland/6418223/sanchez-klaar-om-oppositie-in-te-gaan-na-nederlaag-verdrietige-avond.html",
+     "time": "2026-11-30T00:37:54+01:00",
+     "img": "https://images.nu.nl/m/laoxigjaii25_sqr256/46/0/990/990/sanchez-klaar-om-oppositie-in-te-gaan-na-nederlaag-verdrietige-avond.jpg"
+    },
+    {
+     "title": "Israël akkoord met proef internationale troepenmacht om Hamas te ontwapenen",
+     "link": "https://www.nu.nl/midden-oostenconflict/6418218/israel-akkoord-met-proef-internationale-troepenmacht-om-hamas-te-ontwapenen.html",
+     "time": "2026-11-29T23:03:38+01:00",
+     "img": "https://images.nu.nl/m/sspxxyvatsxl_sqr256/454/0/3872/3872/israel-akkoord-met-proef-internationale-troepenmacht-om-hamas-te-ontwapenen.jpg"
+    },
+    {
+     "title": "Podcast | 'Voor Verstappen was race in Qatar een wake-upcall'",
+     "link": "https://www.nu.nl/formule-1/6418222/voor-verstappen-was-race-in-qatar-een-wake-upcall.html",
+     "time": "2026-11-29T22:57:08+01:00",
+     "img": "https://images.nu.nl/m/fnhx8ryaazuu_sqr256/160/185/2679/2679/voor-verstappen-was-race-in-qatar-een-wake-upcall.jpg"
+    },
+    {
+     "title": "Video | Mist hangt magisch boven Amsterdamse gracht",
+     "link": "https://www.nu.nl/332758/video/mist-hangt-magisch-boven-amsterdamse-gracht.html",
+     "time": "2026-11-29T22:22:18+01:00",
+     "img": "https://images.nu.nl/m/3vuxe76as2pn_sqr256/842/1/1079/1079/mist-hangt-magisch-boven-amsterdamse-gracht.jpg"
+    },
+    {
+     "title": "Code geel tot en met maandagochtend in het westen vanwege dichte mist",
+     "link": "https://www.nu.nl/binnenland/6418214/code-geel-tot-en-met-maandagochtend-in-het-westen-vanwege-dichte-mist.html",
      "time": "2026-11-29T21:34:08+01:00",
-     "img": "https://images.nu.nl/m/lmcx3w3ah2tx_sqr256/38/2274/1530/1530/code-geel-tot-en-met-maandagochtend-in-westen-van-het-land-vanwege-dichte-mist.jpg"
+     "img": "https://images.nu.nl/m/lmcx3w3ah2tx_sqr256/38/2274/1530/1530/code-geel-tot-en-met-maandagochtend-in-het-westen-vanwege-dichte-mist.jpg"
     },
     {
      "title": "Duitse tiener dood gevonden in wildwaterbaan van zwembad",
@@ -206,10 +230,10 @@
      "img": "https://images.nu.nl/m/9i1xnsua1n7u_sqr256/63/0/596/596/duitse-tiener-dood-gevonden-in-wildwaterbaan-van-zwembad.jpg"
     },
     {
-     "title": "Eerste uitslagen Spanje: rechts blok het grootst, gevoelige tik voor premier Sánchez",
-     "link": "https://www.nu.nl/buitenland/6418184/eerste-uitslagen-spanje-rechts-blok-het-grootst-gevoelige-tik-voor-premier-sanchez.html",
+     "title": "Rechts blok het grootst bij Spaanse verkiezingen, premier Sánchez erkent verlies",
+     "link": "https://www.nu.nl/buitenland/6418184/rechts-blok-het-grootst-bij-spaanse-verkiezingen-premier-sanchez-erkent-verlies.html",
      "time": "2026-11-29T20:18:39+01:00",
-     "img": "https://images.nu.nl/m/1pvxjkcaxyvq_sqr256/765/0/3071/3071/eerste-uitslagen-spanje-rechts-blok-het-grootst-gevoelige-tik-voor-premier-sanchez.jpg"
+     "img": "https://images.nu.nl/m/3skxb2ma7rq0_sqr256/1396/0/5558/5558/rechts-blok-het-grootst-bij-spaanse-verkiezingen-premier-sanchez-erkent-verlies.jpg"
     },
     {
      "title": "Ontketende Donyell Malen verbetert 66 jaar oud record én loopt blessure op",
@@ -258,30 +282,6 @@
      "link": "https://www.nu.nl/algemeen/6418194/verstappen-eindigt-als-tweede-in-wk-stand-na-vierde-plek-in-qatar-zege-antonelli.html",
      "time": "2026-11-29T18:28:48+01:00",
      "img": "https://images.nu.nl/m/4y1xj0tahkfu_sqr256/593/0/1842/1842/verstappen-eindigt-als-tweede-in-wk-stand-na-vierde-plek-in-qatar-zege-antonelli.jpg"
-    },
-    {
-     "title": "Drie doden bij ongeluk met taxi en personenauto op N381 bij Eursinge",
-     "link": "https://www.nu.nl/binnenland/6418198/drie-doden-bij-ongeluk-met-taxi-en-personenauto-op-n381-bij-eursinge.html",
-     "time": "2026-11-29T18:05:35+01:00",
-     "img": "https://images.nu.nl/m/vvmxowzasdze_sqr256/477/0/1080/1080/drie-doden-bij-ongeluk-met-taxi-en-personenauto-op-n381-bij-eursinge.jpg"
-    },
-    {
-     "title": "Onbegrip bij Feyenoord over uitblijven rood Bissouma: 'Een cruciaal moment'",
-     "link": "https://www.nu.nl/voetbal/6418195/onbegrip-bij-feyenoord-over-uitblijven-rood-bissouma-een-cruciaal-moment.html",
-     "time": "2026-11-29T17:26:05+01:00",
-     "img": "https://images.nu.nl/m/wwyxkvbajez4_sqr256/858/1/2361/2361/onbegrip-bij-feyenoord-over-uitblijven-rood-bissouma-een-cruciaal-moment.jpg"
-    },
-    {
-     "title": "Feyenoord moet genoegen nemen met gelijkspel tegen Ajax na gemiste penalty",
-     "link": "https://www.nu.nl/voetbal/6418176/feyenoord-moet-genoegen-nemen-met-gelijkspel-tegen-ajax-na-gemiste-penalty.html",
-     "time": "2026-11-29T16:36:58+01:00",
-     "img": "https://images.nu.nl/m/5a6xf58az03s_sqr256/251/0/4000/4000/feyenoord-moet-genoegen-nemen-met-gelijkspel-tegen-ajax-na-gemiste-penalty.jpg"
-    },
-    {
-     "title": "Zwitsers stemmen voor soepelere wapenhandel Europa, Oekraïne profiteert niet",
-     "link": "https://www.nu.nl/buitenland/6418188/zwitsers-stemmen-voor-soepelere-wapenhandel-europa-oekraine-profiteert-niet.html",
-     "time": "2026-11-29T16:18:37+01:00",
-     "img": "https://images.nu.nl/m/gh3x89zarr0p_sqr256/1577/0/3243/3243/zwitsers-stemmen-voor-soepelere-wapenhandel-europa-oekraine-profiteert-niet.jpg"
     }
    ]
   }
