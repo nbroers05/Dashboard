@@ -40,6 +40,13 @@ except Exception as e:  # e.g. package not installed yet
     media = None
     MEDIA_ERROR = str(e)
 
+# Vinted shop (since 1.17.0, shop.py): same rule, a broken shop part never stops the helper
+try:
+    import shop
+except Exception as e:
+    shop = None
+    SHOP_ERROR = str(e)
+
 PORT = 8765
 # Only notifications from your phone (Phone Link). Set to False to show all Windows notifications.
 PHONE_ONLY = True
@@ -274,6 +281,27 @@ a.k{{display:inline-block;margin:6px 8px 6px 0;padding:12px 20px;border-radius:9
             self.end_headers()
             self.wfile.write(t[1])
             return
+        if path.startswith("/shop/photo/") and shop is not None:
+            # Item covers for the Shop tab (images from vinted-assistant/inbox|ready|done only)
+            p = shop.photo(urllib.parse.unquote(path[len("/shop/photo/"):]))
+            if not p:
+                return self.reply(404, {"error": "no photo"})
+            self.send_response(200)
+            self.cors()
+            self.send_header("Content-Type", p[0])
+            self.send_header("Cache-Control", "max-age=3600")
+            self.send_header("Content-Length", str(len(p[1])))
+            self.end_headers()
+            self.wfile.write(p[1])
+            return
+        if path == "/shop/state":
+            if self.headers.get("Origin") not in ALLOWED:
+                return self.reply(403, {"error": "not allowed"})
+            if shop is None:
+                return self.reply(503, {"error": f"shop not available: {SHOP_ERROR}"})
+            if not shop.available():
+                return self.reply(404, {"error": f"No shop folder at {shop.ROOT}"})
+            return self.reply(200, shop.state())
         if path in ("/wishes", "/wensen"):
             # Wish list (WISHES.md next to the repos), read-only and only for the dashboard
             if self.headers.get("Origin") not in ALLOWED:
@@ -312,6 +340,31 @@ a.k{{display:inline-block;margin:6px 8px 6px 0;padding:12px 20px;border-radius:9
                 return self.reply(200, vault.save(json.loads(self.rfile.read(length))))
             except (vault.VaultError, ValueError) as e:
                 return self.reply(400, {"error": str(e)})
+        # /shop/<action>: the Shop tab on this PC (pause, note, price, todo, expense, model, run, key, open, sync/link, sync/unlink)
+        if self.path.startswith("/shop/") and self.headers.get("Origin") in ALLOWED:
+            if shop is None or not shop.available():
+                return self.reply(503, {"error": "The shop isn't available on this PC."})
+            try:
+                length = int(self.headers.get("Content-Length") or 0)
+                body = json.loads(self.rfile.read(length) or b"{}") if 0 <= length < 100000 else {}
+            except ValueError:
+                return self.reply(400, {"error": "bad json"})
+            name = self.path[len("/shop/"):].strip("/")
+            if name == "key":
+                err = shop.save_key(body.get("key"))
+                return self.reply(400, {"error": err}) if err else self.reply(200, {"ok": True})
+            if name == "open":
+                return self.reply(*shop.open_link(body.get("url", "")))
+            if name == "sync/link":
+                err = shop.link(str(body.get("passphrase", "")))
+                return self.reply(400, {"error": err}) if err else self.reply(200, {"ok": True})
+            if name == "sync/unlink":
+                shop.unlink()
+                return self.reply(200, {"ok": True})
+            code, res = shop.act(name, body)
+            if code == 200:
+                shop.poke()
+            return self.reply(code, res)
         # /media/playpause|next|prev?id=...: control media
         if self.path.startswith("/media/") and self.headers.get("Origin") in ALLOWED and media is not None:
             path, _, query = self.path.partition("?")
@@ -342,6 +395,8 @@ def main():
         print(f"Port {PORT} is already in use: is the helper already running?", file=sys.stderr)
         return
     threading.Thread(target=refresh_loop, daemon=True).start()
+    if shop is not None:
+        shop.start()
     print(f"Notifications: http://127.0.0.1:{PORT}/notifications · Link Google: http://127.0.0.1:{PORT}/link (Ctrl+C to stop)")
     server.serve_forever()
 
