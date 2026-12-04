@@ -15,6 +15,20 @@
  ],
  "logs": [
   {
+   "title": "Coraline",
+   "year": 2009,
+   "rating": 2.5,
+   "watched": "2026-12-03",
+   "rewatch": false,
+   "liked": false,
+   "link": "https://letterboxd.com/marrie01/film/coraline/",
+   "slug": "coraline",
+   "tmdbId": "14836",
+   "poster": "https://image.tmdb.org/t/p/w342/4jeFXQYytChdZYE9JYO7Un87IlW.jpg",
+   "user": "Marrie01",
+   "name": "Margriet"
+  },
+  {
    "title": "The Exorcist",
    "year": 1973,
    "rating": 3.5,
@@ -235,20 +249,6 @@
    "slug": "weapons-2025",
    "tmdbId": "1078605",
    "poster": "https://image.tmdb.org/t/p/w342/cpf7vsRZ0MYRQcnLWteD5jK9ymT.jpg",
-   "user": "Marrie01",
-   "name": "Margriet"
-  },
-  {
-   "title": "Sinners",
-   "year": 2025,
-   "rating": 1.0,
-   "watched": "2026-10-29",
-   "rewatch": false,
-   "liked": false,
-   "link": "https://letterboxd.com/marrie01/film/sinners-2025/",
-   "slug": "sinners-2025",
-   "tmdbId": "1233413",
-   "poster": "https://image.tmdb.org/t/p/w342/4QMNBQrqo2alrqf8OQxkstUXHEU.jpg",
    "user": "Marrie01",
    "name": "Margriet"
   },

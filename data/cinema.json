@@ -1,5 +1,5 @@
 {
- "day": "2026-12-03",
+ "day": "2026-12-04",
  "sources": [
   "LantarenVenster"
  ],
@@ -144,7 +144,7 @@
      "url": "https://www.lantarenvenster.nl/programma/behemoth/",
      "day": null,
      "next": null,
-     "until": null
+     "until": "2026-12-09"
     }
    ]
   },
@@ -156,20 +156,6 @@
     {
      "cinema": "LantarenVenster",
      "url": "https://www.lantarenvenster.nl/programma/belle-sebastian/",
-     "day": null,
-     "next": null,
-     "until": null
-    }
-   ]
-  },
-  {
-   "title": "Bertolf",
-   "key": "bertolf",
-   "poster": null,
-   "shows": [
-    {
-     "cinema": "LantarenVenster",
-     "url": "https://www.lantarenvenster.nl/programma/bertolf/",
      "day": null,
      "next": null,
      "until": null
@@ -849,6 +835,20 @@
    ]
   },
   {
+   "title": "Hanna Paulsberg 'Belonging'",
+   "key": "hannapaulsbergbelonging",
+   "poster": null,
+   "shows": [
+    {
+     "cinema": "LantarenVenster",
+     "url": "https://www.lantarenvenster.nl/programma/hanna-paulsberg-belonging/",
+     "day": null,
+     "next": null,
+     "until": null
+    }
+   ]
+  },
+  {
    "title": "Het Geheim van Hotel New York",
    "key": "hetgeheimvanhotelnewyork",
    "poster": null,
@@ -928,7 +928,7 @@
      "url": "https://www.lantarenvenster.nl/programma/jacobs-ladder/",
      "day": null,
      "next": null,
-     "until": null
+     "until": "2026-12-08"
     }
    ]
   },
@@ -1969,6 +1969,20 @@
    ]
   },
   {
+   "title": "Tutu Puoane & West Coast Big Band",
+   "key": "tutupuoaneandwestcoastbigband",
+   "poster": null,
+   "shows": [
+    {
+     "cinema": "LantarenVenster",
+     "url": "https://www.lantarenvenster.nl/programma/tutu-puoane-west-coast-big-band/",
+     "day": null,
+     "next": null,
+     "until": null
+    }
+   ]
+  },
+  {
    "title": "Tyreek McDole",
    "key": "tyreekmcdole",
    "poster": null,
@@ -2088,6 +2102,20 @@
     {
      "cinema": "LantarenVenster",
      "url": "https://www.lantarenvenster.nl/programma/workshop-haken-2/",
+     "day": null,
+     "next": null,
+     "until": null
+    }
+   ]
+  },
+  {
+   "title": "Xavi Torres Trio",
+   "key": "xavitorrestrio",
+   "poster": null,
+   "shows": [
+    {
+     "cinema": "LantarenVenster",
+     "url": "https://www.lantarenvenster.nl/programma/xavi-torres-trio-27/",
      "day": null,
      "next": null,
      "until": null

@@ -2,6 +2,17 @@
  "user": "nbroers05",
  "logs": [
   {
+   "title": "Gail Daughtry and the Celebrity Sex Pass",
+   "year": 2026,
+   "rating": 2.5,
+   "watched": "2026-12-03",
+   "rewatch": false,
+   "liked": false,
+   "link": "https://letterboxd.com/nbroers05/film/gail-daughtry-and-the-celebrity-sex-pass/",
+   "tmdbId": "1476682",
+   "poster": "https://image.tmdb.org/t/p/w342/AiMy6QMlcrnTXQMJz5th20TwxUJ.jpg"
+  },
+  {
    "title": "But I'm a Cheerleader",
    "year": 1999,
    "rating": 3.5,
@@ -209,17 +220,6 @@
    "link": "https://letterboxd.com/nbroers05/film/the-creator-2023/",
    "tmdbId": "670292",
    "poster": "https://image.tmdb.org/t/p/w342/4MGGsAcifgLFYHwbSGCPYGqg23T.jpg"
-  },
-  {
-   "title": "Lars and the Real Girl",
-   "year": 2007,
-   "rating": 3.5,
-   "watched": "2026-08-30",
-   "rewatch": false,
-   "liked": false,
-   "link": "https://letterboxd.com/nbroers05/film/lars-and-the-real-girl/",
-   "tmdbId": "6615",
-   "poster": "https://image.tmdb.org/t/p/w342/nkAt4a7KIPc7Fi1BhxNHhYYbe2b.jpg"
   }
  ]
 }
