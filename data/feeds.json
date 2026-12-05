@@ -4,6 +4,12 @@
    "name": "NOS",
    "items": [
     {
+     "title": "Fort Hood-schutter Nidal Hasan geëxecuteerd door vuurpeloton",
+     "link": "https://nos.nl/l/2642466",
+     "time": "2026-12-05T20:23:56+01:00",
+     "img": "https://images.cdn.nos.nl/4/H/N/9/G/3/b2zkoRxemHZiaHefz7Y7T51VtdicsXmze3v6qcd/8x212x3984x2241-1024x576.webp"
+    },
+    {
      "title": "Man aangehouden na melding over mogelijke dreiging in trein bij Utrecht Centraal",
      "link": "https://nos.nl/l/2642446",
      "time": "2026-12-05T18:47:20+01:00",
@@ -16,7 +22,7 @@
      "img": "https://images.cdn.nos.nl/7/A/2/v/L/g/3PvK5fv5VCtpPPnSPNVZi8eT34o2nv9RNGWrtUd/3x338x3776x2124-1024x576.webp"
     },
     {
-     "title": "Schrijfster Margriet de Moor (85) overleden",
+     "title": "Margriet de Moor (85), voor wie schrijven een late roeping was, overleden",
      "link": "https://nos.nl/l/2642436",
      "time": "2026-12-05T17:51:02+01:00",
      "img": "https://images.cdn.nos.nl/2/7/4/5/F/r/3vYLGT6sQ4tdh2D8ZEwqyMZaLu9iVN95f7NyG7R/5x96x3104x1746-1024x576.webp"
@@ -64,7 +70,7 @@
      "img": "https://images.cdn.nos.nl/8/9/Z/c/N/V/KDiTkEpDCbPx7fjAWjg4rR6Sk88Jjyhy7Mj38PH/8x212x3984x2241-1024x576.webp"
     },
     {
-     "title": "Grote wateroverlast Rotterdam Alexandrium, winkels dicht op sinterklaaszaterdag",
+     "title": "Grote wateroverlast Rotterdam Alexandrium, deel winkels blijft dicht op sinterklaaszaterdag",
      "link": "https://nos.nl/l/2642398",
      "time": "2026-12-05T13:55:47+01:00",
      "img": "https://images.cdn.nos.nl/2/5/w/y/w/s/NNnKKRHoo6w1QeRqwcwTSo1KuoERUozYRyiVSks/8x212x3984x2241-1024x576.webp"
@@ -86,12 +92,6 @@
      "link": "https://nos.nl/l/2642378",
      "time": "2026-12-05T11:17:19+01:00",
      "img": "https://images.cdn.nos.nl/3/4/v/y/z/k/1Pssj39yBCbf7XkEdB8QUBQ4rbq5BZSpZkGjAdH/102x200x3744x2106-1024x576.webp"
-    },
-    {
-     "title": "John Wayne Airport krijgt andere naam, dus hernoemt Trump bos naar acteur",
-     "link": "https://nos.nl/l/2642375",
-     "time": "2026-12-05T11:08:43+01:00",
-     "img": "https://images.cdn.nos.nl/4/D/d/W/M/h/PJNNcCiGSySfr8zKVSiobnty4kZ6LxAwqPKanap/648x248x2272x1278-1024x576.webp"
     }
    ]
   },
@@ -99,10 +99,22 @@
    "name": "NOS Sport",
    "items": [
     {
+     "title": "Boodschap Van Bronckhorst over urgentie van winnen kwam niet aan: 'Snel omdraaien'",
+     "link": "https://nos.nl/l/2642460",
+     "time": "2026-12-05T19:48:29+01:00",
+     "img": "https://images.cdn.nos.nl/1/9/7/Z/B/3/psUXwpM2fjgNJhZppoDvWrdxUeQB1kZB4nZcNZJ/3x190x3536x1989-1024x576.webp"
+    },
+    {
+     "title": "Oranje plaatst zich voor WK 2027 na nieuwe zege op Slovenië",
+     "link": "https://nos.nl/l/2642457",
+     "time": "2026-12-05T19:42:25+01:00",
+     "img": "https://images.cdn.nos.nl/6/H/Z/F/2/J/Q2Q7hL8sSmNKAef8iQa6isUh27kFBf2cQLrEFzU/840x827x2352x1323-1024x576.webp"
+    },
+    {
      "title": "Malaise bij Feyenoord houdt aan: 1-0 nederlaag bij hekkensluiter Willem II",
      "link": "https://nos.nl/l/2642441",
      "time": "2026-12-05T18:22:24+01:00",
-     "img": "https://images.cdn.nos.nl/4/E/h/v/4/T/BuCn3JFBR6kh4PqsuJA3o1KG7oKTfvhazQWDwas/7x406x3936x2214-1024x576.webp"
+     "img": "https://images.cdn.nos.nl/4/E/h/v/4/T/BuCn3JFBR6kh4PqsuJA3o1KG7oKTfvhazQWDwas/235x619x3552x1998-1024x576.webp"
     },
     {
      "title": "Wiklund ook in Thialf de baas op 1.500 meter, Stolz slaat terug op 1.000 meter",
@@ -129,7 +141,7 @@
      "img": "https://images.cdn.nos.nl/5/H/U/R/r/2/Z8vuFiJV6EjD65pEH67rWxuVRUzFwduTszVDRq2/1036x351x2320x1305-1024x576.webp"
     },
     {
-     "title": "Duel Manchester United na blokkade spelersbus anderhalf uur later begonnen",
+     "title": "Manchester United wint weer eens, duel anderhalf uur later na blokkade spelersbus",
      "link": "https://nos.nl/l/2642400",
      "time": "2026-12-05T14:04:07+01:00",
      "img": "https://images.cdn.nos.nl/5/H/V/9/v/9/g5jwDzyB3HfLwPYumNEkHdsy8QedNKNE3j1vT8Q/0x0x1920x1080-1024x576.webp"
@@ -175,24 +187,42 @@
      "link": "https://nos.nl/l/2642358",
      "time": "2026-12-05T08:49:14+01:00",
      "img": "https://images.cdn.nos.nl/6/D/D/x/r/4/UigSuLUrr2g2VSjv5xNghG8oRPTUZdWrVTfsVPd/0x0x1920x1080-1024x576.webp"
-    },
-    {
-     "title": "Snowboardster Dekker weer tweede en nu nieuwe leidster in wereldbekerstand",
-     "link": "https://nos.nl/l/2642356",
-     "time": "2026-12-05T08:30:45+01:00",
-     "img": "https://images.cdn.nos.nl/8/B/k/s/7/L/MsVfEipdD78Gyf2oBW5N1KFhhtsz9sWbJNdMRZy/0x298x4000x2250-1024x576.webp"
-    },
-    {
-     "title": "Van de Donk is weer gelukkig, maar WK is nog vraagteken: 'Vooruitkijken durf ik niet'",
-     "link": "https://nos.nl/l/2642345",
-     "time": "2026-12-05T06:00:02+01:00",
-     "img": "https://images.cdn.nos.nl/6/9/U/h/g/y/RkfaXfYy2hnWr7rjwDZWnjuSfSAY8VyoMkjQjMi/2x379x3936x2214-1024x576.webp"
     }
    ]
   },
   {
    "name": "NU.nl",
    "items": [
+    {
+     "title": "Jílek schenkt Thialf een fraai wereldrecord: 'Zelfde wil om te winnen als Kramer'",
+     "link": "https://www.nu.nl/schaatsen/6418910/jilek-schenkt-thialf-een-fraai-wereldrecord-zelfde-wil-om-te-winnen-als-kramer.html",
+     "time": "2026-12-05T20:24:31+01:00",
+     "img": "https://images.nu.nl/m/rn7xsi0am8ap_sqr256/731/2/2360/2360/jilek-schenkt-thialf-een-fraai-wereldrecord-zelfde-wil-om-te-winnen-als-kramer.jpg"
+    },
+    {
+     "title": "India zet lokgeiten en drones in om ontsnapte tijger te vangen",
+     "link": "https://www.nu.nl/opmerkelijk/6418911/india-zet-lokgeiten-en-drones-in-om-ontsnapte-tijger-te-vangen.html",
+     "time": "2026-12-05T20:15:13+01:00",
+     "img": "https://images.nu.nl/m/p0lxcdwat1nu_sqr256/1869/0/4000/4000/india-zet-lokgeiten-en-drones-in-om-ontsnapte-tijger-te-vangen.jpg"
+    },
+    {
+     "title": "Oranjevrouwen plaatsen zich voor WK in Brazilië na nieuwe zege op Slovenië",
+     "link": "https://www.nu.nl/voetbal/6418905/oranjevrouwen-plaatsen-zich-voor-wk-in-brazilie-na-nieuwe-zege-op-slovenie.html",
+     "time": "2026-12-05T19:47:52+01:00",
+     "img": "https://images.nu.nl/m/z6yxjzgal00f_sqr256/1872/0/3998/3998/oranjevrouwen-plaatsen-zich-voor-wk-in-brazilie-na-nieuwe-zege-op-slovenie.jpg"
+    },
+    {
+     "title": "Girlband KATSEYE scoort hits, maar treedt al maanden incompleet op",
+     "link": "https://www.nu.nl/muziek/6418731/girlband-katseye-scoort-hits-maar-treedt-al-maanden-incompleet-op.html",
+     "time": "2026-12-05T19:27:51+01:00",
+     "img": "https://images.nu.nl/m/oo1xobpad1rc_sqr256/834/0/3543/3543/girlband-katseye-scoort-hits-maar-treedt-al-maanden-incompleet-op.jpg"
+    },
+    {
+     "title": "Japanse rechter erkent voor het eerst huwelijk tussen twee vrouwen",
+     "link": "https://www.nu.nl/buitenland/6418901/japanse-rechter-erkent-voor-het-eerst-huwelijk-tussen-twee-vrouwen.html",
+     "time": "2026-12-05T19:04:46+01:00",
+     "img": "https://images.nu.nl/m/82yxkxma8h04_sqr256/1724/0/5027/5027/japanse-rechter-erkent-voor-het-eerst-huwelijk-tussen-twee-vrouwen.jpg"
+    },
     {
      "title": "Video | Twee olifanten stormen af op safariauto die hard achteruit rijdt",
      "link": "https://www.nu.nl/332946/video/twee-olifanten-stormen-af-op-safariauto-die-hard-achteruit-rijdt.html",
@@ -218,10 +248,10 @@
      "img": "https://images.nu.nl/m/1gnxqcwahixf_sqr256/1132/0/2724/2724/is-de-minimumleeftijd-voor-fatbikes-te-laag-16-jaar-is-zeker-besproken.jpg"
     },
     {
-     "title": "Live | WK-kwalificatie | Brugts zet Oranjevrouwen met prachtgoal op voorsprong",
-     "link": "https://www.nu.nl/voetbal/6418900/wk-kwalificatie-brugts-zet-oranjevrouwen-met-prachtgoal-op-voorsprong.html",
+     "title": "Live | WK-kwalificatie | Oranjevrouwen vieren veiligstellen van ticket",
+     "link": "https://www.nu.nl/voetbal/6418900/wk-kwalificatie-oranjevrouwen-vieren-veiligstellen-van-ticket.html",
      "time": "2026-12-05T17:30:04+01:00",
-     "img": "https://images.nu.nl/m/wjjxeiqagk62_sqr256/920/1/2966/2966/wk-kwalificatie-brugts-zet-oranjevrouwen-met-prachtgoal-op-voorsprong.jpg"
+     "img": "https://images.nu.nl/m/huoxhvnat40e_sqr256/1253/0/4000/4000/wk-kwalificatie-oranjevrouwen-vieren-veiligstellen-van-ticket.jpg"
     },
     {
      "title": "Verstappen tast in duister na lastige kwalificatie: 'Het kwam niet bij elkaar'",
@@ -242,46 +272,16 @@
      "img": "https://images.nu.nl/m/6flxsbma1h8q_sqr256/367/0/3916/3916/hadjar-pakt-eerste-pole-uit-loopbaan-verstappen-start-als-vierde-in-abu-dhabi.jpg"
     },
     {
-     "title": "Live | Eredivisie | Valente radeloos na verlies Feyenoord bij Willem II: 'Schandalig'",
-     "link": "https://www.nu.nl/voetbal/6418892/eredivisie-valente-radeloos-na-verlies-feyenoord-bij-willem-ii-schandalig.html",
+     "title": "Live | Eredivisie | Mijnans zet PSV op voorsprong bij AZ en valt snel uit",
+     "link": "https://www.nu.nl/voetbal/6418892/eredivisie-mijnans-zet-psv-op-voorsprong-bij-az-en-valt-snel-uit.html",
      "time": "2026-12-05T15:54:22+01:00",
-     "img": "https://images.nu.nl/m/29txb0ha08lo_sqr256/625/0/2854/2854/eredivisie-valente-radeloos-na-verlies-feyenoord-bij-willem-ii-schandalig.jpg"
+     "img": "https://images.nu.nl/m/4flx5cdazgsu_sqr256/688/0/5504/5504/eredivisie-mijnans-zet-psv-op-voorsprong-bij-az-en-valt-snel-uit.jpg"
     },
     {
      "title": "Tsjech Jílek schaatst op 10 kilometer eerste wereldrecord in Thialf sinds 2021",
      "link": "https://www.nu.nl/sport/6418884/tsjech-jilek-schaatst-op-10-kilometer-eerste-wereldrecord-in-thialf-sinds-2021.html",
      "time": "2026-12-05T15:39:57+01:00",
      "img": "https://images.nu.nl/m/797xrl8aeml3_sqr256/760/0/4000/4000/tsjech-jilek-schaatst-op-10-kilometer-eerste-wereldrecord-in-thialf-sinds-2021.jpg"
-    },
-    {
-     "title": "Tijdelijk bestand Rusland en Oekraïne voor reparatie kerncentrale Zaporizhzhia",
-     "link": "https://www.nu.nl/spanningen-oekraine/6418888/tijdelijk-bestand-rusland-en-oekraine-voor-reparatie-kerncentrale-zaporizhzhia.html",
-     "time": "2026-12-05T15:34:13+01:00",
-     "img": "https://images.nu.nl/m/qd0xprwabksq_sqr256/118/1/682/682/tijdelijk-bestand-rusland-en-oekraine-voor-reparatie-kerncentrale-zaporizhzhia.jpg"
-    },
-    {
-     "title": "Thomas Acda gewond door val van fiets: 'Pees in duim afgescheurd'",
-     "link": "https://www.nu.nl/achterklap/6418886/thomas-acda-gewond-door-val-van-fiets-pees-in-duim-afgescheurd.html",
-     "time": "2026-12-05T14:30:26+01:00",
-     "img": "https://images.nu.nl/m/1nhxzi7ao98t_sqr256/500/0/2362/2362/thomas-acda-gewond-door-val-van-fiets-pees-in-duim-afgescheurd.jpg"
-    },
-    {
-     "title": "Bus Manchester United aangekomen bij stadion na blokkade, duel later begonnen",
-     "link": "https://www.nu.nl/voetbal/6418881/bus-manchester-united-aangekomen-bij-stadion-na-blokkade-duel-later-begonnen.html",
-     "time": "2026-12-05T14:08:02+01:00",
-     "img": "https://images.nu.nl/m/ob5x8udavfrx_sqr256/1585/0/3619/3619/bus-manchester-united-aangekomen-bij-stadion-na-blokkade-duel-later-begonnen.jpg"
-    },
-    {
-     "title": "Schoonfamilie gedode Hongkongse influencer kookte soep van haar ledematen",
-     "link": "https://www.nu.nl/buitenland/6418877/schoonfamilie-gedode-hongkongse-influencer-kookte-soep-van-haar-ledematen.html",
-     "time": "2026-12-05T13:56:05+01:00",
-     "img": "https://images.nu.nl/m/rs8xh26agg47_sqr256/140/0/683/683/schoonfamilie-gedode-hongkongse-influencer-kookte-soep-van-haar-ledematen.jpg"
-    },
-    {
-     "title": "Oranjevrouwen spelen eindelijk vroeg, maar door 'monster' wel op Pakjesavond",
-     "link": "https://www.nu.nl/voetbal/6418643/oranjevrouwen-spelen-eindelijk-vroeg-maar-door-monster-wel-op-pakjesavond.html",
-     "time": "2026-12-05T12:43:57+01:00",
-     "img": "https://images.nu.nl/m/8rrxniiak6u2_sqr256/367/1/2129/2129/oranjevrouwen-spelen-eindelijk-vroeg-maar-door-monster-wel-op-pakjesavond.jpg"
     }
    ]
   }
