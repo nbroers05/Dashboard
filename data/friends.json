@@ -15,6 +15,20 @@
  ],
  "logs": [
   {
+   "title": "Gremlins",
+   "year": 1984,
+   "rating": 4.0,
+   "watched": "2026-12-04",
+   "rewatch": false,
+   "liked": false,
+   "link": "https://letterboxd.com/marrie01/film/gremlins/",
+   "slug": "gremlins",
+   "tmdbId": "927",
+   "poster": "https://image.tmdb.org/t/p/w342/6m0F7fsXjQvUbCZrPWcJNrjvIui.jpg",
+   "user": "Marrie01",
+   "name": "Margriet"
+  },
+  {
    "title": "Coraline",
    "year": 2009,
    "rating": 2.5,
@@ -235,20 +249,6 @@
    "slug": "inception",
    "tmdbId": "27205",
    "poster": "https://image.tmdb.org/t/p/w342/xlaY2zyzMfkhk0HSC5VUwzoZPU1.jpg",
-   "user": "Marrie01",
-   "name": "Margriet"
-  },
-  {
-   "title": "Weapons",
-   "year": 2025,
-   "rating": 3.5,
-   "watched": "2026-10-31",
-   "rewatch": false,
-   "liked": false,
-   "link": "https://letterboxd.com/marrie01/film/weapons-2025/",
-   "slug": "weapons-2025",
-   "tmdbId": "1078605",
-   "poster": "https://image.tmdb.org/t/p/w342/cpf7vsRZ0MYRQcnLWteD5jK9ymT.jpg",
    "user": "Marrie01",
    "name": "Margriet"
   },
