@@ -4,10 +4,22 @@
    "name": "NOS",
    "items": [
     {
-     "title": "Nederlands cruiseschip vastgelopen op zandbank in Brazilië",
+     "title": "Met iPhones op hun voorhoofd maken Indiase fabrieksarbeiders hun eigen werk overbodig",
+     "link": "https://nos.nl/l/2642624",
+     "time": "2026-12-06T19:02:25+01:00",
+     "img": "https://images.cdn.nos.nl/1/7/W/A/1/T/LtsEBm2cdVKgw737ZRYnmp4ByHyrsFFLRD8rtJq/0x0x1920x1080-1024x576.webp"
+    },
+    {
+     "title": "Pakistan beschuldigt India van betrokkenheid bij dodelijke gijzeling in goudmijn",
+     "link": "https://nos.nl/l/2642613",
+     "time": "2026-12-06T18:13:02+01:00",
+     "img": "https://images.cdn.nos.nl/5/A/S/z/E/H/e6QYXyfytwdyYC4nVz5T3omkVyVj1Z9i76M3Mkj/481x1097x2784x1566-1024x576.webp"
+    },
+    {
+     "title": "Nederlands cruiseschip vaart weer na 24 uur op een zandbank in Brazilië",
      "link": "https://nos.nl/l/2642600",
      "time": "2026-12-06T17:22:32+01:00",
-     "img": "https://images.cdn.nos.nl/4/9/q/o/L/T/H1etKC67MNbhSraKk8VphEBQbcKrXLMTypb3mqG/8x273x3984x2241-1024x576.webp"
+     "img": "https://images.cdn.nos.nl/5/4/W/R/H/j/QXy2ozT4jYFVdTZPgVPUSR1ekdaS85CfXjwJPUS/0x0x1920x1080-1024x576.webp"
     },
     {
      "title": "Twee vrouwen strijden om toppositie VN, maar het kan ook nog zomaar iemand anders worden",
@@ -80,24 +92,30 @@
      "link": "https://nos.nl/l/2642514",
      "time": "2026-12-06T08:19:44+01:00",
      "img": "https://images.cdn.nos.nl/8/E/w/B/3/T/vBStJ9RmnkjKHrmxcMAKpu81xBrCYpS63ebwbWx/8x4x1904x1071-1024x576.webp"
-    },
-    {
-     "title": "Podcast De Dag: Van onze correspondent... Gülsah Ercetin (Turkije)",
-     "link": "https://nos.nl/l/2642507",
-     "time": "2026-12-06T07:00:02+01:00",
-     "img": "https://images.cdn.nos.nl/2/G/i/F/1/R/E2XBr9MUA1P5vjZXLSYeEto72nxGk9FjvzrYUH9/0x0x1920x1080-1024x576.webp"
-    },
-    {
-     "title": "Zeer grote woningbrand in Utrecht onder controle",
-     "link": "https://nos.nl/l/2642505",
-     "time": "2026-12-06T06:46:31+01:00",
-     "img": "https://images.cdn.nos.nl/3/6/2/q/t/d/QSZiPMkbvWZaaeyDaARhHbptViz7skJR7byfnnv/8x212x3984x2241-1024x576.webp"
     }
    ]
   },
   {
    "name": "NOS Sport",
    "items": [
+    {
+     "title": "Oranje loot gunstig voor kwalificatie EK: Slovenië of Noord-Ierland sterkste tegenstander",
+     "link": "https://nos.nl/l/2642625",
+     "time": "2026-12-06T19:03:31+01:00",
+     "img": "https://images.cdn.nos.nl/8/H/9/Q/E/A/uujAJLQCWrcbrmQfwsmqxDyRF2fcJChHf8dujwd/229x69x3408x1917-1024x576.webp"
+    },
+    {
+     "title": "Eigenzinnige wielrenner Van Schip zwaait af bij Zesdaagse van Rotterdam",
+     "link": "https://nos.nl/l/2642622",
+     "time": "2026-12-06T19:00:48+01:00",
+     "img": "https://images.cdn.nos.nl/1/D/y/q/S/T/CcWTGMDxQUx5kHrnQ2ZgjSm1RL4k15xA6kHxgTN/5x255x1968x1107-1024x576.webp"
+    },
+    {
+     "title": "Puntenverlies Real Madrid tegen Athletic, achterstand op Barcelona nu acht punten",
+     "link": "https://nos.nl/l/2642615",
+     "time": "2026-12-06T18:28:43+01:00",
+     "img": "https://images.cdn.nos.nl/4/4/U/7/6/e/dEbDKtKMLR1ruoeMw1Afue5VhXzz9rtHEMEzJMK/643x165x1536x864-1024x576.webp"
+    },
     {
      "title": "Heracles verplettert Emmen (7-0) en heeft leiding eerste divisie stevig in handen",
      "link": "https://nos.nl/l/2642605",
@@ -120,7 +138,7 @@
      "title": "Ajax wint eenvoudig van Utrecht (4-0) en klimt naar tweede plaats achter PSV",
      "link": "https://nos.nl/l/2642584",
      "time": "2026-12-06T16:21:53+01:00",
-     "img": "https://images.cdn.nos.nl/2/4/s/8/Z/A/VRddzyN9FC8eLnALTydBxZ4K3a8B1TMGtBwjJvs/605x96x2624x1476-1024x576.webp"
+     "img": "https://images.cdn.nos.nl/2/4/s/8/Z/A/VRddzyN9FC8eLnALTydBxZ4K3a8B1TMGtBwjJvs/3x61x3536x1989-1024x576.webp"
     },
     {
      "title": "Heerenveen-trainer Veldman prijst Makkelie en De Jong: 'Ga er maar eens tussen staan'",
@@ -169,24 +187,6 @@
      "link": "https://nos.nl/l/2642541",
      "time": "2026-12-06T11:35:39+01:00",
      "img": "https://images.cdn.nos.nl/2/3/p/u/M/U/1Hp3QzNNsnk9LYFEZGjhA1uqWRYTY32wkmS92T8/945x366x2208x1242-1024x576.webp"
-    },
-    {
-     "title": "Debutante wint marathon Valencia bij vrouwen, Tesfu niet in buurt bij olympische limiet",
-     "link": "https://nos.nl/l/2642537",
-     "time": "2026-12-06T11:24:10+01:00",
-     "img": "https://images.cdn.nos.nl/3/4/v/9/1/j/WmKSo51UVhkQa6ixHyysjyojqpNVZxuBED6GVhk/8x206x3984x2241-1024x576.webp"
-    },
-    {
-     "title": "Sterke Taylor geniet in Rome bij koploper Lazio: 'Voelt alsof ik op mijn best ben'",
-     "link": "https://nos.nl/l/2642530",
-     "time": "2026-12-06T10:03:24+01:00",
-     "img": "https://images.cdn.nos.nl/2/d/d/k/P/i/83vifTxdzxVr9kpbEZCEfnM9Kobqcj2J3yH68d/547x91x1184x666-1024x576.webp"
-    },
-    {
-     "title": "Vier vrouwen en drie mannen in de race voor Sportvrouw en Sportman van het Jaar",
-     "link": "https://nos.nl/l/2642529",
-     "time": "2026-12-06T10:00:03+01:00",
-     "img": "https://images.cdn.nos.nl/6/E/p/s/D/4/Y3hiWPwfwR639N4d4ty41dvTSjMZrFbuDs6rTdK/0x0x1920x1080-1024x576.webp"
     }
    ]
   },
@@ -194,22 +194,58 @@
    "name": "NU.nl",
    "items": [
     {
+     "title": "Huis in Drunen opnieuw dicht na explosie, beschieting en brandbom",
+     "link": "https://www.nu.nl/misdaad/6418990/huis-in-drunen-opnieuw-dicht-na-explosie-beschieting-en-brandbom.html",
+     "time": "2026-12-06T19:06:55+01:00",
+     "img": "https://images.nu.nl/m/qxlxt0ga213a_sqr256/1150/543/4790/4790/huis-in-drunen-opnieuw-dicht-na-explosie-beschieting-en-brandbom.jpg"
+    },
+    {
+     "title": "Red Bull toch derde in teamkampioenschap door straf Norris uren na slotrace",
+     "link": "https://www.nu.nl/formule-1/6418989/red-bull-toch-derde-in-teamkampioenschap-door-straf-norris-uren-na-slotrace.html",
+     "time": "2026-12-06T18:55:25+01:00",
+     "img": "https://images.nu.nl/m/4qmxc8oac8w5_sqr256/859/8/3992/3992/red-bull-toch-derde-in-teamkampioenschap-door-straf-norris-uren-na-slotrace.jpg"
+    },
+    {
+     "title": "Oranje in groep met Slovenië of Noord-Ierland in kwalificatiereeks voor EK 2028",
+     "link": "https://www.nu.nl/voetbal/6418988/oranje-in-groep-met-slovenie-of-noord-ierland-in-kwalificatiereeks-voor-ek-2028.html",
+     "time": "2026-12-06T18:49:02+01:00",
+     "img": "https://images.nu.nl/m/5axxx4ga4og6_sqr256/653/0/4724/4724/oranje-in-groep-met-slovenie-of-noord-ierland-in-kwalificatiereeks-voor-ek-2028.jpg"
+    },
+    {
+     "title": "Video | Emotionele Max Verstappen: 'Had tante en neefjes beloofd om te winnen'",
+     "link": "https://www.nu.nl/332968/video/emotionele-max-verstappen-had-tante-en-neefjes-beloofd-om-te-winnen.html",
+     "time": "2026-12-06T18:40:19+01:00",
+     "img": "https://images.nu.nl/m/rajxo7zay3bb_sqr256/444/0/949/949/emotionele-max-verstappen-had-tante-en-neefjes-beloofd-om-te-winnen.jpg"
+    },
+    {
+     "title": "Toeslagenouder wanhopig: 'Mijn kind is thuis, maar voelt alsof ik hem kwijt ben'",
+     "link": "https://www.nu.nl/economie/6418764/toeslagenouder-wanhopig-mijn-kind-is-thuis-maar-voelt-alsof-ik-hem-kwijt-ben.html",
+     "time": "2026-12-06T18:36:54+01:00",
+     "img": "https://images.nu.nl/m/tbrxukuan80s_sqr256/429/0/1080/1080/toeslagenouder-wanhopig-mijn-kind-is-thuis-maar-voelt-alsof-ik-hem-kwijt-ben.jpg"
+    },
+    {
+     "title": "Nederlands cruiseschip weer los van zandbank in de Amazone",
+     "link": "https://www.nu.nl/buitenland/6418984/nederlands-cruiseschip-weer-los-van-zandbank-in-de-amazone.html",
+     "time": "2026-12-06T18:11:09+01:00",
+     "img": "https://images.nu.nl/m/evsxkhbakhjp_sqr256/968/0/5504/5504/nederlands-cruiseschip-weer-los-van-zandbank-in-de-amazone.jpg"
+    },
+    {
+     "title": "Live | Teruglezen | Oranje kent mogelijke tegenstanders bij EK-kwalificatie",
+     "link": "https://www.nu.nl/sport/6418983/teruglezen-oranje-kent-mogelijke-tegenstanders-bij-ek-kwalificatie.html",
+     "time": "2026-12-06T17:46:22+01:00",
+     "img": "https://images.nu.nl/m/njexm02aa5c3_sqr256/1465/0/5208/5208/teruglezen-oranje-kent-mogelijke-tegenstanders-bij-ek-kwalificatie.jpg"
+    },
+    {
      "title": "Eredivisie-duels toch niet gestaakt na vuurwerk, KNVB wijst naar burgemeesters",
      "link": "https://www.nu.nl/voetbal/6418978/eredivisie-duels-toch-niet-gestaakt-na-vuurwerk-knvb-wijst-naar-burgemeesters.html",
      "time": "2026-12-06T17:03:38+01:00",
      "img": "https://images.nu.nl/m/y3rx8ktahuvd_sqr256/1293/552/3448/3448/eredivisie-duels-toch-niet-gestaakt-na-vuurwerk-knvb-wijst-naar-burgemeesters.jpg"
     },
     {
-     "title": "Drie minderjarigen aangehouden na dodelijke mishandeling man in metro New York",
-     "link": "https://www.nu.nl/buitenland/6418976/drie-minderjarigen-aangehouden-na-dodelijke-mishandeling-man-in-metro-new-york.html",
+     "title": "Drie minderjarigen aangehouden na dodelijke mishandeling in metro New York",
+     "link": "https://www.nu.nl/buitenland/6418976/drie-minderjarigen-aangehouden-na-dodelijke-mishandeling-in-metro-new-york.html",
      "time": "2026-12-06T16:49:12+01:00",
-     "img": "https://images.nu.nl/m/822x8fiaqr1p_sqr256/811/0/4392/4392/drie-minderjarigen-aangehouden-na-dodelijke-mishandeling-man-in-metro-new-york.jpg"
-    },
-    {
-     "title": "Video | Kok en Daleman nek aan nek op 500 meter: ‘Het is vet en verschrikkelijk’",
-     "link": "https://www.nu.nl/332965/video/kok-en-daleman-nek-aan-nek-op-500-meter-het-is-vet-en-verschrikkelijk.html",
-     "time": "2026-12-06T16:26:23+01:00",
-     "img": "https://images.nu.nl/m/e3rxe4varcma_sqr256/472/0/1080/1080/kok-en-daleman-nek-aan-nek-op-500-meter-het-is-vet-en-verschrikkelijk.jpg"
+     "img": "https://images.nu.nl/m/822x8fiaqr1p_sqr256/811/0/4392/4392/drie-minderjarigen-aangehouden-na-dodelijke-mishandeling-in-metro-new-york.jpg"
     },
     {
      "title": "Ko Colijn over hoe de oorlog in Oekraïne steeds verder over landsgrenzen reikt",
@@ -246,42 +282,6 @@
      "link": "https://www.nu.nl/binnenland/6418951/twee-doden-door-ongeluk-in-overijssel-waarbij-auto-in-brand-vloog.html",
      "time": "2026-12-06T14:14:20+01:00",
      "img": "https://images.nu.nl/m/0ekxgzsaartr_sqr256/1017/4/4653/4653/twee-doden-door-ongeluk-in-overijssel-waarbij-auto-in-brand-vloog.jpg"
-    },
-    {
-     "title": "Bossche politie valt huis binnen van man die onophoudelijk 112 belt",
-     "link": "https://www.nu.nl/binnenland/6418938/bossche-politie-valt-huis-binnen-van-man-die-onophoudelijk-112-belt.html",
-     "time": "2026-12-06T13:45:30+01:00",
-     "img": "https://images.nu.nl/m/3kfxt9ka5asg_sqr256/1353/0/3990/3990/bossche-politie-valt-huis-binnen-van-man-die-onophoudelijk-112-belt.jpg"
-    },
-    {
-     "title": "Sinterklaasavond op Urk rustig verlopen door maatregelen na Zwarte Piet-oproep",
-     "link": "https://www.nu.nl/binnenland/6418955/sinterklaasavond-op-urk-rustig-verlopen-door-maatregelen-na-zwarte-piet-oproep.html",
-     "time": "2026-12-06T13:44:18+01:00",
-     "img": "https://images.nu.nl/m/8mwx92xa5krp_sqr256/236/0/1080/1080/sinterklaasavond-op-urk-rustig-verlopen-door-maatregelen-na-zwarte-piet-oproep.jpg"
-    },
-    {
-     "title": "Meta verwijdert anderhalf miljoen accounts van Australische kinderen",
-     "link": "https://www.nu.nl/economie/6418956/meta-verwijdert-anderhalf-miljoen-accounts-van-australische-kinderen.html",
-     "time": "2026-12-06T13:42:08+01:00",
-     "img": "https://images.nu.nl/m/xjxxrnxaji4b_sqr256/1665/0/3335/3335/meta-verwijdert-anderhalf-miljoen-accounts-van-australische-kinderen.jpg"
-    },
-    {
-     "title": "Live | F1 | Geëmotioneerde Verstappen geniet van zege in laatste race Lambiase",
-     "link": "https://www.nu.nl/formule-1/6418952/f1-geemotioneerde-verstappen-geniet-van-zege-in-laatste-race-lambiase.html",
-     "time": "2026-12-06T12:57:34+01:00",
-     "img": "https://images.nu.nl/m/57kx3buao0cy_sqr256/782/0/3575/3575/f1-geemotioneerde-verstappen-geniet-van-zege-in-laatste-race-lambiase.jpg"
-    },
-    {
-     "title": "Duizenden Australiërs herdenken aanslag op Bondi Beach: 'Onmetelijk verdriet'",
-     "link": "https://www.nu.nl/buitenland/6418949/duizenden-australiers-herdenken-aanslag-op-bondi-beach-onmetelijk-verdriet.html",
-     "time": "2026-12-06T12:48:09+01:00",
-     "img": "https://images.nu.nl/m/28cx8jra2fuw_sqr256/653/4/3996/3996/duizenden-australiers-herdenken-aanslag-op-bondi-beach-onmetelijk-verdriet.jpg"
-    },
-    {
-     "title": "ADO-Excelsior afgelast omdat Excelsior-spelers met besmettelijk virus kampen",
-     "link": "https://www.nu.nl/voetbal/6418950/ado-excelsior-afgelast-omdat-excelsior-spelers-met-besmettelijk-virus-kampen.html",
-     "time": "2026-12-06T12:40:49+01:00",
-     "img": "https://images.nu.nl/m/y0axc0sarh7o_sqr256/920/322/2945/2945/ado-excelsior-afgelast-omdat-excelsior-spelers-met-besmettelijk-virus-kampen.jpg"
     }
    ]
   }
