@@ -200,6 +200,16 @@ DASH.widget('w-f1', (card, body, guard) => {
     if (next) countdown = setTimeout(guard(render), Math.min(next.start - Date.now(), 2 ** 31 - 1));
   }
 
+  // Off-season: the season's last race is over and the next session (if known) is more than 2 weeks away.
+  // Then the whole tile hides; the hourly reload brings it back 2 weeks before next season's first session.
+  const SHOW_BEFORE = 14 * 86400000;
+  const year = (t) => new Date(t).getUTCFullYear();
+  function offSeason(now, next) {
+    if (next && next.start - now <= SHOW_BEFORE) return false;
+    const prev = sessions.filter((x) => x.end <= now).pop();
+    return !prev || !next || year(prev.start) !== year(next.start);
+  }
+
   function render() {
     const now = Date.now();
     const s = sessions.find((x) => x.end > now);
@@ -207,6 +217,9 @@ DASH.widget('w-f1', (card, body, guard) => {
     clearInterval(countdown);
     clearTimeout(countdown);
     body.classList.remove('f1-res');
+    const off = offSeason(now, s);
+    card.classList.toggle('f1-off', off);   // a class, not [hidden]: the phone's media filter sets hidden itself
+    if (off) return;
     const race = lastRace(now);
     if (race && (!s || s.start > now)) {
       if (results && results.raceStart === race.start) return renderResults(results, s);

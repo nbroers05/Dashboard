@@ -2303,6 +2303,8 @@ html.desk-mode, html.desk-mode body { height: 100%; overflow: hidden; }
 
 .tall-row { grid-column: 1 / -1; display: grid; gap: 24px; min-width: 0; }
 .tall-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+#w-f1.f1-off { display: none !important; }   /* F1 off-season (f1.js) */
+.tall-3:has(> #w-f1.f1-off) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .tall-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .dashboard.tall { grid-auto-rows: auto; }
 .tall .tall-row > .tile { grid-column: auto !important; grid-row: auto !important; min-height: 0; }

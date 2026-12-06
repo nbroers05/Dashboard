@@ -3,6 +3,12 @@
 Every dashboard version, newest first, one table per day. Version is `1.MINOR.PATCH` (big request = MINOR, small fix = PATCH).
 Everything before 1.0.0 (versions 1 to 0.60.2): `docs/archive/CHANGELOG-pre-1.0.md`.
 
+## 6 December 2026
+
+| Version | What |
+|---|---|
+| 1.18.3 | **F1 tile hides in the off-season.** Once the season's last race is over, the Formula 1 tile disappears everywhere (on the portrait screen weather and AH share the row); it comes back by itself two weeks before the first session of the next season. |
+
 ## 30 November 2026
 
 | Version | What |
