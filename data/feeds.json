@@ -4,6 +4,12 @@
    "name": "NOS",
    "items": [
     {
+     "title": "Nieuwe zoektocht in Indische Oceaan naar verdwenen vlucht MH370",
+     "link": "https://nos.nl/l/2642680",
+     "time": "2026-12-07T09:36:09+01:00",
+     "img": "https://images.cdn.nos.nl/6/5/8/z/w/s/2vEubQ1bBhRFNNWMxyWvjp5KgE21UysuKPi23eN/40x24x3952x2223-1024x576.webp"
+    },
+    {
      "title": "Vliegtuigje dat flyers boven Cuba uitstrooide vermist na noodlanding in Florida",
      "link": "https://nos.nl/l/2642671",
      "time": "2026-12-07T08:52:40+01:00",
@@ -86,12 +92,6 @@
      "link": "https://nos.nl/l/2642600",
      "time": "2026-12-06T17:22:32+01:00",
      "img": "https://images.cdn.nos.nl/6/B/3/P/n/8/W6UeA5S6LKwgvTQff8TjNfPxW51F5e3kVShRPbv/459x411x672x378-672x378.webp"
-    },
-    {
-     "title": "Twee vrouwen strijden om toppositie VN, maar het kan ook nog zomaar iemand anders worden",
-     "link": "https://nos.nl/l/2642594",
-     "time": "2026-12-06T16:57:48+01:00",
-     "img": "https://images.cdn.nos.nl/7/4/9/h/7/v/UVfgksJTDYTuboVaumo7QEmhX3gWikCK24xBHZ9/41x34x1856x1044-1024x576.webp"
     }
    ]
   },
@@ -194,16 +194,34 @@
    "name": "NU.nl",
    "items": [
     {
-     "title": "Zoektocht naar mysterieus verdwenen vlucht MH370 weer hervat",
-     "link": "https://www.nu.nl/buitenland/6419024/zoektocht-naar-mysterieus-verdwenen-vlucht-mh370-weer-hervat.html",
+     "title": "Onderwijs worstelt met gebruik van AI: 'Het is nu het Wilde Westen'",
+     "link": "https://www.nu.nl/binnenland/6418972/onderwijs-worstelt-met-gebruik-van-ai-het-is-nu-het-wilde-westen.html",
+     "time": "2026-12-07T09:30:20+01:00",
+     "img": "https://images.nu.nl/m/4j5xhvwato0y_sqr256/1830/6/3642/3642/onderwijs-worstelt-met-gebruik-van-ai-het-is-nu-het-wilde-westen.jpg"
+    },
+    {
+     "title": "10cc-zanger en -drummer en videoclippionier Kevin Godley (81) overleden",
+     "link": "https://www.nu.nl/achterklap/6419029/10cc-zanger-en-drummer-en-videoclippionier-kevin-godley-81-overleden.html",
+     "time": "2026-12-07T09:14:15+01:00",
+     "img": "https://images.nu.nl/m/mn2xi73ap3gb_sqr256/816/0/3172/3172/10cc-zanger-en-drummer-en-videoclippionier-kevin-godley-81-overleden.jpg"
+    },
+    {
+     "title": "Zoektocht naar op mysterieuze wijze verdwenen vlucht MH370 weer hervat",
+     "link": "https://www.nu.nl/buitenland/6419024/zoektocht-naar-op-mysterieuze-wijze-verdwenen-vlucht-mh370-weer-hervat.html",
      "time": "2026-12-07T08:42:14+01:00",
-     "img": "https://images.nu.nl/m/yb1xz9baee36_sqr256/1414/0/2929/2929/zoektocht-naar-mysterieus-verdwenen-vlucht-mh370-weer-hervat.jpg"
+     "img": "https://images.nu.nl/m/blnxhrsa4jpk_sqr256/889/3/3038/3038/zoektocht-naar-op-mysterieuze-wijze-verdwenen-vlucht-mh370-weer-hervat.jpg"
     },
     {
      "title": "20.000 euro voor gouden tip over man die overleed in brandende bestelbus",
      "link": "https://www.nu.nl/misdaad/6419025/20000-euro-voor-gouden-tip-over-man-die-overleed-in-brandende-bestelbus.html",
      "time": "2026-12-07T08:41:56+01:00",
-     "img": "https://images.nu.nl/m/9ibxku3aw145_sqr256/552/3/3997/3997/20000-euro-voor-gouden-tip-over-man-die-overleed-in-brandende-bestelbus.jpg"
+     "img": "https://images.nu.nl/m/973xvioa8gsq_sqr256/661/7/5198/5198/20000-euro-voor-gouden-tip-over-man-die-overleed-in-brandende-bestelbus.jpg"
+    },
+    {
+     "title": "Dochter Michael Jackson krijgt 1 miljoen dollar aan juridische kosten uit erfenis",
+     "link": "https://www.nu.nl/achterklap/6419021/dochter-michael-jackson-krijgt-1-miljoen-dollar-aan-juridische-kosten-uit-erfenis.html",
+     "time": "2026-12-07T08:41:43+01:00",
+     "img": "https://images.nu.nl/m/w0dxgfvacr8j_sqr256/117/0/531/531/dochter-michael-jackson-krijgt-1-miljoen-dollar-aan-juridische-kosten-uit-erfenis.jpg"
     },
     {
      "title": "Studenten met hogeropgeleide ouders gaan eerder uit huis",
@@ -218,10 +236,10 @@
      "img": "https://images.nu.nl/m/gjvxohnaww5r_sqr256/1015/2/3896/3896/amrabat-broers-voor-het-eerst-tegen-elkaar-moeder-zal-boos-zijn-over-die-duw.jpg"
     },
     {
-     "title": "Live | Maasvlakte | Waterstofbrand heeft grote impact op bedrijven, veel files in regio",
-     "link": "https://www.nu.nl/live/6419014/maasvlakte-waterstofbrand-heeft-grote-impact-op-bedrijven-veel-files-in-regio.html",
+     "title": "Live | Maasvlakte | Nachtploeg kan niet weg door brand en wordt opgevangen in kantine",
+     "link": "https://www.nu.nl/live/6419014/maasvlakte-nachtploeg-kan-niet-weg-door-brand-en-wordt-opgevangen-in-kantine.html",
      "time": "2026-12-07T06:51:11+01:00",
-     "img": "https://images.nu.nl/m/oxsx1tiai4mv_sqr256/1116/0/4955/4955/maasvlakte-waterstofbrand-heeft-grote-impact-op-bedrijven-veel-files-in-regio.jpg"
+     "img": "https://images.nu.nl/m/ao9xdo7algr4_sqr256/2238/2/4700/4700/maasvlakte-nachtploeg-kan-niet-weg-door-brand-en-wordt-opgevangen-in-kantine.jpg"
     },
     {
      "title": "Voorstel voor ledenplicht zet toekomst PVV op het spel: wat wil de Kamer?",
@@ -264,24 +282,6 @@
      "link": "https://www.nu.nl/weerbericht/6419005/in-aanloop-naar-kerst-geen-sneeuw-maar-vooral-regen-en-wind.html",
      "time": "2026-12-06T22:33:29+01:00",
      "img": "https://images.nu.nl/m/elrxgmrahibq_sqr256/894/0/1907/1907/in-aanloop-naar-kerst-geen-sneeuw-maar-vooral-regen-en-wind.jpg"
-    },
-    {
-     "title": "Amerikaanse F-16 crashte bij Straat van Hormuz door beschieting eigen troepen",
-     "link": "https://www.nu.nl/midden-oostenconflict/6419003/amerikaanse-f-16-crashte-bij-straat-van-hormuz-door-beschieting-eigen-troepen.html",
-     "time": "2026-12-06T22:00:31+01:00",
-     "img": "https://images.nu.nl/m/krkxizxafbb4_sqr256/906/0/1931/1931/amerikaanse-f-16-crashte-bij-straat-van-hormuz-door-beschieting-eigen-troepen.jpg"
-    },
-    {
-     "title": "Israëlische oppositieleider heeft coalitie rond: einde tijdperk-Netanyahu nabij",
-     "link": "https://www.nu.nl/buitenland/6418481/israelische-oppositieleider-heeft-coalitie-rond-einde-tijdperk-netanyahu-nabij.html",
-     "time": "2026-12-06T20:56:29+01:00",
-     "img": "https://images.nu.nl/m/9ntxsioa7ff2_sqr256/408/614/3504/3504/israelische-oppositieleider-heeft-coalitie-rond-einde-tijdperk-netanyahu-nabij.jpg"
-    },
-    {
-     "title": "Vrouw ontsnapt uit Belgische gevangenis door wissel met dochter tijdens bezoek",
-     "link": "https://www.nu.nl/buitenland/6418998/vrouw-ontsnapt-uit-belgische-gevangenis-door-wissel-met-dochter-tijdens-bezoek.html",
-     "time": "2026-12-06T20:14:27+01:00",
-     "img": "https://images.nu.nl/m/h1nx2zvaba2j_sqr256/107/0/3583/3583/vrouw-ontsnapt-uit-belgische-gevangenis-door-wissel-met-dochter-tijdens-bezoek.jpg"
     }
    ]
   }
