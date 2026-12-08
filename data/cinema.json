@@ -1,5 +1,5 @@
 {
- "day": "2026-12-07",
+ "day": "2026-12-08",
  "sources": [
   "LantarenVenster"
  ],
@@ -8,6 +8,20 @@
   "Pathé": "pathe.nl refuses requests from a GitHub Action (403)"
  },
  "films": [
+  {
+   "title": "A Little Gray Wolf Will Come",
+   "key": "alittlegraywolfwillcome",
+   "poster": null,
+   "shows": [
+    {
+     "cinema": "LantarenVenster",
+     "url": "https://www.lantarenvenster.nl/programma/a-little-gray-wolf-will-come/",
+     "day": null,
+     "next": null,
+     "until": "2026-12-16"
+    }
+   ]
+  },
   {
    "title": "A Talent For Murder",
    "key": "atalentformurder",
@@ -116,7 +130,7 @@
      "url": "https://www.lantarenvenster.nl/programma/behemoth/",
      "day": null,
      "next": null,
-     "until": "2026-12-09"
+     "until": "2026-12-16"
     }
    ]
   },
@@ -275,6 +289,20 @@
    ]
   },
   {
+   "title": "Cinemini: Samen",
+   "key": "cineminisamen",
+   "poster": null,
+   "shows": [
+    {
+     "cinema": "LantarenVenster",
+     "url": "https://www.lantarenvenster.nl/programma/cinemini-samen/",
+     "day": null,
+     "next": null,
+     "until": null
+    }
+   ]
+  },
+  {
    "title": "Cinemini: Zusjes",
    "key": "cineminizusjes",
    "poster": null,
@@ -312,7 +340,7 @@
      "url": "https://www.lantarenvenster.nl/programma/club-kid/",
      "day": null,
      "next": null,
-     "until": "2026-12-09"
+     "until": "2026-12-15"
     }
    ]
   },
@@ -452,7 +480,7 @@
      "url": "https://www.lantarenvenster.nl/programma/disneys-hexed-nl/",
      "day": null,
      "next": null,
-     "until": "2026-12-09"
+     "until": "2026-12-16"
     }
    ]
   },
@@ -480,7 +508,7 @@
      "url": "https://www.lantarenvenster.nl/programma/donnie-darko-25th-anniversary/",
      "day": null,
      "next": null,
-     "until": "2026-12-08"
+     "until": "2026-12-12"
     }
    ]
   },
@@ -611,6 +639,20 @@
    ]
   },
   {
+   "title": "Everybody To Kenmure Street",
+   "key": "everybodytokenmurestreet",
+   "poster": null,
+   "shows": [
+    {
+     "cinema": "LantarenVenster",
+     "url": "https://www.lantarenvenster.nl/programma/everybody-to-kenmure-street/",
+     "day": null,
+     "next": null,
+     "until": "2026-12-24"
+    }
+   ]
+  },
+  {
    "title": "Fatherland",
    "key": "fatherland",
    "poster": null,
@@ -620,7 +662,7 @@
      "url": "https://www.lantarenvenster.nl/programma/fatherland/",
      "day": null,
      "next": null,
-     "until": "2026-12-09"
+     "until": "2026-12-16"
     }
    ]
   },
@@ -732,7 +774,7 @@
      "url": "https://www.lantarenvenster.nl/programma/fjord/",
      "day": null,
      "next": null,
-     "until": "2026-12-09"
+     "until": "2026-12-16"
     }
    ]
   },
@@ -746,7 +788,7 @@
      "url": "https://www.lantarenvenster.nl/programma/foret-ivre/",
      "day": null,
      "next": null,
-     "until": "2026-12-07"
+     "until": "2026-12-15"
     }
    ]
   },
@@ -765,8 +807,8 @@
    ]
   },
   {
-   "title": "Hanna Paulsberg 'Belonging'",
-   "key": "hannapaulsbergbelonging",
+   "title": "Hanna Paulsberg, Vigleik Storaas, Trygve Fiske, Hans Hulbækmo",
+   "key": "hannapaulsbergvigleikstoraastrygvefiskehanshulbkmo",
    "poster": null,
    "shows": [
     {
@@ -788,7 +830,7 @@
      "url": "https://www.lantarenvenster.nl/programma/het-geheim-van-hotel-new-york/",
      "day": null,
      "next": null,
-     "until": "2026-12-09"
+     "until": "2026-12-16"
     }
    ]
   },
@@ -842,6 +884,20 @@
     {
      "cinema": "LantarenVenster",
      "url": "https://www.lantarenvenster.nl/programma/inception-2010/",
+     "day": null,
+     "next": null,
+     "until": null
+    }
+   ]
+  },
+  {
+   "title": "INK",
+   "key": "ink",
+   "poster": null,
+   "shows": [
+    {
+     "cinema": "LantarenVenster",
+     "url": "https://www.lantarenvenster.nl/programma/ink/",
      "day": null,
      "next": null,
      "until": null
@@ -1017,6 +1073,20 @@
    ]
   },
   {
+   "title": "Jungle By Night",
+   "key": "junglebynight",
+   "poster": null,
+   "shows": [
+    {
+     "cinema": "LantarenVenster",
+     "url": "https://www.lantarenvenster.nl/programma/jungle-by-night-27/",
+     "day": null,
+     "next": null,
+     "until": null
+    }
+   ]
+  },
+  {
    "title": "Killer Of Sheep (1978) - 4K Restoration",
    "key": "killerofsheep19784krestoration",
    "poster": null,
@@ -1026,7 +1096,7 @@
      "url": "https://www.lantarenvenster.nl/programma/killer-of-sheep-1978-4k-restoration/",
      "day": null,
      "next": null,
-     "until": "2026-12-08"
+     "until": "2026-12-15"
     }
    ]
   },
@@ -1110,7 +1180,21 @@
      "url": "https://www.lantarenvenster.nl/programma/laatbloeier/",
      "day": null,
      "next": null,
-     "until": "2026-12-09"
+     "until": "2026-12-15"
+    }
+   ]
+  },
+  {
+   "title": "Laatbloeier - Film&Ontbijt",
+   "key": "laatbloeierfilmandontbijt",
+   "poster": null,
+   "shows": [
+    {
+     "cinema": "LantarenVenster",
+     "url": "https://www.lantarenvenster.nl/programma/laatbloeier-filmontbijt/",
+     "day": null,
+     "next": null,
+     "until": null
     }
    ]
   },
@@ -1292,7 +1376,7 @@
      "url": "https://www.lantarenvenster.nl/programma/minotaur/",
      "day": null,
      "next": null,
-     "until": "2026-12-09"
+     "until": "2026-12-16"
     }
    ]
   },
@@ -1334,7 +1418,7 @@
      "url": "https://www.lantarenvenster.nl/programma/nagi-notes/",
      "day": null,
      "next": null,
-     "until": "2026-12-09"
+     "until": "2026-12-16"
     }
    ]
   },
@@ -1451,20 +1535,6 @@
    ]
   },
   {
-   "title": "Queer Cinema x Queer Rotterdam – 8 femmes (2002)",
-   "key": "queercinemaxqueerrotterdam8femmes2002",
-   "poster": null,
-   "shows": [
-    {
-     "cinema": "LantarenVenster",
-     "url": "https://www.lantarenvenster.nl/programma/queer-cinema-x-queer-rotterdam-8-femmes-2002/",
-     "day": null,
-     "next": null,
-     "until": null
-    }
-   ]
-  },
-  {
    "title": "Raymond Van Het Groenewoud",
    "key": "raymondvanhetgroenewoud",
    "poster": null,
@@ -1528,6 +1598,20 @@
     {
      "cinema": "LantarenVenster",
      "url": "https://www.lantarenvenster.nl/programma/roosbeef-27/",
+     "day": null,
+     "next": null,
+     "until": null
+    }
+   ]
+  },
+  {
+   "title": "Rose",
+   "key": "rose",
+   "poster": null,
+   "shows": [
+    {
+     "cinema": "LantarenVenster",
+     "url": "https://www.lantarenvenster.nl/programma/rose-2/",
      "day": null,
      "next": null,
      "until": null
@@ -1614,7 +1698,7 @@
      "url": "https://www.lantarenvenster.nl/programma/sneakpreview/",
      "day": null,
      "next": null,
-     "until": "2026-12-07"
+     "until": "2026-12-14"
     }
    ]
   },
@@ -1670,7 +1754,7 @@
      "url": "https://www.lantarenvenster.nl/programma/the-cycle-of-love/",
      "day": null,
      "next": null,
-     "until": "2026-12-09"
+     "until": "2026-12-14"
     }
    ]
   },
@@ -1684,7 +1768,7 @@
      "url": "https://www.lantarenvenster.nl/programma/the-debut/",
      "day": null,
      "next": null,
-     "until": "2026-12-11"
+     "until": "2026-12-16"
     }
    ]
   },
@@ -1796,7 +1880,7 @@
      "url": "https://www.lantarenvenster.nl/programma/time-and-water/",
      "day": null,
      "next": null,
-     "until": "2026-12-09"
+     "until": "2026-12-15"
     }
    ]
   },
@@ -1825,6 +1909,20 @@
      "day": null,
      "next": null,
      "until": null
+    }
+   ]
+  },
+  {
+   "title": "Tristan Forever",
+   "key": "tristanforever",
+   "poster": null,
+   "shows": [
+    {
+     "cinema": "LantarenVenster",
+     "url": "https://www.lantarenvenster.nl/programma/tristan-forever/",
+     "day": null,
+     "next": null,
+     "until": "2026-12-24"
     }
    ]
   },
@@ -1936,7 +2034,7 @@
      "url": "https://www.lantarenvenster.nl/programma/whispers-in-may/",
      "day": null,
      "next": null,
-     "until": "2026-12-08"
+     "until": "2026-12-14"
     }
    ]
   },
@@ -1950,7 +2048,7 @@
      "url": "https://www.lantarenvenster.nl/programma/wild-horse-nine/",
      "day": null,
      "next": null,
-     "until": "2026-12-09"
+     "until": "2026-12-16"
     }
    ]
   },
