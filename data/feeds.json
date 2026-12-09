@@ -4,6 +4,72 @@
    "name": "NOS",
    "items": [
     {
+     "title": "Eén op de drie dak- of thuislozen in Nederland is jonger dan 28 jaar",
+     "link": "https://nos.nl/l/2642965",
+     "time": "2026-12-09T06:00:02+01:00",
+     "img": "https://images.cdn.nos.nl/7/J/9/f/u/h/LWWBC1VTXdmh3NsAuCqRFLdnGfRtFtc1yEGcPGj/5x500x2064x1161-1024x576.webp"
+    },
+    {
+     "title": "UWV ziet minder werk op klantenservice, financiële afdelingen en reclame door AI",
+     "link": "https://nos.nl/l/2642964",
+     "time": "2026-12-09T06:00:01+01:00",
+     "img": "https://images.cdn.nos.nl/7/2/1/9/b/Z/t76Rv7Fp8hky3SZG1zYtvxwBmzxKNMBYJfuU9Xq/8x212x3984x2241-1024x576.webp"
+    },
+    {
+     "title": "Grote brand op industrieterrein in Nederweert onder controle",
+     "link": "https://nos.nl/l/2642963",
+     "time": "2026-12-09T05:32:46+01:00",
+     "img": "https://images.cdn.nos.nl/5/7/j/Z/v/C/jCDeyhg93zLgxPdhnbHSbpeWxqCrRwq4MjUM2m6/8x104x1904x1071-1024x576.webp"
+    },
+    {
+     "title": "Opnieuw wolkenkrabber in Riyad doelwit van Houthi-aanval, 13 gewonden",
+     "link": "https://nos.nl/l/2642962",
+     "time": "2026-12-09T04:40:57+01:00",
+     "img": "https://images.cdn.nos.nl/1/5/s/S/j/f/EN4RJPsyntHRwnAtmR4ha4NVZu96bWQUqAJsSfu/5x2x2192x1233-1024x576.webp"
+    },
+    {
+     "title": "Anthropic verbiedt gebruik AI-modellen voor kraken van versleutelde data",
+     "link": "https://nos.nl/l/2642961",
+     "time": "2026-12-09T02:27:21+01:00",
+     "img": "https://images.cdn.nos.nl/4/3/u/p/U/s/arrohPRuetqwZzkpkFKbwkCcavrHFpPMYfRz3gA/8x420x3984x2241-1024x576.webp"
+    },
+    {
+     "title": "Celstraf voor Franse jager die dacht op wild zwijn te mikken, maar man doodschoot",
+     "link": "https://nos.nl/l/2642960",
+     "time": "2026-12-09T00:41:16+01:00",
+     "img": "https://images.cdn.nos.nl/7/H/c/R/P/3/CazZR7LDaC4emAprQa92nueQeq1qgJ69papi2Nh/8x212x3984x2241-1024x576.webp"
+    },
+    {
+     "title": "Frictie binnen VVD door 'niet rechtsgeldige' kandidatuur van Weekers",
+     "link": "https://nos.nl/l/2642958",
+     "time": "2026-12-08T23:36:02+01:00",
+     "img": "https://images.cdn.nos.nl/8/7/R/Y/z/b/xfM93vZJ9T441JqRG9syQKaRMep7PRT1jbsf1uC/8x187x3984x2241-1024x576.webp"
+    },
+    {
+     "title": "Veelgeprezen stripicoon Frank Miller overleden, 'bracht karakters tot leven'",
+     "link": "https://nos.nl/l/2642949",
+     "time": "2026-12-08T22:52:14+01:00",
+     "img": "https://images.cdn.nos.nl/7/C/i/Y/P/G/4Cwv2taWTvmTBJhvKvaddHE7Eg7R5pdjJf6hhyi/8x212x3984x2241-1024x576.webp"
+    },
+    {
+     "title": "Tweede Kamer wil sneller verbod op neonazistische groeperingen",
+     "link": "https://nos.nl/l/2642948",
+     "time": "2026-12-08T22:39:27+01:00",
+     "img": "https://images.cdn.nos.nl/7/5/k/U/e/1/KLr5jWKsS4yGQXLRjEv4FooDscm45uj4SsyeLG3/0x0x768x432-768x432.webp"
+    },
+    {
+     "title": "New York Times tegen AI-bedrijf: 'Auteursrecht staat op de helling'",
+     "link": "https://nos.nl/l/2642946",
+     "time": "2026-12-08T22:34:45+01:00",
+     "img": "https://images.cdn.nos.nl/8/5/F/h/b/f/uBQbqLqKys6agiqtej9EHtLWYNRg2QRRB7eQ8p2/170x53x3664x2061-1024x576.webp"
+    },
+    {
+     "title": "Na AI-bedrijven waarschuwt ook Microsoft-topman voor gevaren van AI",
+     "link": "https://nos.nl/l/2642943",
+     "time": "2026-12-08T22:04:01+01:00",
+     "img": "https://images.cdn.nos.nl/8/7/y/6/3/i/GL7futRRR3Rpc5BprxrcnL5SRQpT1Xeks3wAwKT/8x192x3984x2241-1024x576.webp"
+    },
+    {
      "title": "Oekraïense Damsteker heeft PTSS en is verminderd toerekeningsvatbaar",
      "link": "https://nos.nl/l/2642942",
      "time": "2026-12-08T21:46:50+01:00",
@@ -26,72 +92,6 @@
      "link": "https://nos.nl/l/2642937",
      "time": "2026-12-08T20:32:22+01:00",
      "img": "https://images.cdn.nos.nl/5/A/S/B/f/F/PLjYajxePgYTvTFJxRRQQYs5Z7F6XF9BqT6ftyH/5x499x1456x819-1024x576.webp"
-    },
-    {
-     "title": "Dood van Chinese chef-kok in New York rijt oude wonden open",
-     "link": "https://nos.nl/l/2642936",
-     "time": "2026-12-08T20:25:31+01:00",
-     "img": "https://images.cdn.nos.nl/3/D/2/Y/g/1/BvpNjvHJVQM9DdNWJSV4AEPvKbdjn4XdU7C2t6f/465x526x3296x1854-1024x576.webp"
-    },
-    {
-     "title": "Geschokte reacties in Duitsland met extreemrechts aan de macht in Saksen-Anhalt",
-     "link": "https://nos.nl/l/2642934",
-     "time": "2026-12-08T20:10:13+01:00",
-     "img": "https://images.cdn.nos.nl/1/6/x/x/G/1/pkmpKY4ZPQ29aizikjzQUqq1EKL7a7dV4CDXwvS/0x68x4000x2250-1024x576.webp"
-    },
-    {
-     "title": "Veel ontslagen bij kledingfabrieken in Bangladesh: 'Intimidatie van arbeiders'",
-     "link": "https://nos.nl/l/2642921",
-     "time": "2026-12-08T18:22:02+01:00",
-     "img": "https://images.cdn.nos.nl/3/D/Y/h/y/M/ubdFJoNYv4t2BabPLNfK5SkJi22YREU77Lb4giF/188x522x3808x2142-1024x576.webp"
-    },
-    {
-     "title": "Olietankers op mijnen gevaren in Straat van Hormuz, Qatar veroordeelt eerdere aanval",
-     "link": "https://nos.nl/l/2642916",
-     "time": "2026-12-08T18:00:05+01:00",
-     "img": "https://images.cdn.nos.nl/5/2/w/U/C/Y/JMZRT5kXEn5UXhJCXFbjprKgpqSDeFjgWkfRtHu/8x4x3984x2241-1024x576.webp"
-    },
-    {
-     "title": "Kabinet komt met maatregelen om kwaliteit rijschoolbranche te verhogen",
-     "link": "https://nos.nl/l/2642915",
-     "time": "2026-12-08T17:53:36+01:00",
-     "img": "https://images.cdn.nos.nl/1/A/D/h/M/n/MSvk5tytUiNk9g1faHUWECetAcbzJrzRudNov8S/4x92x3872x2178-1024x576.webp"
-    },
-    {
-     "title": "33 jaar na verkrachting in Apeldoorn moet dader de cel in",
-     "link": "https://nos.nl/l/2642913",
-     "time": "2026-12-08T17:49:09+01:00",
-     "img": "https://images.cdn.nos.nl/5/3/S/g/W/t/tS2CMCaVyM6nrdFbGdPrQ1zmf5J1jyS68xfzQPK/0x404x4000x2250-1024x576.webp"
-    },
-    {
-     "title": "Oppositieleider in Azerbeidzjan krijgt gevangenisstraf van 17 jaar",
-     "link": "https://nos.nl/l/2642912",
-     "time": "2026-12-08T17:46:42+01:00",
-     "img": "https://images.cdn.nos.nl/2/C/w/h/G/X/yYRhojaw4Zy77jq7iT7zDhjrBJeszJr9qFVBBmu/8x225x3984x2241-1024x576.webp"
-    },
-    {
-     "title": "Democratisch Congreslid 'AOC' wil Senaat in, geen presidentskandidaat",
-     "link": "https://nos.nl/l/2642911",
-     "time": "2026-12-08T17:45:57+01:00",
-     "img": "https://images.cdn.nos.nl/6/8/v/i/V/B/C2t7UbhAQMvWqNuCZcfSzRfbai9zowE4rRdu642/294x165x2304x1296-1024x576.webp"
-    },
-    {
-     "title": "Kabinet kiest Terneuzen als locatie voor nieuwe kerncentrale",
-     "link": "https://nos.nl/l/2642909",
-     "time": "2026-12-08T17:06:04+01:00",
-     "img": "https://images.cdn.nos.nl/4/B/S/s/V/w/6esJdq1VYudUqhXiDfv9spC1qzBqFSZ5CtomYXn/8x419x3984x2241-1024x576.webp"
-    },
-    {
-     "title": "Advocaten zien weinig bewijs in zaak-Overasselt",
-     "link": "https://nos.nl/l/2642905",
-     "time": "2026-12-08T16:37:44+01:00",
-     "img": "https://images.cdn.nos.nl/7/B/f/a/b/S/k4DuvMoKGCUXaD5ZAyEEt77JsMWo2fCkucBmtT4/2x1x5168x2907-1024x576.webp"
-    },
-    {
-     "title": "Systeem achter cadeaukaarten langer plat: 'We krijgen schrijnende berichten'",
-     "link": "https://nos.nl/l/2642900",
-     "time": "2026-12-08T15:33:03+01:00",
-     "img": "https://images.cdn.nos.nl/5/C/d/o/H/r/PiAife3eniLgLXK8w5x9wKPungjM3pp5rtb4Ruo/0x0x1920x1080-1024x576.webp"
     }
    ]
   },
@@ -99,16 +99,46 @@
    "name": "NOS Sport",
    "items": [
     {
+     "title": "Is PSV naïef met 'voetballer' Sano op zes? 'Nederlandse resultaten bewijzen dat het kan'",
+     "link": "https://nos.nl/l/2642966",
+     "time": "2026-12-09T06:05:07+01:00",
+     "img": "https://images.cdn.nos.nl/1/5/K/S/N/W/5hqMQDThKHVThP4ChyzQZgeLVdcQawhit4cKh5E/5x47x3040x1710-1024x576.webp"
+    },
+    {
+     "title": "Bayern krijgt er vijf om de oren van Slavia Praag, PSG ontsnapt bij Villa",
+     "link": "https://nos.nl/l/2642952",
+     "time": "2026-12-08T23:05:31+01:00",
+     "img": "https://images.cdn.nos.nl/8/2/4/U/x/r/CqC2KpmVi8doomZBATa4ak3UWDGak2pw8Cf9vb9/3x334x3552x1998-1024x576.webp"
+    },
+    {
+     "title": "Flits van Raphinha beslist topduel tussen Barcelona en Manchester City",
+     "link": "https://nos.nl/l/2642950",
+     "time": "2026-12-08T22:57:23+01:00",
+     "img": "https://images.cdn.nos.nl/1/F/Z/o/S/N/jv4jHEDEK45SwmbscPzaFECkBAz57cJd5559Cus/6x126x1680x945-1024x576.webp"
+    },
+    {
+     "title": "Van Bronckhorst denkt niet aan opstappen na negatief clubrecord: 'Ben een vechter'",
+     "link": "https://nos.nl/l/2642945",
+     "time": "2026-12-08T22:33:02+01:00",
+     "img": "https://images.cdn.nos.nl/4/A/x/X/1/z/GVR9feFTwCxXFXv2pEmV5gpYEjgxBnD2eP3XVhs/8x45x3984x2241-1024x576.webp"
+    },
+    {
+     "title": "McLaren tekent protest aan tegen tijdstraf Norris, derde plek Red Bull nog in gevaar",
+     "link": "https://nos.nl/l/2642944",
+     "time": "2026-12-08T22:05:13+01:00",
+     "img": "https://images.cdn.nos.nl/6/v/q/h/Y/i/KrYKRjP6Vx4JQVgaXFAiAjVfa4wXcPhWHeuLUM/7x734x3216x1809-1024x576.webp"
+    },
+    {
      "title": "Feyenoord verliest ook van Viking, tiende duel zonder zege",
      "link": "https://nos.nl/l/2642938",
      "time": "2026-12-08T20:40:09+01:00",
      "img": "https://images.cdn.nos.nl/1/4/G/F/J/R/qd3hkHnHEEEwGPPdWtGZAonVD8QJpRnd2u11zdo/175x555x3120x1755-1024x576.webp"
     },
     {
-     "title": "Handbalsters zeker van volgende ronde op EK door nederlaag Oostenrijk",
+     "title": "Handbalsters dankzij ruime zege op Kroatië als groepswinnaar door op EK",
      "link": "https://nos.nl/l/2642931",
      "time": "2026-12-08T19:36:46+01:00",
-     "img": "https://images.cdn.nos.nl/3/2/p/2/p/Q/5gZnApc6TUgtfpkxZ3tEac4JHyceBPGPwqDfttT/1151x383x2480x1395-1024x576.webp"
+     "img": "https://images.cdn.nos.nl/4/m/G/k/C/i/sfNLGLKTgoJtVypKev7sA43gqQ2T1Vu6gSmg8a/6x3x2544x1431-1024x576.webp"
     },
     {
      "title": "Sindarov kan wereldtitel schaken amper nog ontgaan",
@@ -157,36 +187,6 @@
      "link": "https://nos.nl/l/2642850",
      "time": "2026-12-08T11:12:23+01:00",
      "img": "https://images.cdn.nos.nl/8/H/6/U/F/U/K3fg3usjeDCZqkUgdGJNV5jkxwPb6HZrshTJJV8/0x0x1920x1080-1024x576.webp"
-    },
-    {
-     "title": "Groot gokschandaal Amerikaans honkbal: werper Clase kan 65 jaar de cel in",
-     "link": "https://nos.nl/l/2642834",
-     "time": "2026-12-08T10:09:39+01:00",
-     "img": "https://images.cdn.nos.nl/3/C/V/C/j/6/Ty5keHqrSvi5jSgppwpgVUpAoWLRWHBNRmuyeWk/172x58x3360x1890-1024x576.webp"
-    },
-    {
-     "title": "Messi wil na 'moeilijk half jaar' plezier terugvinden en blijft voorlopig bij Inter Miami",
-     "link": "https://nos.nl/l/2642818",
-     "time": "2026-12-08T08:07:27+01:00",
-     "img": "https://images.cdn.nos.nl/2/D/T/L/i/k/G9YZzUE8wzJ3pMCkvhmw6YfZjqaZrERJzQoSTfz/0x73x4000x2250-1024x576.webp"
-    },
-    {
-     "title": "Van stuntploeg Viking verwachten ze in Stavanger 'twee keer drie punten' tegen Feyenoord en PSV",
-     "link": "https://nos.nl/l/2642807",
-     "time": "2026-12-08T06:22:24+01:00",
-     "img": "https://images.cdn.nos.nl/6/C/9/N/X/e/7kKUBqPQ15oPMfHSPLSyJUi89kzs3Dpo3KE5BbR/1355x69x2192x1233-1024x576.webp"
-    },
-    {
-     "title": "De verliezers van het Formule 1-seizoen van 2026 likken hun wonden",
-     "link": "https://nos.nl/l/2642806",
-     "time": "2026-12-08T06:21:30+01:00",
-     "img": "https://images.cdn.nos.nl/2/H/m/g/z/x/wXEGH6PdHGaEzWToTDp2x2t2fKypjfPfvyh57dr/0x0x1920x1080-1024x576.webp"
-    },
-    {
-     "title": "Titelhouder Gukesh brengt spanning terug op WK schaken door zege met zwarte stukken",
-     "link": "https://nos.nl/l/2642787",
-     "time": "2026-12-07T21:02:07+01:00",
-     "img": "https://images.cdn.nos.nl/5/5/6/B/t/g/CweKvpKwtZJuaNp6Gxqk3VMzDtniZvMmdsDT5p3/0x214x4000x2250-1024x576.webp"
     }
    ]
   },
@@ -194,10 +194,64 @@
    "name": "NU.nl",
    "items": [
     {
-     "title": "Paarden kunnen gassen die scheten laten stinken gebruiken als energiebron",
-     "link": "https://www.nu.nl/wetenschap/6419232/paarden-kunnen-gassen-die-scheten-laten-stinken-gebruiken-als-energiebron.html",
+     "title": "WK voetbal, Winterspelen en Ben Saunders werden dit jaar veel gegoogeld",
+     "link": "https://www.nu.nl/tech/6419186/wk-voetbal-winterspelen-en-ben-saunders-werden-dit-jaar-veel-gegoogeld.html",
+     "time": "2026-12-09T06:00:37+01:00",
+     "img": "https://images.nu.nl/m/jwxxlk2ad8s4_sqr256/997/0/3989/3989/wk-voetbal-winterspelen-en-ben-saunders-werden-dit-jaar-veel-gegoogeld.jpg"
+    },
+    {
+     "title": "Ruim 77.000 mensen in Nederland zijn dakloos: 'Grootste groep is niet zichtbaar'",
+     "link": "https://www.nu.nl/binnenland/6419234/ruim-77000-mensen-in-nederland-zijn-dakloos-grootste-groep-is-niet-zichtbaar.html",
+     "time": "2026-12-09T05:54:20+01:00",
+     "img": "https://images.nu.nl/m/t9vxqpna8a9k_sqr256/174/0/5333/5333/ruim-77000-mensen-in-nederland-zijn-dakloos-grootste-groep-is-niet-zichtbaar.jpg"
+    },
+    {
+     "title": "Franse jager die man in plaats van zwijn doodschoot moet de cel in",
+     "link": "https://www.nu.nl/buitenland/6419248/franse-jager-die-man-in-plaats-van-zwijn-doodschoot-moet-de-cel-in.html",
+     "time": "2026-12-09T05:42:16+01:00",
+     "img": "https://images.nu.nl/m/kxix595aqawc_sqr256/965/812/2644/2644/franse-jager-die-man-in-plaats-van-zwijn-doodschoot-moet-de-cel-in.jpg"
+    },
+    {
+     "title": "Netanyahu roept aanhangers op tot protesten tegen oppositieleider Eisenkot",
+     "link": "https://www.nu.nl/buitenland/6419245/netanyahu-roept-aanhangers-op-tot-protesten-tegen-oppositieleider-eisenkot.html",
+     "time": "2026-12-09T00:32:21+01:00",
+     "img": "https://images.nu.nl/m/4bmx8k9a7d09_sqr256/43/8/5297/5297/netanyahu-roept-aanhangers-op-tot-protesten-tegen-oppositieleider-eisenkot.jpg"
+    },
+    {
+     "title": "ChatGPT zou Canadese vrouw hebben aangemoedigd tot schietpartij op school",
+     "link": "https://www.nu.nl/tech/6419243/chatgpt-zou-canadese-vrouw-hebben-aangemoedigd-tot-schietpartij-op-school.html",
+     "time": "2026-12-08T23:39:53+01:00",
+     "img": "https://images.nu.nl/m/1fpx1q3a9903_sqr256/85/0/1665/1665/chatgpt-zou-canadese-vrouw-hebben-aangemoedigd-tot-schietpartij-op-school.jpg"
+    },
+    {
+     "title": "Tweede Kamer wil gewelddadige neonazigroepen kunnen verbieden",
+     "link": "https://www.nu.nl/politiek/6419240/tweede-kamer-wil-gewelddadige-neonazigroepen-kunnen-verbieden.html",
+     "time": "2026-12-08T22:50:47+01:00",
+     "img": "https://images.nu.nl/m/z1bxfqzal8bj_sqr256/1433/0/4018/4018/tweede-kamer-wil-gewelddadige-neonazigroepen-kunnen-verbieden.jpg"
+    },
+    {
+     "title": "Feyenoord-coach Van Bronckhorst wisselde Kraaijeveld om fout: 'Was niet best'",
+     "link": "https://www.nu.nl/voetbal/6419239/feyenoord-coach-van-bronckhorst-wisselde-kraaijeveld-om-fout-was-niet-best.html",
+     "time": "2026-12-08T22:09:56+01:00",
+     "img": "https://images.nu.nl/m/2ncxrt7a4k7v_sqr256/1130/198/1723/1723/feyenoord-coach-van-bronckhorst-wisselde-kraaijeveld-om-fout-was-niet-best.jpg"
+    },
+    {
+     "title": "Belgische ex-politiepsycholoog krijgt dertig jaar cel voor in brand steken partner",
+     "link": "https://www.nu.nl/buitenland/6419238/belgische-ex-politiepsycholoog-krijgt-dertig-jaar-cel-voor-in-brand-steken-partner.html",
+     "time": "2026-12-08T22:03:32+01:00",
+     "img": "https://images.nu.nl/m/5ykx5aba7wvn_sqr256/42/0/339/339/belgische-ex-politiepsycholoog-krijgt-dertig-jaar-cel-voor-in-brand-steken-partner.jpg"
+    },
+    {
+     "title": "McLaren gaat in beroep tegen straf Norris waardoor Red Bull toch derde werd",
+     "link": "https://www.nu.nl/formule-1/6419233/mclaren-gaat-in-beroep-tegen-straf-norris-waardoor-red-bull-toch-derde-werd.html",
+     "time": "2026-12-08T21:31:25+01:00",
+     "img": "https://images.nu.nl/m/gczx1fharpb5_sqr256/2112/1008/2011/2011/mclaren-gaat-in-beroep-tegen-straf-norris-waardoor-red-bull-toch-derde-werd.jpg"
+    },
+    {
+     "title": "Paarden gebruiken gassen die scheten laten stinken als extra energiebron",
+     "link": "https://www.nu.nl/wetenschap/6419232/paarden-gebruiken-gassen-die-scheten-laten-stinken-als-extra-energiebron.html",
      "time": "2026-12-08T21:18:17+01:00",
-     "img": "https://images.nu.nl/m/8dixlt8aeakc_sqr256/583/1/2992/2992/paarden-kunnen-gassen-die-scheten-laten-stinken-gebruiken-als-energiebron.jpg"
+     "img": "https://images.nu.nl/m/8dixlt8aeakc_sqr256/583/1/2992/2992/paarden-gebruiken-gassen-die-scheten-laten-stinken-als-extra-energiebron.jpg"
     },
     {
      "title": "Feyenoord verliest ook van Viking in CL en beleeft slechtste reeks in 37 jaar",
@@ -228,60 +282,6 @@
      "link": "https://www.nu.nl/cultuur-overig/6419223/striptekenaar-frank-miller-69-van-batman-300-en-sin-city-overleden.html",
      "time": "2026-12-08T18:40:02+01:00",
      "img": "https://images.nu.nl/m/e63xqjmaw9f1_sqr256/219/0/2309/2309/striptekenaar-frank-miller-69-van-batman-300-en-sin-city-overleden.jpg"
-    },
-    {
-     "title": "Video | Koningspaar landt met militair vliegtuig in Qatar voor staatsbezoek",
-     "link": "https://www.nu.nl/333027/video/koningspaar-landt-met-militair-vliegtuig-in-qatar-voor-staatsbezoek.html",
-     "time": "2026-12-08T18:10:00+01:00",
-     "img": "https://images.nu.nl/m/sakxhgqazuvv_sqr256/1334/0/4115/4115/koningspaar-landt-met-militair-vliegtuig-in-qatar-voor-staatsbezoek.jpg"
-    },
-    {
-     "title": "Werkenden vinden goed salaris topprioriteit en zijn minder tevreden over baan",
-     "link": "https://www.nu.nl/economie/6419213/werkenden-vinden-goed-salaris-topprioriteit-en-zijn-minder-tevreden-over-baan.html",
-     "time": "2026-12-08T17:42:04+01:00",
-     "img": "https://images.nu.nl/m/3i6x2xlaalxt_sqr256/617/0/4938/4938/werkenden-vinden-goed-salaris-topprioriteit-en-zijn-minder-tevreden-over-baan.jpg"
-    },
-    {
-     "title": "Kabinet kiest Terneuzen als locatie voor nieuwe kerncentrales",
-     "link": "https://www.nu.nl/politiek/6419218/kabinet-kiest-terneuzen-als-locatie-voor-nieuwe-kerncentrales.html",
-     "time": "2026-12-08T17:37:05+01:00",
-     "img": "https://images.nu.nl/m/nydx3pnaaxxn_sqr256/1140/523/3477/3477/kabinet-kiest-terneuzen-als-locatie-voor-nieuwe-kerncentrales.jpg"
-    },
-    {
-     "title": "Live | Champions League | Barça en Manchester City in balans, assist Noa Lang",
-     "link": "https://www.nu.nl/voetbal/6419217/champions-league-barca-en-manchester-city-in-balans-assist-noa-lang.html",
-     "time": "2026-12-08T17:34:48+01:00",
-     "img": "https://images.nu.nl/m/7opxhfraz5rd_sqr256/600/0/2743/2743/champions-league-barca-en-manchester-city-in-balans-assist-noa-lang.jpg"
-    },
-    {
-     "title": "Enschedeër krijgt opnieuw snelheidsboetes terwijl zijn auto geparkeerd staat",
-     "link": "https://www.nu.nl/binnenland/6419190/enschedeer-krijgt-opnieuw-snelheidsboetes-terwijl-zijn-auto-geparkeerd-staat.html",
-     "time": "2026-12-08T17:31:18+01:00",
-     "img": "https://images.nu.nl/m/t69xq5aage4a_sqr256/1676/0/4135/4135/enschedeer-krijgt-opnieuw-snelheidsboetes-terwijl-zijn-auto-geparkeerd-staat.jpg"
-    },
-    {
-     "title": "'Kopgroep' van tien mannen zou beveiliger in Overasselt hebben vermoord",
-     "link": "https://www.nu.nl/misdaad/6419203/kopgroep-van-tien-mannen-zou-beveiliger-in-overasselt-hebben-vermoord.html",
-     "time": "2026-12-08T16:58:24+01:00",
-     "img": "https://images.nu.nl/m/v33xg51ayr3m_sqr256/1057/757/3340/3340/kopgroep-van-tien-mannen-zou-beveiliger-in-overasselt-hebben-vermoord.jpg"
-    },
-    {
-     "title": "Weer waterstoflek in Rotterdamse haven, maar lekkages waren 'puur toeval'",
-     "link": "https://www.nu.nl/binnenland/6419211/weer-waterstoflek-in-rotterdamse-haven-maar-lekkages-waren-puur-toeval.html",
-     "time": "2026-12-08T16:45:15+01:00",
-     "img": "https://images.nu.nl/m/xi6xsrmajrit_sqr256/0/0/3715/3715/weer-waterstoflek-in-rotterdamse-haven-maar-lekkages-waren-puur-toeval.jpg"
-    },
-    {
-     "title": "Populaire Democraat Ocasio-Cortez (37) verkiest Senaat boven presidentsrace",
-     "link": "https://www.nu.nl/verkiezingen-vs/6419205/populaire-democraat-ocasio-cortez-37-verkiest-senaat-boven-presidentsrace.html",
-     "time": "2026-12-08T16:07:17+01:00",
-     "img": "https://images.nu.nl/m/qd1xk24avekf_sqr256/1633/0/5118/5118/populaire-democraat-ocasio-cortez-37-verkiest-senaat-boven-presidentsrace.jpg"
-    },
-    {
-     "title": "Hackers dreigen met lekken tenzij Nestlé binnen 3 weken 80 miljoen dollar betaalt",
-     "link": "https://www.nu.nl/economie/6419202/hackers-dreigen-met-lekken-tenzij-nestle-binnen-3-weken-80-miljoen-dollar-betaalt.html",
-     "time": "2026-12-08T16:03:25+01:00",
-     "img": "https://images.nu.nl/m/qqex50sar5mc_sqr256/1876/0/4000/4000/hackers-dreigen-met-lekken-tenzij-nestle-binnen-3-weken-80-miljoen-dollar-betaalt.jpg"
     }
    ]
   }
@@ -290,6 +290,14 @@
   {
    "name": "Letterboxd Journal",
    "items": [
+    {
+     "title": "Because You’re Watching: Wildwood",
+     "link": "https://letterboxd.com/journal/because-youre-watching-wildwood-letterboxd-video-store/",
+     "time": "2026-12-09T10:09:29+13:00",
+     "img": "https://a.ltrbxd.com/resized/sm/upload/as/a3/26/c5/EDMHeader_Wildwood_1-0-960-0-540-crop-fill.jpg?k=c77637cd23",
+     "intro": "In celebration of Wildwood arriving on Letterboxd Video Store, we’re looking back on two decades of LAIKA’s stop-motion magic by making the animation studio’s most beloved titles available alongside its latest.",
+     "category": "Platform"
+    },
     {
      "title": "Further Adventures",
      "link": "https://letterboxd.com/journal/further-adventures/",
@@ -376,14 +384,6 @@
      "time": "2026-11-21T06:39:54+13:00",
      "img": "https://a.ltrbxd.com/resized/sm/upload/oo/uy/it/nm/ugdAllzWVR5b5RFE3xy5tCuXYA4-0-960-0-540-crop-fill.jpg?k=7ee56534ab",
      "intro": "Josephine writer-director Beth de Araújo tells Ella Kemp about the pain of the feature’s production journey, the care taken with her young leading actor, and the key cinematic inspirations that helped shape the film’s…",
-     "category": "Interview"
-    },
-    {
-     "title": "The Sun Always Rises: Francis Lawrence on the Haymitch Hunger Games prequel, Sunrise on the Reaping",
-     "link": "https://letterboxd.com/journal/hunger-games-sunrise-on-the-reaping-francis-lawrence-interview/",
-     "time": "2026-11-20T08:32:56+13:00",
-     "img": "https://a.ltrbxd.com/resized/sm/upload/w6/m7/gi/pj/rdLax1R7YPEVi9z3fTofzthAOAD-0-960-0-540-crop-fill.jpg?k=d331acf5f2",
-     "intro": "With the brutal and beautiful Hunger Games prequel Sunrise on the Reaping now in theaters, Annie Lyons speaks with Francis Lawrence about casting a young Haymitch and building the infamous second Quarter Quell.",
      "category": "Interview"
     }
    ]
