@@ -4,6 +4,12 @@
    "name": "NOS",
    "items": [
     {
+     "title": "Wekdienst 9/12: Verbouwd Utrecht CS is 10 jaar • Mogelijk uitspraak in Witteveen-zaak in hoger beroep",
+     "link": "https://nos.nl/l/2642969",
+     "time": "2026-12-09T06:50:56+01:00",
+     "img": "https://images.cdn.nos.nl/5/5/b/v/3/1/djy4qWUgUzJFAFUa9zVfKPNKX2RsGjSDdRxTYcd/0x0x1920x1080-1024x576.webp"
+    },
+    {
      "title": "Eén op de drie dak- of thuislozen in Nederland is jonger dan 28 jaar",
      "link": "https://nos.nl/l/2642965",
      "time": "2026-12-09T06:00:02+01:00",
@@ -86,12 +92,6 @@
      "link": "https://nos.nl/l/2642939",
      "time": "2026-12-08T21:04:52+01:00",
      "img": "https://images.cdn.nos.nl/1/8/Y/P/A/J/iUYYEs88F67pgVd6cf8iqxeZX6hxFosrxZE3W2K/8x4x784x441-784x441.webp"
-    },
-    {
-     "title": "Duitse zangeres en actrice Cornelia Froboess (Zwei Kleine Italiener) overleden",
-     "link": "https://nos.nl/l/2642937",
-     "time": "2026-12-08T20:32:22+01:00",
-     "img": "https://images.cdn.nos.nl/5/A/S/B/f/F/PLjYajxePgYTvTFJxRRQQYs5Z7F6XF9BqT6ftyH/5x499x1456x819-1024x576.webp"
     }
    ]
   },
@@ -392,18 +392,9 @@
  "youtube": {
   "channels": [
    "Patrick (H) Willems",
-   "The Yard",
    "Ken"
   ],
   "videos": [
-   {
-    "title": "Say the Magic Words... | Yard D&D | S1E70",
-    "channel": "The Yard",
-    "link": "https://www.youtube.com/watch?v=dru2RdiIx_M",
-    "thumb": "https://i.ytimg.com/vi/dru2RdiIx_M/mqdefault.jpg",
-    "time": "2026-12-08T16:30:07+00:00",
-    "short": false
-   },
    {
     "title": "What Happened To EVERY Game That Copied Clash of Clans?",
     "channel": "Ken",
@@ -437,44 +428,12 @@
     "short": false
    },
    {
-    "title": "firing the person who saved you.. #theyardpodcast #ludwig #podcast",
-    "channel": "The Yard",
-    "link": "https://www.youtube.com/shorts/Pb8oYKElJOU",
-    "thumb": "https://i.ytimg.com/vi/Pb8oYKElJOU/mqdefault.jpg",
-    "time": "2026-12-07T00:44:04+00:00",
-    "short": true
-   },
-   {
     "title": "I hate myself",
     "channel": "Ken",
     "link": "https://www.youtube.com/watch?v=25qDuf0NIig",
     "thumb": "https://i.ytimg.com/vi/25qDuf0NIig/mqdefault.jpg",
     "time": "2026-12-06T10:00:02+00:00",
     "short": false
-   },
-   {
-    "title": "We Are Boycotting | The Yard",
-    "channel": "The Yard",
-    "link": "https://www.youtube.com/watch?v=01HtjRF8I7E",
-    "thumb": "https://i.ytimg.com/vi/01HtjRF8I7E/mqdefault.jpg",
-    "time": "2026-12-03T18:33:54+00:00",
-    "short": false
-   },
-   {
-    "title": "Family Reunion | Yard D&D | S1E69",
-    "channel": "The Yard",
-    "link": "https://www.youtube.com/watch?v=a76Xap4sBH8",
-    "thumb": "https://i.ytimg.com/vi/a76Xap4sBH8/mqdefault.jpg",
-    "time": "2026-12-01T16:30:37+00:00",
-    "short": false
-   },
-   {
-    "title": "A new character arrives..  #dungeonsanddragons #dnd #theyard",
-    "channel": "The Yard",
-    "link": "https://www.youtube.com/shorts/4svkhyKw8fQ",
-    "thumb": "https://i.ytimg.com/vi/4svkhyKw8fQ/mqdefault.jpg",
-    "time": "2026-11-30T22:33:28+00:00",
-    "short": true
    },
    {
     "title": "My Movie Is Coming To A Theater Near You",
