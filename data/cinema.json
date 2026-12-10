@@ -1,5 +1,5 @@
 {
- "day": "2026-12-09",
+ "day": "2026-12-10",
  "sources": [
   "LantarenVenster"
  ],
@@ -415,6 +415,20 @@
    ]
   },
   {
+   "title": "De magische jungle (5+)",
+   "key": "demagischejungle5",
+   "poster": null,
+   "shows": [
+    {
+     "cinema": "LantarenVenster",
+     "url": "https://www.lantarenvenster.nl/programma/de-magische-jungle-5/",
+     "day": null,
+     "next": null,
+     "until": "2026-12-23"
+    }
+   ]
+  },
+  {
    "title": "Dekker",
    "key": "dekker",
    "poster": null,
@@ -480,7 +494,7 @@
      "url": "https://www.lantarenvenster.nl/programma/disneys-hexed-nl/",
      "day": null,
      "next": null,
-     "until": "2026-12-16"
+     "until": "2026-12-22"
     }
    ]
   },
@@ -835,20 +849,6 @@
    ]
   },
   {
-   "title": "Holy Motors (2012)",
-   "key": "holymotors2012",
-   "poster": null,
-   "shows": [
-    {
-     "cinema": "LantarenVenster",
-     "url": "https://www.lantarenvenster.nl/programma/holy-motors-2012/",
-     "day": null,
-     "next": null,
-     "until": "2026-12-09"
-    }
-   ]
-  },
-  {
    "title": "Home Alone (6+)",
    "key": "homealone6",
    "poster": null,
@@ -1194,7 +1194,7 @@
      "url": "https://www.lantarenvenster.nl/programma/laatbloeier/",
      "day": null,
      "next": null,
-     "until": "2026-12-15"
+     "until": "2026-12-22"
     }
    ]
   },
@@ -1206,20 +1206,6 @@
     {
      "cinema": "LantarenVenster",
      "url": "https://www.lantarenvenster.nl/programma/laatbloeier-filmontbijt/",
-     "day": null,
-     "next": null,
-     "until": null
-    }
-   ]
-  },
-  {
-   "title": "Last Year at Marienbad (1961)",
-   "key": "lastyearatmarienbad1961",
-   "poster": null,
-   "shows": [
-    {
-     "cinema": "LantarenVenster",
-     "url": "https://www.lantarenvenster.nl/programma/last-year-at-marienbad-1961/",
      "day": null,
      "next": null,
      "until": null
@@ -1418,7 +1404,7 @@
      "url": "https://www.lantarenvenster.nl/programma/missie-muizenjacht-5/",
      "day": null,
      "next": null,
-     "until": null
+     "until": "2026-12-19"
     }
    ]
   },
@@ -1545,20 +1531,6 @@
      "day": null,
      "next": null,
      "until": null
-    }
-   ]
-  },
-  {
-   "title": "Queen at Sea",
-   "key": "queenatsea",
-   "poster": null,
-   "shows": [
-    {
-     "cinema": "LantarenVenster",
-     "url": "https://www.lantarenvenster.nl/programma/queen-at-sea/",
-     "day": null,
-     "next": null,
-     "until": "2026-12-09"
     }
    ]
   },
@@ -1871,20 +1843,6 @@
    ]
   },
   {
-   "title": "The Year of the Ghost",
-   "key": "theyearoftheghost",
-   "poster": null,
-   "shows": [
-    {
-     "cinema": "LantarenVenster",
-     "url": "https://www.lantarenvenster.nl/programma/the-year-of-the-ghost/",
-     "day": null,
-     "next": null,
-     "until": "2026-12-09"
-    }
-   ]
-  },
-  {
    "title": "Theatercollege Jeroen Hendrikse: Humor met inhoud",
    "key": "theatercollegejeroenhendriksehumormetinhoud",
    "poster": null,
@@ -2118,7 +2076,7 @@
      "url": "https://www.lantarenvenster.nl/programma/you-can-see-everything/",
      "day": null,
      "next": null,
-     "until": null
+     "until": "2027-01-07"
     }
    ]
   },
