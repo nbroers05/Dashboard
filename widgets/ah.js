@@ -258,15 +258,25 @@ DASH.widget('w-ah', (card, body, guard) => {
   // An AH period lasts 4 weeks (Mon to Sun). After that there's a week in between, and the week after that the pay comes.
   // Example: period 5 Oct – 1 Nov, week 2–8 Nov in between, pay in the week of 9 Nov.
   // The pay day is an appointment with "Salaris" (Dutch for salary) or "salary" in the title.
-  const DAY = 86400000;
+  // LONG: periods that last 5 weeks instead of 4 (one-off, e.g. the last period of a 53-week year), by first day.
+  // 30 Nov 2026 – 3 Jan 2027 (Noah, 10 Dec 2026); the next one starts 4 Jan 2027 and is 4 weeks again.
+  const LONG = ['2026-11-30'];
+  const ymd = (ms) => { const d = new Date(ms); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+  const lenOf = (start) => (LONG.includes(ymd(start)) ? 35 : 28);
   function period(events, now) {
     const paydays = events.filter((e) => /salaris|salary/i.test(e.title || '')).map((e) => e.start).sort((a, b) => a - b);
     if (!paydays.length) return null;
     const endOf = (payday) => addDays(startOfWeek(payday), -7);   // first day after the period
-    const anchor = addDays(endOf(paydays[0]), -28);
-    const k = Math.floor(Math.round((startOfDay(now) - anchor) / DAY) / 28);
-    const start = addDays(anchor, 28 * k);
-    const end = addDays(start, 28);
+    // Start of the period paid on the first pay day (5 weeks back if that one was a long period)
+    const firstEnd = endOf(paydays[0]);
+    let start = LONG.includes(ymd(addDays(firstEnd, -35))) ? addDays(firstEnd, -35) : addDays(firstEnd, -28);
+    const today = startOfDay(now);
+    for (let i = 0; i < 200 && today >= addDays(start, lenOf(start)); i++) start = addDays(start, lenOf(start));
+    for (let i = 0; i < 200 && today < start; i++) {
+      const back = addDays(start, -35);
+      start = LONG.includes(ymd(back)) ? back : addDays(start, -28);
+    }
+    const end = addDays(start, lenOf(start));
     const payday = paydays.find((p) => endOf(p) === end);
     return { start, end, payday: payday || addDays(end, 7), exact: !!payday };
   }

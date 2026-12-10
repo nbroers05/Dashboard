@@ -3,6 +3,12 @@
 Every dashboard version, newest first, one table per day. Version is `1.MINOR.PATCH` (big request = MINOR, small fix = PATCH).
 Everything before 1.0.0 (versions 1 to 0.60.2): `docs/archive/CHANGELOG-pre-1.0.md`.
 
+## 10 December 2026
+
+| Version | What |
+|---|---|
+| 1.18.4 | **AH: one 5-week pay period.** The period 30 Nov 2026 – 3 Jan 2027 is one week longer (one-off). The AH tile now counts that period's hours and expected pay over all 5 weeks, with the pay date in the week of 11 Jan; from 4 Jan the periods are 4 weeks again. |
+
 ## 6 December 2026
 
 | Version | What |
