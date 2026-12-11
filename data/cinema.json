@@ -1,5 +1,5 @@
 {
- "day": "2026-12-10",
+ "day": "2026-12-11",
  "sources": [
   "LantarenVenster"
  ],
@@ -247,6 +247,20 @@
    ]
   },
   {
+   "title": "Cinemini: Animanimals",
+   "key": "cineminianimanimals",
+   "poster": null,
+   "shows": [
+    {
+     "cinema": "LantarenVenster",
+     "url": "https://www.lantarenvenster.nl/programma/cinemini-animanimals/",
+     "day": null,
+     "next": null,
+     "until": null
+    }
+   ]
+  },
+  {
    "title": "Cinemini: Het Molletje",
    "key": "cineminihetmolletje",
    "poster": null,
@@ -303,13 +317,13 @@
    ]
   },
   {
-   "title": "Cinemini: Zusjes",
-   "key": "cineminizusjes",
+   "title": "Cinemini: Spelen met eten",
+   "key": "cineminispelenmeteten",
    "poster": null,
    "shows": [
     {
      "cinema": "LantarenVenster",
-     "url": "https://www.lantarenvenster.nl/programma/cinemini-zusjes/",
+     "url": "https://www.lantarenvenster.nl/programma/cinemini-spelen-met-eten/",
      "day": null,
      "next": null,
      "until": null
@@ -317,13 +331,13 @@
    ]
   },
   {
-   "title": "Clean Pete's Kerstshow",
-   "key": "cleanpeteskerstshow",
+   "title": "Cinemini: Zusjes",
+   "key": "cineminizusjes",
    "poster": null,
    "shows": [
     {
      "cinema": "LantarenVenster",
-     "url": "https://www.lantarenvenster.nl/programma/clean-petes-kerstshow-26/",
+     "url": "https://www.lantarenvenster.nl/programma/cinemini-zusjes/",
      "day": null,
      "next": null,
      "until": null
@@ -373,20 +387,6 @@
    ]
   },
   {
-   "title": "De Breibios: Tin Castle",
-   "key": "debreibiostincastle",
-   "poster": null,
-   "shows": [
-    {
-     "cinema": "LantarenVenster",
-     "url": "https://www.lantarenvenster.nl/programma/de-breibios-tin-castle/",
-     "day": null,
-     "next": null,
-     "until": null
-    }
-   ]
-  },
-  {
    "title": "De dag van de korte film 2026",
    "key": "dedagvandekortefilm2026",
    "poster": null,
@@ -411,20 +411,6 @@
      "day": null,
      "next": null,
      "until": null
-    }
-   ]
-  },
-  {
-   "title": "De magische jungle (5+)",
-   "key": "demagischejungle5",
-   "poster": null,
-   "shows": [
-    {
-     "cinema": "LantarenVenster",
-     "url": "https://www.lantarenvenster.nl/programma/de-magische-jungle-5/",
-     "day": null,
-     "next": null,
-     "until": "2026-12-23"
     }
    ]
   },
@@ -649,20 +635,6 @@
      "day": null,
      "next": null,
      "until": null
-    }
-   ]
-  },
-  {
-   "title": "Everybody To Kenmure Street",
-   "key": "everybodytokenmurestreet",
-   "poster": null,
-   "shows": [
-    {
-     "cinema": "LantarenVenster",
-     "url": "https://www.lantarenvenster.nl/programma/everybody-to-kenmure-street/",
-     "day": null,
-     "next": null,
-     "until": "2026-12-24"
     }
    ]
   },
@@ -912,6 +884,20 @@
     {
      "cinema": "LantarenVenster",
      "url": "https://www.lantarenvenster.nl/programma/ink/",
+     "day": null,
+     "next": null,
+     "until": null
+    }
+   ]
+  },
+  {
+   "title": "Inleiding Drinkbare Rivier",
+   "key": "inleidingdrinkbarerivier",
+   "poster": null,
+   "shows": [
+    {
+     "cinema": "LantarenVenster",
+     "url": "https://www.lantarenvenster.nl/programma/inleiding-drinkbare-rivier/",
      "day": null,
      "next": null,
      "until": null
@@ -1255,6 +1241,20 @@
    ]
   },
   {
+   "title": "Magische jungle (5+)",
+   "key": "magischejungle5",
+   "poster": null,
+   "shows": [
+    {
+     "cinema": "LantarenVenster",
+     "url": "https://www.lantarenvenster.nl/programma/de-magische-jungle-5/",
+     "day": null,
+     "next": null,
+     "until": "2026-12-23"
+    }
+   ]
+  },
+  {
    "title": "Maite Hontelé & La Novia",
    "key": "maitehonteleandlanovia",
    "poster": null,
@@ -1521,20 +1521,6 @@
    ]
   },
   {
-   "title": "Possession (1981)",
-   "key": "possession1981",
-   "poster": null,
-   "shows": [
-    {
-     "cinema": "LantarenVenster",
-     "url": "https://www.lantarenvenster.nl/programma/possession-1981/",
-     "day": null,
-     "next": null,
-     "until": null
-    }
-   ]
-  },
-  {
    "title": "Raymond Van Het Groenewoud",
    "key": "raymondvanhetgroenewoud",
    "poster": null,
@@ -1570,6 +1556,20 @@
     {
      "cinema": "LantarenVenster",
      "url": "https://www.lantarenvenster.nl/programma/rembrandt-trio/",
+     "day": null,
+     "next": null,
+     "until": null
+    }
+   ]
+  },
+  {
+   "title": "Richard Spaven",
+   "key": "richardspaven",
+   "poster": null,
+   "shows": [
+    {
+     "cinema": "LantarenVenster",
+     "url": "https://www.lantarenvenster.nl/programma/richard-spaven/",
      "day": null,
      "next": null,
      "until": null
@@ -1992,7 +1992,7 @@
      "url": "https://www.lantarenvenster.nl/programma/violette/",
      "day": null,
      "next": null,
-     "until": null
+     "until": "2026-12-16"
     }
    ]
   },
