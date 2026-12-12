@@ -4,7 +4,13 @@
    "name": "NOS",
    "items": [
     {
-     "title": "Belgische media: De Wever gaat weer ontslag aanbieden aan koning",
+     "title": "Premier Burnham deelt details over 54 contacten met sjoemelend Manchester City",
+     "link": "https://nos.nl/l/2643475",
+     "time": "2026-12-12T12:19:28+01:00",
+     "img": "https://images.cdn.nos.nl/2/E/X/u/h/6/ypMRWM1PGhje5VCepbk7iUStcPxWMZnzQGVkwUW/8x311x3984x2241-1024x576.webp"
+    },
+    {
+     "title": "Belgische premier De Wever gaat weer ontslag aanbieden aan koning",
      "link": "https://nos.nl/l/2643470",
      "time": "2026-12-12T11:41:26+01:00",
      "img": "https://images.cdn.nos.nl/2/2/j/D/u/w/DsBKHdF4zJ5MBiMSPbWdpXwhordQXp5x1HBoNvj/8x273x3984x2241-1024x576.webp"
@@ -86,18 +92,24 @@
      "link": "https://nos.nl/l/2643433",
      "time": "2026-12-12T02:57:29+01:00",
      "img": "https://images.cdn.nos.nl/1/3/h/k/1/K/5SE9c2XfsQJ9TSssBrVKuwMk4KBJWYAhS6YesD6/373x328x1376x774-1024x576.webp"
-    },
-    {
-     "title": "Studentenprotesten in Iran na sluiting universiteiten om energietekort",
-     "link": "https://nos.nl/l/2643429",
-     "time": "2026-12-11T23:09:49+01:00",
-     "img": "https://images.cdn.nos.nl/1/8/4/Y/3/k/hLD2Q8CyBri7r1T6b9YBv2QG7WXuMzUdfTof3Ti/8x385x3984x2241-1024x576.webp"
     }
    ]
   },
   {
    "name": "NOS Sport",
    "items": [
+    {
+     "title": "Opeens lijkt degradatie te voorkomen bij Willem II, met defensiever spel dan Streppel lief is",
+     "link": "https://nos.nl/l/2643476",
+     "time": "2026-12-12T12:26:08+01:00",
+     "img": "https://images.cdn.nos.nl/2/9/k/E/t/X/sBVqFYyPHquSFZTuuTmE3dmZsXvKZaQ2CQXz6rB/8x123x3984x2241-1024x576.webp"
+    },
+    {
+     "title": "Rentree in wereldbeker levert Hirscher 38ste plaats en veel huiswerk op",
+     "link": "https://nos.nl/l/2643474",
+     "time": "2026-12-12T12:09:37+01:00",
+     "img": "https://images.cdn.nos.nl/4/4/U/U/f/P/E7unHJig4LnfW5BMMC2sQ4k5VcjLAEvMC8NaT1i/110x405x2624x1476-1024x576.webp"
+    },
     {
      "title": "Protest McLaren afgewezen, Red Bull behoudt derde plaats in F1-eindstand",
      "link": "https://nos.nl/l/2643466",
@@ -175,18 +187,6 @@
      "link": "https://nos.nl/l/2643419",
      "time": "2026-12-11T21:35:31+01:00",
      "img": "https://images.cdn.nos.nl/3/H/J/G/9/J/yDJBVTWdysi2td19ZsH1pYSQY5JETdSaDU2HuRS/1537x62x1472x828-1024x576.webp"
-    },
-    {
-     "title": "Heeft Picnic-PostNL nog wel bestaansrecht? Sponsoren wachten op uitspraak CAS",
-     "link": "https://nos.nl/l/2643407",
-     "time": "2026-12-11T20:39:39+01:00",
-     "img": "https://images.cdn.nos.nl/6/G/x/b/p/S/QUD3H4umTq5RXwRwTLzrPDE1jYigSrDq3hPpVzL/1100x1114x2752x1548-1024x576.webp"
-    },
-    {
-     "title": "Oranje-voetbalsters loten gunstig voor WK 2027: Japan, Mexico en Algerije",
-     "link": "https://nos.nl/l/2643387",
-     "time": "2026-12-11T18:41:23+01:00",
-     "img": "https://images.cdn.nos.nl/3/B/R/4/s/c/njko6EYoQry7DbL3cY5QZBvLvSauX7ggkoEtft/109x0x912x513-912x513.webp"
     }
    ]
   },
@@ -194,10 +194,28 @@
    "name": "NU.nl",
    "items": [
     {
+     "title": "Topschaatsster Femke Kok heeft relatie met oud-schaatser Hein Otterspeer",
+     "link": "https://www.nu.nl/schaatsen/6419642/topschaatsster-femke-kok-heeft-relatie-met-oud-schaatser-hein-otterspeer.html",
+     "time": "2026-12-12T12:25:30+01:00",
+     "img": "https://images.nu.nl/m/gyixumvappod_sqr256/809/0/3995/3995/topschaatsster-femke-kok-heeft-relatie-met-oud-schaatser-hein-otterspeer.jpg"
+    },
+    {
+     "title": "Kerncentrales in hun achtertuin, inwoners Zeeuws-Vlaanderen overwegen vertrek",
+     "link": "https://www.nu.nl/nujij/6419533/kerncentrales-in-hun-achtertuin-inwoners-zeeuws-vlaanderen-overwegen-vertrek.html",
+     "time": "2026-12-12T12:15:19+01:00",
+     "img": "https://images.nu.nl/m/hk5xyx3a8g4s_sqr256/1390/0/3005/3005/kerncentrales-in-hun-achtertuin-inwoners-zeeuws-vlaanderen-overwegen-vertrek.jpg"
+    },
+    {
      "title": "Catalaanse separatistenleider Puigdemont na negen jaar terug in Spanje",
      "link": "https://www.nu.nl/buitenland/6419637/catalaanse-separatistenleider-puigdemont-na-negen-jaar-terug-in-spanje.html",
      "time": "2026-12-12T11:43:11+01:00",
      "img": "https://images.nu.nl/m/qf6xi4habjns_sqr256/1796/0/5758/5758/catalaanse-separatistenleider-puigdemont-na-negen-jaar-terug-in-spanje.jpg"
+    },
+    {
+     "title": "Video | Bestuurder rijdt enorme explosie in Servië tegemoet",
+     "link": "https://www.nu.nl/333149/video/bestuurder-rijdt-enorme-explosie-in-servie-tegemoet.html",
+     "time": "2026-12-12T11:33:42+01:00",
+     "img": "https://images.nu.nl/m/6z9x1omau9da_sqr256/113/17/753/753/bestuurder-rijdt-enorme-explosie-in-servie-tegemoet.jpg"
     },
     {
      "title": "Nieuwe dartstempel in Ally Pally alom bewonderd: 'Deze zaal heeft de wowfactor'",
@@ -230,34 +248,28 @@
      "img": "https://images.nu.nl/m/9kbxhcrapicw_sqr256/1094/6/3915/3915/joshua-vraagt-vergeving-om-missen-geboorte-dochter-deze-zege-is-voor-haar.jpg"
     },
     {
-     "title": "Video | Huis met 600 ballonnen vliegt door de Amerikaanse lucht",
-     "link": "https://www.nu.nl/333146/video/huis-met-600-ballonnen-vliegt-door-de-amerikaanse-lucht.html",
-     "time": "2026-12-12T10:11:38+01:00",
-     "img": "https://images.nu.nl/m/06exn1gau4i9_sqr256/423/3/1077/1077/huis-met-600-ballonnen-vliegt-door-de-amerikaanse-lucht.jpg"
-    },
-    {
      "title": "Red Bull blijft derde in F1-teamkampioenschap: beroep McLaren afgewezen",
      "link": "https://www.nu.nl/formule-1/6419631/red-bull-blijft-derde-in-f1-teamkampioenschap-beroep-mclaren-afgewezen.html",
      "time": "2026-12-12T10:09:23+01:00",
      "img": "https://images.nu.nl/m/1gaxjutaezbe_sqr256/660/6/3196/3196/red-bull-blijft-derde-in-f1-teamkampioenschap-beroep-mclaren-afgewezen.jpg"
     },
     {
-     "title": "Explosie Servië | Aardbeving na enorme ontploffing, beelden tonen totale verwoesting",
-     "link": "https://www.nu.nl/buitenland/6419628/explosie-servie-aardbeving-na-enorme-ontploffing-beelden-tonen-totale-verwoesting.html",
+     "title": "Explosie Servië | Geen enkel scenario uitgesloten, geen aanwijzing voor Nederlandse slachtoffers",
+     "link": "https://www.nu.nl/buitenland/6419628/explosie-servie-geen-enkel-scenario-uitgesloten-geen-aanwijzing-voor-nederlandse-slachtoffers.html",
      "time": "2026-12-12T09:18:20+01:00",
-     "img": "https://images.nu.nl/m/d4pxk3karaev_sqr256/851/0/3333/3333/explosie-servie-aardbeving-na-enorme-ontploffing-beelden-tonen-totale-verwoesting.jpg"
+     "img": "https://images.nu.nl/m/zcvxwp4ar8k3_sqr256/1238/0/3332/3332/explosie-servie-geen-enkel-scenario-uitgesloten-geen-aanwijzing-voor-nederlandse-slachtoffers.jpg"
     },
     {
-     "title": "Senaat keurt voorstel goed om shutdown te vermijden, Trump moet nog tekenen",
-     "link": "https://www.nu.nl/verkiezingen-vs/6419627/senaat-keurt-voorstel-goed-om-shutdown-te-vermijden-trump-moet-nog-tekenen.html",
+     "title": "Trumps dreigementen kunnen weer in ijskast, mits hijzelf shutdown wil afwenden",
+     "link": "https://www.nu.nl/verkiezingen-vs/6419627/trumps-dreigementen-kunnen-weer-in-ijskast-mits-hijzelf-shutdown-wil-afwenden.html",
      "time": "2026-12-12T08:29:20+01:00",
-     "img": "https://images.nu.nl/m/0taxysga6f0q_sqr256/467/0/4977/4977/senaat-keurt-voorstel-goed-om-shutdown-te-vermijden-trump-moet-nog-tekenen.jpg"
+     "img": "https://images.nu.nl/m/0taxysga6f0q_sqr256/467/0/4977/4977/trumps-dreigementen-kunnen-weer-in-ijskast-mits-hijzelf-shutdown-wil-afwenden.jpg"
     },
     {
      "title": "700 gewonden en ook doden na ontploffing bij explosievenfabriek in Servië",
      "link": "https://www.nu.nl/buitenland/6419626/700-gewonden-en-ook-doden-na-ontploffing-bij-explosievenfabriek-in-servie.html",
      "time": "2026-12-12T08:28:19+01:00",
-     "img": "https://images.nu.nl/m/zcvxwp4ar8k3_sqr256/1239/0/3333/3333/700-gewonden-en-ook-doden-na-ontploffing-bij-explosievenfabriek-in-servie.jpg"
+     "img": "https://images.nu.nl/m/zcvxwp4ar8k3_sqr256/1238/0/3332/3332/700-gewonden-en-ook-doden-na-ontploffing-bij-explosievenfabriek-in-servie.jpg"
     },
     {
      "title": "Familie achter LEGO krijgt na twintig jaar Legoland-parken weer in handen",
@@ -270,18 +282,6 @@
      "link": "https://www.nu.nl/binnenland/6419623/bewoners-raalte-en-omgeving-zitten-nog-enkele-uren-langer-zonder-stroom.html",
      "time": "2026-12-12T07:40:38+01:00",
      "img": "https://images.nu.nl/m/klnxj8ga6aav_sqr256/1005/0/4000/4000/bewoners-raalte-en-omgeving-zitten-nog-enkele-uren-langer-zonder-stroom.jpg"
-    },
-    {
-     "title": "Iconische Japanse De Grote Golf-print geveild voor 2,7 miljoen euro",
-     "link": "https://www.nu.nl/cultuur-overig/6419622/iconische-japanse-de-grote-golf-print-geveild-voor-27-miljoen-euro.html",
-     "time": "2026-12-12T07:35:28+01:00",
-     "img": "https://images.nu.nl/m/7j0xysnavf16_sqr256/415/0/2594/2594/iconische-japanse-de-grote-golf-print-geveild-voor-27-miljoen-euro.jpg"
-    },
-    {
-     "title": "Littler durfde niet in helikopter voor Fury-Joshua: 'Wilde ik zelfs in New York niet'",
-     "link": "https://www.nu.nl/darts/6419618/littler-durfde-niet-in-helikopter-voor-fury-joshua-wilde-ik-zelfs-in-new-york-niet.html",
-     "time": "2026-12-12T06:59:06+01:00",
-     "img": "https://images.nu.nl/m/qt7xbr4a5rg1_sqr256/557/0/3603/3603/littler-durfde-niet-in-helikopter-voor-fury-joshua-wilde-ik-zelfs-in-new-york-niet.jpg"
     }
    ]
   }
