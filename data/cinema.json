@@ -1,5 +1,5 @@
 {
- "day": "2026-12-11",
+ "day": "2026-12-12",
  "sources": [
   "LantarenVenster"
  ],
@@ -198,20 +198,6 @@
     {
      "cinema": "LantarenVenster",
      "url": "https://www.lantarenvenster.nl/programma/bitoi/",
-     "day": null,
-     "next": null,
-     "until": null
-    }
-   ]
-  },
-  {
-   "title": "BLKNWS: Terms & Conditions",
-   "key": "blknwstermsandconditions",
-   "poster": null,
-   "shows": [
-    {
-     "cinema": "LantarenVenster",
-     "url": "https://www.lantarenvenster.nl/programma/blknws-terms-conditions/",
      "day": null,
      "next": null,
      "until": null
@@ -520,20 +506,6 @@
     {
      "cinema": "LantarenVenster",
      "url": "https://www.lantarenvenster.nl/programma/dorona-alberti/",
-     "day": null,
-     "next": null,
-     "until": null
-    }
-   ]
-  },
-  {
-   "title": "Dubbele schaar",
-   "key": "dubbeleschaar",
-   "poster": null,
-   "shows": [
-    {
-     "cinema": "LantarenVenster",
-     "url": "https://www.lantarenvenster.nl/programma/dubbele-schaar/",
      "day": null,
      "next": null,
      "until": null
@@ -1194,7 +1166,7 @@
      "url": "https://www.lantarenvenster.nl/programma/laatbloeier-filmontbijt/",
      "day": null,
      "next": null,
-     "until": null
+     "until": "2026-12-13"
     }
    ]
   },
@@ -1479,34 +1451,6 @@
    ]
   },
   {
-   "title": "Once upon a Time in Harlem",
-   "key": "onceuponatimeinharlem",
-   "poster": null,
-   "shows": [
-    {
-     "cinema": "LantarenVenster",
-     "url": "https://www.lantarenvenster.nl/programma/once-upon-a-time-in-harlem/",
-     "day": null,
-     "next": null,
-     "until": null
-    }
-   ]
-  },
-  {
-   "title": "Peven Everett: Voice of a Generation",
-   "key": "peveneverettvoiceofageneration",
-   "poster": null,
-   "shows": [
-    {
-     "cinema": "LantarenVenster",
-     "url": "https://www.lantarenvenster.nl/programma/peven-everett-voice-of-a-generation/",
-     "day": null,
-     "next": null,
-     "until": null
-    }
-   ]
-  },
-  {
    "title": "Philipp Rüttgers Trio",
    "key": "philippruttgerstrio",
    "poster": null,
@@ -1528,20 +1472,6 @@
     {
      "cinema": "LantarenVenster",
      "url": "https://www.lantarenvenster.nl/programma/raymond-van-het-groenewoud-27/",
-     "day": null,
-     "next": null,
-     "until": null
-    }
-   ]
-  },
-  {
-   "title": "Re-Score – The Burial of Kojo door Peter Somuah ft. Latanya Alberto & MiDi KwaKwa",
-   "key": "rescoretheburialofkojodoorpetersomuahftlatanyaalbertoandmidikwakwa",
-   "poster": null,
-   "shows": [
-    {
-     "cinema": "LantarenVenster",
-     "url": "https://www.lantarenvenster.nl/programma/re-score-the-burial-of-kojo/",
      "day": null,
      "next": null,
      "until": null
