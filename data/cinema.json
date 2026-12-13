@@ -1,5 +1,5 @@
 {
- "day": "2026-12-12",
+ "day": "2026-12-13",
  "sources": [
   "LantarenVenster"
  ],
@@ -485,20 +485,6 @@
    ]
   },
   {
-   "title": "Donnie Darko (2001) - 25th Anniversary",
-   "key": "donniedarko200125thanniversary",
-   "poster": null,
-   "shows": [
-    {
-     "cinema": "LantarenVenster",
-     "url": "https://www.lantarenvenster.nl/programma/donnie-darko-25th-anniversary/",
-     "day": null,
-     "next": null,
-     "until": "2026-12-12"
-    }
-   ]
-  },
-  {
    "title": "Dorona Alberti",
    "key": "doronaalberti",
    "poster": null,
@@ -870,20 +856,6 @@
     {
      "cinema": "LantarenVenster",
      "url": "https://www.lantarenvenster.nl/programma/inleiding-drinkbare-rivier/",
-     "day": null,
-     "next": null,
-     "until": null
-    }
-   ]
-  },
-  {
-   "title": "Jasper Høiby's 3Elements",
-   "key": "jasperhibys3elements",
-   "poster": null,
-   "shows": [
-    {
-     "cinema": "LantarenVenster",
-     "url": "https://www.lantarenvenster.nl/programma/jasper-hoibys-3elements/",
      "day": null,
      "next": null,
      "until": null
@@ -1311,20 +1283,6 @@
    ]
   },
   {
-   "title": "Memento (2000)",
-   "key": "memento2000",
-   "poster": null,
-   "shows": [
-    {
-     "cinema": "LantarenVenster",
-     "url": "https://www.lantarenvenster.nl/programma/memento-2000/",
-     "day": null,
-     "next": null,
-     "until": "2026-12-12"
-    }
-   ]
-  },
-  {
    "title": "Michiel Borstlap Timelap Trio",
    "key": "michielborstlaptimelaptrio",
    "poster": null,
@@ -1446,7 +1404,7 @@
      "url": "https://www.lantarenvenster.nl/programma/nt-live-2026-fleabag/",
      "day": null,
      "next": null,
-     "until": null
+     "until": "2026-12-13"
     }
    ]
   },
