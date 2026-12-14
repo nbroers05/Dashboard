@@ -16,7 +16,7 @@
      "img": "https://images.cdn.nos.nl/6/5/8/W/b/u/KP4SKuVPNWc6MAUgF2bkPyPE4Wf4JzkJZUvXacw/7x3x1136x639-1024x576.webp"
     },
     {
-     "title": "Wereldwijde storing bij WhatsApp, Instagram en Facebook",
+     "title": "Wereldwijde storing WhatsApp, Instagram en Facebook voorbij",
      "link": "https://nos.nl/l/2643760",
      "time": "2026-12-14T07:40:33+01:00",
      "img": "https://images.cdn.nos.nl/4/E/9/q/a/D/AJNzahBxxPxDJ7nyMrt4q6FnVvuido7iLqSMUra/6x134x3488x1962-1024x576.webp"
@@ -194,6 +194,12 @@
    "name": "NU.nl",
    "items": [
     {
+     "title": "Ajax-coach Míchel zegt toch sorry voor boze handdruk na gesprek met zijn vrouw",
+     "link": "https://www.nu.nl/voetbal/6419785/ajax-coach-michel-zegt-toch-sorry-voor-boze-handdruk-na-gesprek-met-zijn-vrouw.html",
+     "time": "2026-12-14T08:55:26+01:00",
+     "img": "https://images.nu.nl/m/lo0xm3tau9xa_sqr256/0/0/2359/2359/ajax-coach-michel-zegt-toch-sorry-voor-boze-handdruk-na-gesprek-met-zijn-vrouw.jpg"
+    },
+    {
      "title": "Olie- en gasbedrijf BP vertrekt na zestig jaar uit Noordzee",
      "link": "https://www.nu.nl/economie/6419781/olie-en-gasbedrijf-bp-vertrekt-na-zestig-jaar-uit-noordzee.html",
      "time": "2026-12-14T07:42:07+01:00",
@@ -212,16 +218,16 @@
      "img": "https://images.nu.nl/m/erbxmaaalwz4_sqr256/128/0/2126/2126/nederlandse-activisten-van-gazavloot-doen-aangifte-van-marteling-door-israel.jpg"
     },
     {
-     "title": "Wereldwijde storing bij Instagram, WhatsApp en Facebook",
-     "link": "https://www.nu.nl/tech/6419777/wereldwijde-storing-bij-instagram-whatsapp-en-facebook.html",
+     "title": "Wereldwijde storing bij Instagram, WhatsApp en Facebook voorbij",
+     "link": "https://www.nu.nl/tech/6419777/wereldwijde-storing-bij-instagram-whatsapp-en-facebook-voorbij.html",
      "time": "2026-12-14T07:20:05+01:00",
-     "img": "https://images.nu.nl/m/6iox2pvab1lq_sqr256/860/0/3022/3022/wereldwijde-storing-bij-instagram-whatsapp-en-facebook.jpg"
+     "img": "https://images.nu.nl/m/6iox2pvab1lq_sqr256/860/0/3022/3022/wereldwijde-storing-bij-instagram-whatsapp-en-facebook-voorbij.jpg"
     },
     {
-     "title": "Ontslag Van Bronckhorst zou ook nederlaag directie Feyenoord betekenen",
-     "link": "https://www.nu.nl/voetbal/6419769/ontslag-van-bronckhorst-zou-ook-nederlaag-directie-feyenoord-betekenen.html",
+     "title": "Ontslag Van Bronckhorst zou ook nederlaag voor directie Feyenoord betekenen",
+     "link": "https://www.nu.nl/voetbal/6419769/ontslag-van-bronckhorst-zou-ook-nederlaag-voor-directie-feyenoord-betekenen.html",
      "time": "2026-12-14T07:04:41+01:00",
-     "img": "https://images.nu.nl/m/epixjm6aqbuw_sqr256/0/368/3627/3627/ontslag-van-bronckhorst-zou-ook-nederlaag-directie-feyenoord-betekenen.jpg"
+     "img": "https://images.nu.nl/m/epixjm6aqbuw_sqr256/0/368/3627/3627/ontslag-van-bronckhorst-zou-ook-nederlaag-voor-directie-feyenoord-betekenen.jpg"
     },
     {
      "title": "Oekraïne is dodelijkste land ter wereld, Nigeria volgt door groeiend jihadisme",
@@ -276,12 +282,6 @@
      "link": "https://www.nu.nl/darts/6419760/gian-van-veen-verliest-geen-leg-tegen-fred-krueger-bij-start-op-wk-darts.html",
      "time": "2026-12-13T22:46:32+01:00",
      "img": "https://images.nu.nl/m/ur6x2p2alcmo_sqr256/461/0/2973/2973/gian-van-veen-verliest-geen-leg-tegen-fred-krueger-bij-start-op-wk-darts.jpg"
-    },
-    {
-     "title": "Ajax houdt koploper PSV in vizier door benauwde zege op Cambuur",
-     "link": "https://www.nu.nl/voetbal/6419758/ajax-houdt-koploper-psv-in-vizier-door-benauwde-zege-op-cambuur.html",
-     "time": "2026-12-13T21:52:45+01:00",
-     "img": "https://images.nu.nl/m/pxpx6mvad3nf_sqr256/277/0/2364/2364/ajax-houdt-koploper-psv-in-vizier-door-benauwde-zege-op-cambuur.jpg"
     }
    ]
   }
@@ -390,7 +390,132 @@
   }
  ],
  "youtube": {
-  "channels": [],
-  "videos": []
+  "channels": [
+   "Patrick (H) Willems",
+   "The Yard",
+   "Ken"
+  ],
+  "videos": [
+   {
+    "title": "crown series",
+    "channel": "Ken",
+    "link": "https://www.youtube.com/watch?v=avwEwjyuhrY",
+    "thumb": "https://i.ytimg.com/vi/avwEwjyuhrY/mqdefault.jpg",
+    "time": "2026-12-14T07:23:26+00:00",
+    "short": false
+   },
+   {
+    "title": "Supercell Removed This",
+    "channel": "Ken",
+    "link": "https://www.youtube.com/watch?v=xF6uB9dBC9E",
+    "thumb": "https://i.ytimg.com/vi/xF6uB9dBC9E/mqdefault.jpg",
+    "time": "2026-12-13T10:00:21+00:00",
+    "short": false
+   },
+   {
+    "title": "slime couldn't sleep at fast53 #theyardpodcast #ludwig #podcast",
+    "channel": "The Yard",
+    "link": "https://www.youtube.com/shorts/3MsCAUl7Cm8",
+    "thumb": "https://i.ytimg.com/vi/3MsCAUl7Cm8/mqdefault.jpg",
+    "time": "2026-12-13T00:08:29+00:00",
+    "short": true
+   },
+   {
+    "title": "lvl 17 evo queen is ridiculous",
+    "channel": "Ken",
+    "link": "https://www.youtube.com/watch?v=0YLceeRMEGM",
+    "thumb": "https://i.ytimg.com/vi/0YLceeRMEGM/mqdefault.jpg",
+    "time": "2026-12-12T10:00:32+00:00",
+    "short": false
+   },
+   {
+    "title": "evo champions are balanced",
+    "channel": "Ken",
+    "link": "https://www.youtube.com/watch?v=okpZUBEBA0A",
+    "thumb": "https://i.ytimg.com/vi/okpZUBEBA0A/mqdefault.jpg",
+    "time": "2026-12-11T10:00:37+00:00",
+    "short": false
+   },
+   {
+    "title": "this charity stuff is easy LMAOOO | The Yard",
+    "channel": "The Yard",
+    "link": "https://www.youtube.com/watch?v=K2Bi0sT2mng",
+    "thumb": "https://i.ytimg.com/vi/K2Bi0sT2mng/mqdefault.jpg",
+    "time": "2026-12-10T18:06:38+00:00",
+    "short": false
+   },
+   {
+    "title": "barbarian king revived curse",
+    "channel": "Ken",
+    "link": "https://www.youtube.com/watch?v=pKFFSItyhqs",
+    "thumb": "https://i.ytimg.com/vi/pKFFSItyhqs/mqdefault.jpg",
+    "time": "2026-12-10T10:00:38+00:00",
+    "short": false
+   },
+   {
+    "title": "Say the Magic Words... | Yard D&D | S1E70",
+    "channel": "The Yard",
+    "link": "https://www.youtube.com/watch?v=dru2RdiIx_M",
+    "thumb": "https://i.ytimg.com/vi/dru2RdiIx_M/mqdefault.jpg",
+    "time": "2026-12-08T16:30:07+00:00",
+    "short": false
+   },
+   {
+    "title": "firing the person who saved you.. #theyardpodcast #ludwig #podcast",
+    "channel": "The Yard",
+    "link": "https://www.youtube.com/shorts/Pb8oYKElJOU",
+    "thumb": "https://i.ytimg.com/vi/Pb8oYKElJOU/mqdefault.jpg",
+    "time": "2026-12-07T00:44:04+00:00",
+    "short": true
+   },
+   {
+    "title": "We Are Boycotting | The Yard",
+    "channel": "The Yard",
+    "link": "https://www.youtube.com/watch?v=01HtjRF8I7E",
+    "thumb": "https://i.ytimg.com/vi/01HtjRF8I7E/mqdefault.jpg",
+    "time": "2026-12-03T18:33:54+00:00",
+    "short": false
+   },
+   {
+    "title": "My Movie Is Coming To A Theater Near You",
+    "channel": "Patrick (H) Willems",
+    "link": "https://www.youtube.com/watch?v=ErhwzAtpPPk",
+    "thumb": "https://i.ytimg.com/vi/ErhwzAtpPPk/mqdefault.jpg",
+    "time": "2026-11-17T17:47:07+00:00",
+    "short": false
+   },
+   {
+    "title": "How Did Interstellar Become Every Dude's Favorite Movie?",
+    "channel": "Patrick (H) Willems",
+    "link": "https://www.youtube.com/watch?v=f5iyzbgBTgA",
+    "thumb": "https://i.ytimg.com/vi/f5iyzbgBTgA/mqdefault.jpg",
+    "time": "2026-11-03T14:14:19+00:00",
+    "short": false
+   },
+   {
+    "title": "Is This The Best Directed Movie Ever?",
+    "channel": "Patrick (H) Willems",
+    "link": "https://www.youtube.com/watch?v=_t76HmE8ib4",
+    "thumb": "https://i.ytimg.com/vi/_t76HmE8ib4/mqdefault.jpg",
+    "time": "2026-09-15T13:11:42+00:00",
+    "short": false
+   },
+   {
+    "title": "Come See My New Film In Theaters",
+    "channel": "Patrick (H) Willems",
+    "link": "https://www.youtube.com/watch?v=uuMbBWR-2Xg",
+    "thumb": "https://i.ytimg.com/vi/uuMbBWR-2Xg/mqdefault.jpg",
+    "time": "2026-09-04T22:53:08+00:00",
+    "short": false
+   },
+   {
+    "title": "We Need To Talk About How Weird HOOK Is",
+    "channel": "Patrick (H) Willems",
+    "link": "https://www.youtube.com/watch?v=hXAWl_Ar6xA",
+    "thumb": "https://i.ytimg.com/vi/hXAWl_Ar6xA/mqdefault.jpg",
+    "time": "2026-08-06T14:38:38+00:00",
+    "short": false
+   }
+  ]
  }
 }
