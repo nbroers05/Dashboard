@@ -230,3 +230,57 @@ html.painted .wr-closed b { color: var(--ink); }
 html.painted .wr-big { font-family: inherit; font-weight: 700; }
 /* The unfolded shortcuts lie on top of the day line */
 html.painted.portrait-wide .tb-links:is(:hover, :focus-within, .open) .tb-tray { background: var(--tile); border: 1px solid var(--bd); border-radius: 8px; box-shadow: 0 6px 16px #0004; }
+
+/* ---------- Pop-ups: a calm tile over a dimmed page. Their own colours follow the look ---------- */
+html.painted .panel-dialog { --c: var(--ac); --st: var(--ac); --muted: var(--mut); --text: var(--ink); --line-soft: var(--line); scrollbar-color: var(--bd) transparent; font: 400 1rem/1.4 var(--words); }
+html.painted .panel-dialog .panel-head { padding: 14px 18px; }
+html.painted .panel-dialog .panel-head b { font: inherit; color: inherit; }
+html.painted .panel-dialog .panel-body { background: none; color: var(--ink); }
+html.painted .panel-dialog :is(input:not([type="checkbox"], [type="radio"], [type="range"]), select, textarea) { background: var(--well); color: var(--ink); border: 1px solid var(--bd); border-radius: 7px; box-shadow: inset 0 2px 3px #0002; min-height: 40px; color-scheme: inherit; }
+html.painted.lo-dark .panel-dialog input, html.painted[data-unit="red"] .panel-dialog :is(input, select) { color-scheme: dark; }
+html.painted .panel-dialog input[type="checkbox"]:not([role="switch"]) { accent-color: var(--a); }
+html.painted .st-tabs { background: none; border-bottom: 1px solid var(--line); padding: 10px 18px; gap: 8px; display: flex; flex-wrap: wrap; }
+html.painted .st-tab { border: 1px solid transparent; border-radius: 7px; background: none; color: var(--ink); font: 700 1rem/1 var(--words); padding: 11px 16px; }
+html.painted .st-tab[aria-selected="true"] { background: var(--main); color: #fff; box-shadow: inset 0 1px #fff6, 0 2px 4px #0004; }
+html.painted .st-tab.st-later, html.painted .st-hint { display: none; }
+html.painted .st-body { background: none; color: var(--ink); }
+html.painted .th-set-h { color: var(--ink); font-size: 1.05rem; }
+html.painted .th-look-pv { border: 0; outline: 1px solid var(--bd); border-radius: 8px; box-shadow: 0 3px 8px #0004; background-size: cover !important; background-position: center; }
+html.painted .th-look-pv i { display: none; }
+html.painted .th-look[aria-pressed="true"] .th-look-pv { outline: 3px solid var(--ac); }
+html.painted .th-look[aria-pressed="true"] .th-look-name { color: var(--ink); }
+html.painted :is(.th-auto, .th-card) { border: 1px solid var(--bd); border-radius: 8px; background: linear-gradient(var(--hi), var(--lo)); color: var(--ink); box-shadow: inset 0 1px var(--edge), 0 2px 3px #0002; }
+html.painted .th-card { height: 48px; justify-content: center; }
+html.painted .th-card-icon { display: none; }
+html.painted .th-card-name { color: inherit; font-size: .95rem; text-shadow: none; }
+html.painted :is(.th-auto, .th-card)[aria-pressed="true"] { background: var(--main); color: #fff; border-color: var(--a2); }
+html.painted .th-auto[aria-pressed="true"] span { color: #fff; }
+html.painted .th-auto span, html.painted .th-sw-txt small, html.painted .th-set-note { font-size: .92rem; }
+html.painted .th-sw { border-bottom-color: var(--line); }
+html.painted input[role="switch"] { background: var(--bar-grey); }
+html.painted input[role="switch"]:checked { background: var(--ac); }
+html.painted .panel-dialog:has(> .panel-head) { padding: 0; }
+html.painted .panel-dialog:not(:has(> .panel-head)) { padding: 20px 22px; }
+html.painted .panel-dialog .panel-head { border-top: 0; }
+html.painted .panel-dialog.settings-dialog { min-height: 0; }
+html.painted .panel-frame { background: #14181c; }
+html.painted .dx-d-title, html.painted .td-quick form > b { font: 700 1.2rem/1.2 var(--words); }
+html.painted .panel-dialog :is(.w-btn:not(.ghost), .dx-primary) { background: var(--main); color: #fff; border-color: var(--a2); text-shadow: none; }
+html.painted .panel-dialog .w-btn:disabled { background: linear-gradient(var(--hi), var(--lo)); color: var(--mut); border-color: var(--bd); }
+html.painted .ds-row { background: none; border-bottom: 1px solid var(--line); border-radius: 0; }
+html.painted .ds-btn.bad, html.painted .ds-err { color: var(--red); }
+/* Weather pop-up: the same paint as the weather tile, so the white clouds stay visible */
+html.painted .panel-dialog.wx-dialog { background: var(--main); color: #fff; --muted: #fff; --text: #fff; --ink: #fff; text-shadow: none; }
+html.painted .panel-dialog.wx-dialog .panel-head { position: static; padding: 14px 18px; border-bottom: 1px solid #fff5; }
+html.painted .panel-dialog.wx-dialog .panel-head b { display: block; }
+html.painted .panel-dialog.wx-dialog .panel-head .w-btn { background: linear-gradient(#fff, #d9dce1); color: #111; }
+html.painted .wx-dialog .panel-body { color: #fff; text-shadow: none; height: auto; }
+html.painted .wx-dialog .wx-card { background: #0000003d; border: 0; border-radius: 8px; color: #fff; }
+/* Short status words: readable on the tile, always words and never only a colour */
+html.painted .st-state { font-size: .95rem; color: var(--mut); }
+html.painted .st-state:is(.bad, .warn) { color: var(--red); }
+html.painted .st-state.ok { color: var(--ink); }
+html.painted .panel-dialog .w-btn { text-align: center; justify-content: center; }
+html.painted .cvp-title { color: var(--ink) !important; }
+html.painted .th-cards { grid-template-columns: repeat(auto-fill, minmax(138px, 1fr)); }
+html.painted .ci-opt, html.painted .ci-opts button { background: #7d8592; border: 1px solid var(--bd); }

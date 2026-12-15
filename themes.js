@@ -836,8 +836,8 @@ window.DASH_THEMES = (() => {
     // Look: three buttons with a small preview (1.8.0). Picking one fixes it; "Follow the sun" (every screen)
     // switches between Digital Future (sunrise to sunset) and Title card by itself.
     head('Look');
-    const look = s.style === 'legacy' || s.style === 'painted' ? s.style : s.mood === 'titlecard' ? 'titlecard' : 'digital';
-    const sunOn = s.style === 'housestyle' && (s.mood || 'auto') === 'auto';
+    const look = DASH_LOOK.on ? 'painted' : s.style === 'legacy' || s.style === 'painted' ? s.style : s.mood === 'titlecard' ? 'titlecard' : 'digital';
+    const sunOn = !DASH_LOOK.on && s.style === 'housestyle' && (s.mood || 'auto') === 'auto';
     const looks = h('div', 'th-looks');
     for (const [k, label] of [['painted', 'Painted'], ['digital', 'Digital Future'], ['titlecard', 'Title card'], ['legacy', 'Legacy']]) {
       const b = h('button', `th-look th-look-${k}`);
@@ -846,6 +846,7 @@ window.DASH_THEMES = (() => {
       const pv = h('span', 'th-look-pv');
       pv.setAttribute('aria-hidden', 'true');
       pv.append(h('i'), h('i'));
+      if (DASH_LOOK.on) pv.style.backgroundImage = `url("painted/art/look-${k}.webp?v=${DASH.VERSION}")`;   // a real picture of each look
       b.append(pv, h('span', 'th-look-name', label));
       if (k === 'painted') b.title = 'New, still being built';
       b.onclick = () => {
@@ -904,6 +905,8 @@ window.DASH_THEMES = (() => {
     el.append(grid);
     if (f) el.append(h('p', 'th-set-note', `Fixed by the link right now (${byId[f.id].name}); remove ?theme / ?${f.id} from the address to use this.`));
 
+    if (DASH_LOOK.on) el.append(h('p', 'th-set-note', 'In Painted a theme shows inside the pictures: the room, the window and the walker. Tiles and background stay calm.'));
+    else {   // Painted has no effects on the tiles or the background, so no switches for them either
     head('Effects');
     const row = (label, sub, checked, onChange, disabled) => {
       const r = h('label', `th-sw${disabled ? ' off' : ''}`);
@@ -936,6 +939,7 @@ window.DASH_THEMES = (() => {
 
     head('Font');
     row('Serif digits', 'big numbers in the tiles in a serif face (Source Serif); labels stay as they are', s.serif, (v) => change('serif', v));
+    }
 
     head('View as date');
     const dateRow = h('div', 'th-date');
@@ -952,8 +956,8 @@ window.DASH_THEMES = (() => {
     el.append(dateRow);
     el.append(h('p', 'th-set-note', urlDay ? 'The date is fixed by ?date= in the address.'
       : 'This shows what a day looks like on Automatic. Only for this tab; the real weather doesn\'t count then.'));
-    if (reduced.matches) el.append(h('p', 'th-set-note', 'Reduce motion is on on this computer: only still decoration.'));
-    el.append(h('p', 'th-set-note', 'On the phone only the top bar color, greeting and background.'));
+    if (reduced.matches && !DASH_LOOK.on) el.append(h('p', 'th-set-note', 'Reduce motion is on on this computer: only still decoration.'));
+    if (!DASH_LOOK.on) el.append(h('p', 'th-set-note', 'On the phone only the top bar color, greeting and background.'));
   }
   if (window.DASH_SETTINGS) DASH_SETTINGS.add({ id: 'theme', label: 'Theme', order: 10, render: renderTab });
 
