@@ -7,7 +7,7 @@
 
 /* ---------- Colors ---------- */
 html.painted {
-  --a: #1746c4; --a2: #0b2670; --a3: #4f83f5; --at: #fff; --b: #fff; --cc: #ffb400; --ac: #1746c4; --num: #1746c4;
+  --a: #1746c4; --a2: #0b2670; --a3: #3d6ee6; --at: #fff; --b: #fff; --cc: #ffb400; --ac: #1746c4; --num: #1746c4;
   --ph: #dfe2e6; --hi: #fff; --lo: #eceef1; --ink: #0c0c10; --mut: #4f555e; --line: #c3c8ce; --edge: #fff; --bd: #a4abb4;
   --btn1: #fff; --btn2: #d9dce1; --btnsh: #9aa0a8; --sh: #0005; --red: #b90d12; --well: #fff; --bar-grey: #8f97a1;
   --s1: #1746c4; --s2: #d9480f; --s3: #0f8f6f; --s4: #b8860b;
@@ -23,7 +23,7 @@ html.painted {
   color-scheme: light;
 }
 html.painted[data-unit="red"] {
-  --a: #c4161c; --a2: #6d070b; --a3: #f0533f; --b: #ffb21a; --cc: #1b1b1b; --ac: #ffb21a; --num: #ffb21a;
+  --a: #c4161c; --a2: #6d070b; --a3: #d63a2e; --b: #ffb21a; --cc: #1b1b1b; --ac: #ffb21a; --num: #ffb21a;
   --ph: #0b0b0e; --hi: #24262d; --lo: #17181d; --ink: #fff; --mut: #b3b8c2; --line: #3a3d46; --edge: #ffffff2e; --bd: #3f434d;
   --btn1: #42454f; --btn2: #2a2c34; --btnsh: #0b0b0e; --sh: #000; --red: #ff7468; --well: #0c0d10; --bar-grey: #7b818c;
   --s1: #5b8cff; --s2: #f0642a; --s3: #1fa37f; --s4: #c9940f;
@@ -284,3 +284,4 @@ html.painted .panel-dialog .w-btn { text-align: center; justify-content: center;
 html.painted .cvp-title { color: var(--ink) !important; }
 html.painted .th-cards { grid-template-columns: repeat(auto-fill, minmax(138px, 1fr)); }
 html.painted .ci-opt, html.painted .ci-opts button { background: #7d8592; border: 1px solid var(--bd); }
+html.painted .tb-shop-badge { background: #d8131b; }

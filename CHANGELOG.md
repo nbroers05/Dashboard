@@ -7,6 +7,7 @@ Everything before 1.0.0 (versions 1 to 0.60.2): `docs/archive/CHANGELOG-pre-1.0.
 
 | Version | What |
 |---|---|
+| 1.24.1 | **Painted: final check.** White text on blue and red buttons is easier to read, the numbers in the Spotify list and the film score show on the phone, and the old looks have their old words back (tasks.exe, rhythm.exe). |
 | 1.24.0 | **Painted: Focus, Minimal, wide screen and phone.** Focus fills the screen with a huge timer and the room; the crow keeps quiet until the break. Minimal shows the whole painting with the clock. The wide screen has the room in the middle and the three days as a list, and the phone has the new colours and letters without the 3D room. The other looks do not change. |
 | 1.23.0 | **Painted: Shop.** Your to-dos come first, then the status, large item photos, money and the log, with plain titles and the market painting. The other looks do not change. |
 | 1.22.0 | **Painted: Data, Feeds and Games.** Data opens with one big fact about the chosen period (another one each visit). Feeds has the newest story as a cover with its own photo. Games has a menu in title-card letters. The other looks do not change. |

@@ -598,3 +598,6 @@ html.painted.phone-mode .phone .ph-pane .tile, html.painted.phone-mode .phone #s
 html.painted.phone-mode .ph-head { padding-top: max(14px, env(safe-area-inset-top)); }
 html.painted.desk-mode .gm-page:not([hidden]) { grid-template-columns: minmax(400px, 470px) minmax(0, 1350px); }
 @media (max-height: 820px) { html.painted .desk .dx-list .dx-ev > span:not(.dx-act) { max-width: 2.55em; } }
+html.painted.phone-mode .sp-col .sp-rank { color: var(--ink); }
+html.painted.phone-mode .phone :is(.film-poster, .img-box, .tile) .film-score { color: #fff; background: #000c; }
+html.painted.phone-mode .phone .film-info .film-score { color: var(--num); background: none; }

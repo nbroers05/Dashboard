@@ -80,7 +80,7 @@ DASH.widget('w-rhythm', (card, body, guard) => {
     cancel.onclick = () => dlg.close();
     foot.append(h('span', 'dx-grow'), cancel, save);
     const lab = (t, el) => { const l = h('label'); l.append(h('span', null, t), el); return l; };
-    f.append(h('b', 'dx-d-title', hb ? 'Habit' : 'New habit'), lab('Name', name), lab('Days', row), h('p', 'dx-hint', 'Tick it off in Rhythm each day. The streak counts the days in a row you did it (days off don\'t break it).'), err, foot);
+    f.append(h('b', 'dx-d-title', hb ? 'Habit' : 'New habit'), lab('Name', name), lab('Days', row), h('p', 'dx-hint', `Tick it off in ${DASH_LOOK.on ? 'Rhythm' : 'rhythm.exe'} each day. The streak counts the days in a row you did it (days off don't break it).`), err, foot);
     f.onsubmit = (e) => {
       e.preventDefault();
       const n = name.value.trim();

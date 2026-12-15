@@ -80,7 +80,7 @@ DASH.widget('w-wrap', (card, body, guard) => {
           row.append(b);
         }
         box.append(row);
-      } else if (!ids.length) box.append(h('p', 'w-sub', 'No open tasks. Add one in Tasks (or Ctrl+K).'));
+      } else if (!ids.length) box.append(h('p', 'w-sub', `No open tasks. Add one in ${DASH_LOOK.on ? 'Tasks' : 'tasks.exe'} (or Ctrl+K).`));
     }
     return box;
   }
@@ -129,7 +129,7 @@ DASH.widget('w-wrap', (card, body, guard) => {
       r.append(acts);
       box.append(r);
     }
-    if (left.length > 6) box.append(h('p', 'w-sub', `+ ${left.length - 6} more in Tasks`));
+    if (left.length > 6) box.append(h('p', 'w-sub', `+ ${left.length - 6} more in ${DASH_LOOK.on ? 'Tasks' : 'tasks.exe'}`));
     return box;
   }
 
