@@ -1721,7 +1721,7 @@ html:is(.tall-mode, .desk-mode) .panel-dialog.settings-dialog { width: min(1100p
 .th-set-h { margin: 14px 0 8px; font-size: .85rem; font-weight: 700; color: rgba(255, 255, 255, .85); }
 .th-set-h:first-child { margin-top: 4px; }
 /* Look (Settings › Theme, 1.8.0): three buttons with a small drawn preview; the chosen one gets a bright blue border */
-.th-looks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 4px 0 10px; }
+.th-looks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin: 4px 0 10px; }
 .th-look { display: flex; flex-direction: column; gap: 8px; min-width: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: center; cursor: pointer; }
 .th-look-pv { position: relative; display: block; aspect-ratio: 16 / 10; overflow: hidden; border: 3px solid transparent; outline: 1px solid #16130f; box-shadow: 3px 3px 0 #16130f; }
 .th-look:hover .th-look-pv { border-color: color-mix(in srgb, #1556cf 45%, transparent); }

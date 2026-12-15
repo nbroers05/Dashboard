@@ -106,7 +106,7 @@ window.DASH_HOUSESTYLE = (() => {
     return `<svg class="nh-garland" viewBox="0 0 ${W} 22" width="${W}" height="22" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="${path}"/>${flags}</svg>`;
   }
   // No emoji in the house style (day line, greeting)
-  const plain = (t) => (active() && typeof t === 'string' ? t.replace(/\p{Extended_Pictographic}️?\s?/gu, '').replace(/\s{2,}/g, ' ').trim() : t);
+  const plain = (t) => ((active() || DASH_LOOK.on) && typeof t === 'string' ? t.replace(/\p{Extended_Pictographic}️?\s?/gu, '').replace(/\s{2,}/g, ' ').trim() : t);
 
   const settings = () => {
     let s = {};

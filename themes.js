@@ -119,7 +119,7 @@ window.DASH_THEMES = (() => {
     const saved = store.get('theme.settings') || {}, s = { ...DEFAULTS, ...saved };
     if (saved.stand && !saved.mood) s.mood = saved.stand;
     for (const k of ['style', 'mood', 'amount']) if (OLD[s[k]]) s[k] = OLD[s[k]];
-    if (s.style !== 'legacy') s.style = 'housestyle';   // Y2K and Modern were converted at the top of index.html (1.8.0)
+    if (s.style !== 'legacy' && s.style !== 'painted') s.style = 'housestyle';   // Y2K and Modern were converted at the top of index.html (1.8.0)
     if (window.DASH_OLD_THEME_IDS && DASH_OLD_THEME_IDS[s.choice]) s.choice = DASH_OLD_THEME_IDS[s.choice];
     delete s.stand;
     if (saved.styleV !== 2) s.style = 'housestyle';
@@ -138,10 +138,10 @@ window.DASH_THEMES = (() => {
   const serif = () => root.classList.toggle('serif-nums', settings().serif !== false);
   serif();
   // Look (house style or Legacy): separate from the theme, so seasons and holidays keep working. ?style=legacy|housestyle to test
-  const urlStyle = /^(legacy|housestyle)$/.test(params.get('style') || '') ? params.get('style') : null;
+  const urlStyle = /^(legacy|housestyle|painted)$/.test(params.get('style') || '') ? params.get('style') : null;
   const style = () => {
     const st = urlStyle || settings().style;
-    root.classList.toggle('nh-want', st !== 'legacy');   // housestyle.js sets html.nh (not on the phone)
+    root.classList.toggle('nh-want', st === 'housestyle');   // housestyle.js sets html.nh (not on the phone)
     window.DASH_HOUSESTYLE?.refresh();
     window.dispatchEvent(new Event('resize'));   // window borders and title bars change sizes: let the layouts measure again
   };
@@ -652,6 +652,7 @@ window.DASH_THEMES = (() => {
 
   // ---------- Apply everything ----------
   let tickTimer = 0;
+  let layerIds = [];
   function refresh() {
     if (!ready) return;
     topbarParts();
@@ -669,6 +670,8 @@ window.DASH_THEMES = (() => {
     // House style (since 1.4.0): the theme only sets --holiday, a Japanese mark, a garland, line-drawing corners and
     // small particles in the holiday color. No emoji, no own background, no colored top bar (design system › Holidays).
     const NHS = window.DASH_HOUSESTYLE, nh = !!(NHS && NHS.active());
+    // Painted: holidays only happen in the room and with the walker (painted/room.js reads dash:theme). Tiles and page stay calm.
+    const painted = DASH_LOOK.on;
     const holT = nh && on ? top.find((t) => NHS.HOLIDAY[t.id]) : null, F = holT ? NHS.HOLIDAY[holT.id] : null;
     if (F) { root.style.setProperty('--holiday-p', F.color); root.style.setProperty('--holiday-t', F.titleColor); }
     else { root.style.removeProperty('--holiday-p'); root.style.removeProperty('--holiday-t'); }
@@ -682,8 +685,8 @@ window.DASH_THEMES = (() => {
       root.style.setProperty('--th1', c1);
       root.style.setProperty('--th2', c2);
     }
-    if (main) root.dataset.theme = main.id; else delete root.dataset.theme;
-    root.toggleAttribute('data-theme-soft', !!main && main.topbar === 'soft');
+    if (main && !painted) root.dataset.theme = main.id; else delete root.dataset.theme;
+    root.toggleAttribute('data-theme-soft', !!main && !painted && main.topbar === 'soft');
     root.dataset.season = (layers.find((t) => t.tier === 'season') || {}).id || '';
     root.classList.toggle('th-still', still);
 
@@ -696,15 +699,15 @@ window.DASH_THEMES = (() => {
     }
     if (greet) {
       let text = g && (typeof g === 'string' ? g : g.text);
-      if (nh && text) text = NHS.plain(text);
+      if ((nh || painted) && text) text = NHS.plain(text);
       greet.hidden = !text;
       if (text && greet.textContent !== text) greet.textContent = text;
       greet.classList.toggle('small', !!(g && g.small));
       const v = viewIso();
       viewChip.hidden = !v || !!urlDay;
-      if (v) viewChip.textContent = `${nh ? 'view' : '👁'} ${noon(v).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })} · back`;
+      if (v) viewChip.textContent = `${nh || painted ? 'view' : '👁'} ${noon(v).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })} · back`;
     }
-    const icon = nh ? null : firstWith('dayIcon');
+    const icon = nh || painted ? null : firstWith('dayIcon');
     root.classList.toggle('th-icon', !!icon);
     if (icon) root.style.setProperty('--th-icon', `"${icon.dayIcon} "`);
 
@@ -712,11 +715,11 @@ window.DASH_THEMES = (() => {
     const bgT = on && s.bg ? firstWith('bg') : null;
     let bg = bgT ? (typeof bgT.bg === 'function' ? bgT.bg(day) : bgT.bg) : '';
     if (on && s.bg && wx && wx.kind === 'sun' && !(bgT && bgT.noSun)) bg = `radial-gradient(40% 35% at 92% 0%, rgba(255,214,120,.16), transparent 70%)${bg ? `, ${bg}` : ''}`;
-    background(nh ? '' : bg);
+    background(nh || painted ? '' : bg);
 
     // Top bar decoration (not on the phone; in the house style the garland from nhTop)
-    const td = on && s.topbar && !phone && !nh ? firstWith('topDeco') : null;
-    topDeco(td && td.topDeco, !!(on && s.topbar && !phone && !nh && wx && wx.kind === 'rain'));
+    const td = on && s.topbar && !phone && !nh && !painted ? firstWith('topDeco') : null;
+    topDeco(td && td.topDeco, !!(on && s.topbar && !phone && !nh && !painted && wx && wx.kind === 'rain'));
 
     // Tile decoration (not on the phone and not in minimal mode)
     const amount = AMOUNT[s.amount] || AMOUNT.normal;
@@ -730,7 +733,7 @@ window.DASH_THEMES = (() => {
           max: Math.min(3, Math.max(1, Math.round(3 * amount.deco))), svg: NHS.cornerSvg(F.corner) });
         if (layers.some((t) => t.id === 'f1')) specs.push({ type: 'edge', id: 'nh-checkered', cls: 'nh-checkered', card: 'w-f1' });
       }
-    } else if (on && s.deco && !phone && !minimal) {
+    } else if (on && s.deco && !phone && !minimal && !painted) {
       for (const t of top) {
         for (const spec of t.deco || []) {
           if (spec.if && !spec.if(data, wx, cur.day)) continue;
@@ -752,7 +755,7 @@ window.DASH_THEMES = (() => {
 
     // Particles (also in minimal mode; not on the phone, not with reduced motion or in exam week)
     const mix = [];
-    if (on && s.particles && !phone && !still) {
+    if (on && s.particles && !phone && !still && !painted) {
       for (const t of layers) for (const p of t.particles || []) mix.push({ kind: p.kind, weight: p.density });
       if (wx && wx.kind === 'snow') mix.push({ kind: 'snow', weight: 0.8 });
       if (wx && wx.kind === 'rain') mix.push({ kind: 'rain', weight: 0.6 });
@@ -767,7 +770,7 @@ window.DASH_THEMES = (() => {
     particles(mix, target);
 
     // One-off effect: once a day per browser (always when testing with ?date/?theme)
-    if (on && s.fx && !still) {
+    if (on && s.fx && !still && !painted) {
       for (const t of top) {
         const fx = t.fx && (typeof t.fx === 'function' ? t.fx(day) : t.fx);
         if (!fx) continue;
@@ -784,7 +787,8 @@ window.DASH_THEMES = (() => {
     const tick = top.map((t) => t.tick && t.tick(day)).find(Boolean);
     clearTimeout(tickTimer);
     if (tick) tickTimer = setTimeout(refresh, tick);
-    window.dispatchEvent(new CustomEvent('dash:theme', { detail: { layers: layers.map((t) => t.id) } }));
+    layerIds = layers.map((t) => t.id);
+    window.dispatchEvent(new CustomEvent('dash:theme', { detail: { layers: layerIds } }));
   }
 
   // ---------- Load the theme files (in parallel, run in order) ----------
@@ -832,10 +836,10 @@ window.DASH_THEMES = (() => {
     // Look: three buttons with a small preview (1.8.0). Picking one fixes it; "Follow the sun" (every screen)
     // switches between Digital Future (sunrise to sunset) and Title card by itself.
     head('Look');
-    const look = s.style === 'legacy' ? 'legacy' : s.mood === 'titlecard' ? 'titlecard' : 'digital';
-    const sunOn = s.style !== 'legacy' && (s.mood || 'auto') === 'auto';
+    const look = s.style === 'legacy' || s.style === 'painted' ? s.style : s.mood === 'titlecard' ? 'titlecard' : 'digital';
+    const sunOn = s.style === 'housestyle' && (s.mood || 'auto') === 'auto';
     const looks = h('div', 'th-looks');
-    for (const [k, label] of [['digital', 'Digital Future'], ['titlecard', 'Title card'], ['legacy', 'Legacy']]) {
+    for (const [k, label] of [['painted', 'Painted'], ['digital', 'Digital Future'], ['titlecard', 'Title card'], ['legacy', 'Legacy']]) {
       const b = h('button', `th-look th-look-${k}`);
       b.type = 'button';
       b.setAttribute('aria-pressed', String(look === k && !sunOn));
@@ -843,18 +847,21 @@ window.DASH_THEMES = (() => {
       pv.setAttribute('aria-hidden', 'true');
       pv.append(h('i'), h('i'));
       b.append(pv, h('span', 'th-look-name', label));
+      if (k === 'painted') b.title = 'New, still being built';
       b.onclick = () => {
         const v = settings();
-        v.style = k === 'legacy' ? 'legacy' : 'housestyle';
-        if (k !== 'legacy') v.mood = k;
+        v.style = k === 'legacy' || k === 'painted' ? k : 'housestyle';
+        if (v.style === 'housestyle') v.mood = k;
         v.styleV = 2;
         store.set('theme.settings', v);
+        if ((k === 'painted') !== DASH_LOOK.on && !urlStyle) return location.reload();   // Painted has its own layout: start fresh
         style(); refresh(); redraw();
       };
       looks.append(b);
     }
     el.append(looks);
-    {
+    if (look === 'painted') el.append(h('p', 'th-set-note', 'Painted is new and still being built. It follows the sun by itself.'));
+    else {
       const row = h('label', 'th-sw th-sun');
       const box = h('input');
       box.type = 'checkbox';
@@ -950,6 +957,6 @@ window.DASH_THEMES = (() => {
   }
   if (window.DASH_SETTINGS) DASH_SETTINGS.add({ id: 'theme', label: 'Theme', order: 10, render: renderTab });
 
-  return { add, kind, util: { isoDay, md, noon, addDays, easter, between, daysUntil, inDays, calEvents, rng, svgUrl, snowCap },
+  return { add, kind, layers: () => layerIds, util: { isoDay, md, noon, addDays, easter, between, daysUntil, inDays, calEvents, rng, svgUrl, snowCap },
     settings, set, viewDate, viewIso, today, describe, list: () => themes.slice(), refresh, placeDeco, DEFAULTS };
 })();

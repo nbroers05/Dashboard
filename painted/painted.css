@@ -1,0 +1,207 @@
+/* ---------- Painted (since 1.19.0): the new style ----------
+   Design: "Claude eigen mapje/design-language/DESIGN.md". On via html.painted (Settings › Theme, or ?style=painted).
+   Calm tiles with some depth, title-card letters for titles, Unit 00 (blue) by day and Unit 02 (red) at night, a painting behind
+   everything. look.js sets data-unit, data-part and data-page on <html>. Every rule here starts with html.painted, so the other
+   styles never change. This file: colors, header and everything that comes back on every page. pages.css: the layout per page. */
+@font-face { font-family: "Title Card"; font-weight: 700; src: url("art/CenturySchL-Bold.woff2") format("woff2"); font-display: swap; }
+
+/* ---------- Colors ---------- */
+html.painted {
+  --a: #1746c4; --a2: #0b2670; --a3: #4f83f5; --at: #fff; --b: #fff; --cc: #ffb400; --ac: #1746c4; --num: #1746c4;
+  --ph: #dfe2e6; --hi: #fff; --lo: #eceef1; --ink: #0c0c10; --mut: #4f555e; --line: #c3c8ce; --edge: #fff; --bd: #a4abb4;
+  --btn1: #fff; --btn2: #d9dce1; --btnsh: #9aa0a8; --sh: #0005; --red: #b90d12; --well: #fff; --bar-grey: #8f97a1;
+  --s1: #1746c4; --s2: #d9480f; --s3: #0f8f6f; --s4: #b8860b;
+  --dim: #0000; --tt: #fff; --ts: #06286bcc;
+  --tile: linear-gradient(var(--hi), var(--lo));
+  --main: linear-gradient(var(--a3), var(--a));
+  --numbers: Archivo, "Arial Narrow", sans-serif;
+  --words: Arimo, Helvetica, Arial, sans-serif;
+
+  /* The dashboard's own variables follow */
+  --bg: var(--ph); --text: var(--ink); --muted: var(--mut); --accent: var(--ac); --ah-c: #00ade6; --c-ah: #00ade6;
+  --surface: color-mix(in srgb, var(--ink) 7%, transparent); --surface-hover: color-mix(in srgb, var(--ink) 12%, transparent);
+  color-scheme: light;
+}
+html.painted[data-unit="red"] {
+  --a: #c4161c; --a2: #6d070b; --a3: #f0533f; --b: #ffb21a; --cc: #1b1b1b; --ac: #ffb21a; --num: #ffb21a;
+  --ph: #0b0b0e; --hi: #24262d; --lo: #17181d; --ink: #fff; --mut: #b3b8c2; --line: #3a3d46; --edge: #ffffff2e; --bd: #3f434d;
+  --btn1: #42454f; --btn2: #2a2c34; --btnsh: #0b0b0e; --sh: #000; --red: #ff7468; --well: #0c0d10; --bar-grey: #7b818c;
+  --s1: #5b8cff; --s2: #f0642a; --s3: #1fa37f; --s4: #c9940f;
+  color-scheme: dark;
+}
+/* Title color and its shadow per painting */
+html.painted[data-art="field"] { --tt: #1a2410; --ts: #fff7cfd0; }
+html.painted[data-art="water"] { --ts: #020d14; }
+html.painted[data-art="shade"] { --ts: #15352fe0; }
+html.painted[data-art="sea"] { --ts: #04283fd9; }
+html.painted[data-art="street"] { --ts: #0a2b4de6; }
+html.painted[data-art="night"] { --ts: #050a2c; }
+html.painted[data-art="market"] { --ts: #0a2a1ee6; }
+/* In the evening the bright paintings get darker; the goldfish water and the night sky already are */
+html.painted[data-unit="red"]:not([data-art="water"], [data-art="night"]) { --dim: #070b26a6; }
+
+/* ---------- Page ---------- */
+html.painted body { font-family: var(--words); line-height: 1.35; color: var(--ink); background: var(--ph); font-variant-numeric: tabular-nums; }
+html.painted body::before { display: none; }
+html.painted .pt-art { position: fixed; inset: 0; z-index: -2; background: var(--ph) center top / cover no-repeat; }
+html.painted .pt-art::after { content: ""; position: absolute; inset: 0; background: var(--dim); transition: background 1s; }
+html.painted .pt-front { position: fixed; top: 0; z-index: 1; max-width: none; pointer-events: none; clip-path: inset(0 0 calc(100% - var(--pt-front, 250px)) 0); }
+html.painted .pt-front[hidden] { display: none; }
+html.painted[data-unit="red"] .pt-front { filter: brightness(.42) saturate(.9); }
+html.painted * { scrollbar-color: var(--bd) transparent; }
+html.painted a { color: var(--ac); }
+html.painted :focus-visible { outline: 3px solid #ff7a1a; outline-offset: 2px; }
+html.painted .dashboard { gap: 18px; padding-top: 0; }
+html.painted .tall-row { gap: 18px; }
+
+/* ---------- Tiles ---------- */
+html.painted :is(.card, .tile, .desk-tabs, .desk-weather) {
+  --c: var(--ac); --ct: var(--ink);
+  background: var(--tile); color: var(--ink);
+  border: 1px solid var(--bd); border-radius: 10px;
+  box-shadow: inset 0 1px var(--edge), 0 2px 3px #0003, 0 14px 24px -12px var(--sh);
+  backdrop-filter: none; -webkit-backdrop-filter: none;
+}
+html.painted .tile { padding: 16px 18px; }
+html.painted .tile.clickable:hover { filter: none; border-color: var(--ac); }
+html.painted :is(.desk-weather, .desk-tabs) > .tile { background: none; border: 0; box-shadow: none; border-radius: 0; }
+html.painted .eyebrow { margin: 0 0 10px; color: var(--ink); font: 700 1.1rem/1.2 var(--words); letter-spacing: 0; text-transform: none; }
+html.painted .title { font-family: var(--words); font-weight: 700; letter-spacing: 0; color: var(--ink); }
+html.painted :is(.w-sub, .muted, .artist, .times, .w-note, .meta, .w-label, .ws-head, .ci-label) { color: var(--mut); }
+html.painted :is(.w-label, .ws-head, .ci-label, .mm-label) { font-size: .85rem; font-weight: 400; letter-spacing: 0; text-transform: none; }
+html.painted .w-note { line-height: 1.45; }
+/* Big numbers: narrow and heavy */
+html.painted :is(.w-big, .hl-num, .ah-month b, .ah-pay b, .film-score, .cine-score, .f1-count, .hl-stat b, .md-kpi b, .dl-big, .sh-stat b),
+html.painted.serif-nums :is(.w-big, .hl-num, .ah-month b, .ah-pay b, .film-score, .cine-score, .f1-count, .hl-stat b) {
+  font-family: var(--numbers); font-weight: 900; font-stretch: 62.5%; letter-spacing: -.01em; line-height: .95; color: var(--num);
+}
+html.painted :is(.w-big, .f1-count) small, html.painted.serif-nums :is(.w-big, .f1-count, .hl-stat) :is(small, .w-sub) { font: 400 .95rem/1.3 var(--words); font-stretch: 100%; letter-spacing: 0; color: var(--mut); }
+
+/* Something late or wrong: hazard stripe on top, red words */
+html.painted .has-late::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 9px; background: repeating-linear-gradient(-45deg, #111 0 11px, #ffc400 11px 22px); }
+html.painted .tile.has-late { padding-top: 22px; }
+
+/* ---------- Buttons: main, normal, plain text ---------- */
+html.painted :is(.w-btn, .pill-btn, .cal-nav-btn, .ph-btn, .btn, .dx-btn, .tk-btn, .fd-tabs button, .md-period button, .seg button, .st-tab, .desk-tabbar button, .pt-names button, .dl-play, .tb-focus, .tb-min, .th-auto) {
+  min-height: 40px; padding: 0 14px; border: 1px solid var(--bd); border-radius: 7px;
+  background: linear-gradient(var(--btn1), var(--btn2)); color: var(--ink);
+  box-shadow: inset 0 1px var(--edge), 0 3px 0 var(--btnsh);
+  font: 700 .92rem/1.2 var(--words); letter-spacing: 0; text-transform: none; text-decoration: none; filter: none; opacity: 1; cursor: pointer;
+}
+html.painted a:is(.w-btn, .pill-btn, .dl-play) { display: inline-flex; align-items: center; justify-content: center; }
+html.painted :is(.w-btn, .pill-btn, .cal-nav-btn, .btn, .dx-btn, .fd-tabs button, .md-period button, .seg button, .st-tab, .desk-tabbar button, .pt-names button, .dl-play, .tb-focus, .tb-min):hover { filter: brightness(1.06); }
+html.painted :is(.w-btn, .pill-btn, .cal-nav-btn, .btn, .dx-btn, .fd-tabs button, .md-period button, .seg button, .st-tab, .desk-tabbar button, .pt-names button, .dl-play, .tb-focus, .tb-min):active { transform: translateY(2px); box-shadow: inset 0 1px 3px #0006, 0 1px 0 var(--btnsh); }
+html.painted :is(.pill-btn, .btn.pill, .w-btn.main, .dl-play,
+  :is(.fd-tabs button, .md-period button, .seg button, .dx-btn, .tb-focus, .pt-names button)[aria-pressed="true"], .st-tab[aria-selected="true"], .desk-tabbar button[aria-selected="true"], .pt-names button[aria-current="true"], .th-auto[aria-pressed="true"]) {
+  background: var(--main); color: var(--at); border-color: var(--a2); box-shadow: inset 0 1px #fff6, 0 3px 0 var(--a2);
+}
+html.painted :is(.w-btn, .pill-btn, .btn):disabled { opacity: .45; cursor: default; }
+html.painted .text-btn { color: var(--mut); text-decoration: underline; text-underline-offset: 3px; }
+html.painted .text-btn:hover { color: var(--ink); }
+html.painted :is(.fd-tabs, .md-period, .seg, .desk-tabbar, .st-tabs, .pt-names) { display: flex; flex-wrap: wrap; gap: 7px; padding: 0 0 3px; border: 0; border-radius: 0; background: none; box-shadow: none; }
+html.painted .w-pill { border: 1px solid var(--bd); background: var(--well); color: var(--ink); font: 700 .8rem/1.3 var(--words); }
+html.painted :is(.w-pill.bad, .w-pill.live, .cv-late-pill) { border: 0; background: none; padding: 0; color: var(--red); font-size: .95rem; }
+
+/* ---------- Fields ---------- */
+html.painted :is(input, select, textarea):not([type="checkbox"], [type="radio"], [type="range"], [type="color"]) {
+  min-height: 42px; border: 1px solid var(--bd); border-radius: 7px; background: var(--well); color: var(--ink);
+  box-shadow: inset 0 2px 4px #0003; font-family: var(--words);
+}
+html.painted ::placeholder { color: var(--mut); opacity: 1; }
+html.painted :is(input[type="checkbox"], input[type="radio"], input[type="range"]) { accent-color: var(--a); }
+
+/* ---------- Lists: rows with a thin line in between ---------- */
+html.painted :is(.al-item, .ml-item, .ds-row, .cv-item, .td-item, .ws-item, .ws-list li, .fd-item, .fd-film-item, .fd-mkt-row, .tk-item, .tk-row, .fr-item, .sh-row) {
+  border: 0; border-top: 1px solid var(--line); border-radius: 0; background: none; box-shadow: none; color: var(--ink);
+}
+html.painted :is(button.al-item, a.fd-item, a.fd-film-item):hover { background: color-mix(in srgb, var(--ac) 9%, transparent); }
+html.painted :is(.u-late .cv-when, .u-red .cv-when, .td-late, .late .tk-when, .tk-late) { color: var(--red); font-weight: 700; }
+html.painted .u-orange .cv-when { color: var(--mut); }
+html.painted .lv-urgent :is(b, strong) { color: var(--ink); }
+/* Round tick */
+html.painted :is(.cv-check, .td-check, .tk-check, .dl-tick) {
+  width: 27px; height: 27px; border-radius: 50%; border: 2px solid var(--bd); background: var(--well); box-shadow: inset 0 2px 3px #0003; color: transparent;
+}
+
+/* ---------- Loading ---------- */
+html.painted :is(.sk, .skeleton, .w-skel) { background: var(--line); opacity: .6; }
+html.painted #toast, html.painted #offline-note { border-radius: 8px; background: #0c0c10; color: #fff; font-family: var(--words); }
+
+/* ---------- Header ---------- */
+html.painted .topbar { display: block; height: 300px; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; color: var(--tt); }
+html.painted .topbar::before, html.painted .topbar::after { display: none; }
+html.painted .pt-head { position: absolute; left: 2px; top: 40px; filter: drop-shadow(0 3px 9px var(--ts)) drop-shadow(0 0 2px var(--ts)); }
+html.painted .pt-title { margin: 0; }
+html.painted .pt-letters { display: block; overflow: visible; font-family: "Title Card", "Century Schoolbook", Georgia, serif; font-weight: 700; }
+html.painted .pt-sub { margin: 6px 0 0; font: 800 2rem/1.1 Archivo, var(--words); font-stretch: 78%; }
+html.painted .tb-clock { position: absolute; right: 0; top: 40px; z-index: 2; display: block; text-align: right; filter: drop-shadow(0 3px 9px var(--ts)) drop-shadow(0 0 2px var(--ts)); }
+html.painted .tb-time { display: block; font: 900 7.8rem/.82 var(--numbers); font-stretch: 62.5%; letter-spacing: -.02em; color: var(--tt); }
+html.painted .tb-day { margin-top: 18px; color: var(--tt); font-size: 1.1rem; line-height: 1.35; white-space: nowrap; }
+html.painted :is(.tb-date, .tb-week) { display: none; }
+html.painted .pt-date { display: block; }
+html.painted .pt-strip { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; height: 64px; padding: 0 10px 0 18px; display: flex; align-items: center; gap: 12px; color: var(--ink); overflow: visible; }
+html.painted .pt-words { flex: 1 1 auto; min-width: 0; margin: 0; line-height: 1.3; max-height: 2.6em; overflow: hidden; }
+html.painted .tb-dayline { display: inline; max-width: none; margin: 0; color: var(--ink) !important; font: 400 .95rem/1.3 var(--words); white-space: normal; }
+html.painted .topbar :is(.tb-greet, .tb-greet.small) { display: block; margin: 0; color: var(--tt) !important; font: 400 1em/1.35 var(--words); }
+html.painted .topbar :is(.tb-dayline, .tb-greet)[hidden] { display: none; }
+html.painted .pt-strip .tb-search { flex: 0 1 290px; width: auto; margin: 0; height: 44px; border: 1px solid var(--bd); border-radius: 7px; background: var(--well); box-shadow: inset 0 2px 4px #0003; }
+html.painted .tb-search input { min-height: 0; border: 0; background: none; box-shadow: none; color: var(--ink); }
+html.painted .tb-search svg { fill: var(--mut); }
+html.painted .tb-search kbd { display: none; }
+html.painted .tb-search:focus-within { border-color: var(--ac); background: var(--well); }
+html.painted .tb-actions { display: flex; align-items: center; gap: 8px; margin: 0; flex: none; }
+html.painted .tb-btn { border-radius: 7px; color: var(--ink); }
+html.painted body .pt-strip .tb-actions :is(.tb-focus, .tb-min) { flex: none; display: inline-flex; align-items: center; justify-content: center; width: auto; height: 44px; padding: 0 16px; }
+html.painted .tb-focus svg { display: none; }
+html.painted body .pt-strip .tb-actions .tb-min { width: 46px; padding: 0; }
+html.painted .tb-badge { background: #d8131b; box-shadow: none; }
+html.painted .tb-research-menu, html.painted .topbar.menu-open .tb-links { background: var(--tile); border: 1px solid var(--bd); border-radius: 10px; box-shadow: 0 14px 30px #0006; color: var(--ink); }
+html.painted .tb-research-icon svg { fill: var(--ac); }
+html.painted .pt-walker { position: absolute; left: 47%; bottom: 100%; margin-bottom: -2px; width: 170px; height: 88px; pointer-events: none; filter: drop-shadow(5px 5px 3px #0004); }
+html.painted .pt-walk { display: block; width: 100%; height: 100%; }
+html.painted[data-art="water"] .pt-walker { display: none; }
+
+/* ---------- Dock (portrait) and sidebar (landscape) ---------- */
+html.painted .rail { background: linear-gradient(90deg, #33343c, #17171d); border: 0; box-shadow: inset -1px 0 #0008; backdrop-filter: none; -webkit-backdrop-filter: none; }
+html.painted .rail-btn, html.painted .rail-btn:hover { border-radius: 10px; color: #fff; }
+html.painted .rail-btn:hover { background: #fff2; }
+html.painted .rail .rail-btn:is([aria-current="page"], [aria-pressed="true"]) { background: var(--main); color: #fff; box-shadow: inset 0 1px #fff6, 0 2px 5px #000; }
+html.painted .rail.dock { height: 92px; padding: 10px 24px 12px; gap: 8px; background: linear-gradient(#33343c, #121217); border: 0; box-shadow: inset 0 1px #fff5, 0 -6px 18px #0005; }
+html.painted .rail.dock .rail-btn { border-radius: 10px; }
+html.painted .rail.dock .rail-btn::before { display: none; }
+html.painted .rail.dock .rail-btn svg { width: 27px; height: 27px; }
+html.painted .rail.dock .rail-lbl { font: 700 .95rem/1 var(--words); }
+html.painted :is(.rail-dot, .dock-badge) { background: #d8131b; box-shadow: none; }
+
+/* ---------- Pop-ups ---------- */
+html.painted .panel-dialog { border: 1px solid var(--bd); border-radius: 10px; background: var(--tile); color: var(--ink); box-shadow: inset 0 1px var(--edge), 0 24px 60px #000a; }
+html.painted .panel-dialog::backdrop { background: #05070f99; backdrop-filter: none; }
+html.painted .panel-dialog .panel-head { background: none; color: var(--ink); border-bottom: 1px solid var(--line); font: 700 1.15rem/1.2 var(--words); }
+
+@media (prefers-reduced-motion: reduce) { html.painted .pt-art::after { transition: none; } }
+
+/* ---------- Music player: a normal tile, the cover is the only picture in it ---------- */
+html.painted .player::before, html.painted .player::after { display: none; }
+html.painted .media-stack > .player { background: var(--tile); }
+html.painted .media-stack > .player:is([data-pos="1"], [data-pos="2"]) { background: var(--lo); border-color: var(--bd); }
+html.painted .player .cover { border-radius: 6px; box-shadow: 0 2px 5px #0006; }
+html.painted .player .bar::before { background: var(--line); }
+html.painted .player .fill { background: var(--ac); }
+html.painted .player .btn { padding: 0; border-radius: 7px; }
+html.painted :is(.btn[aria-pressed="true"], #repeat:not([data-mode="off"])) { color: var(--ac); }
+html.painted .media-dots button { background: var(--bar-grey); }
+html.painted .media-dots button[aria-current="true"] { background: var(--ac); }
+html.painted .rn-flat span { background: var(--well); border: 1px solid var(--bd); color: var(--ink); }
+
+/* ---------- Bars and rings: AH is always AH blue, the rest the main color; the goal or today is filled, the others grey ---------- */
+html.painted #w-ah { --ct: var(--ah-c); }
+html.painted .ah-bar .stack { border-radius: 3px 3px 0 0; background: var(--line); }
+html.painted .ah-bar .p { background: repeating-linear-gradient(45deg, var(--ah-c) 0 3px, color-mix(in srgb, var(--ah-c) 25%, var(--lo)) 3px 7px); }
+html.painted :is(.hl-ring-bg) { stroke: var(--line); }
+html.painted .hl-ring-fg { stroke: var(--ac); }
+html.painted .hl-bar i { border-radius: 3px 3px 0 0; background: var(--bar-grey); }
+html.painted .hl-bar.goal i { background: var(--ac); }
+html.painted #w-canvas.has-late { border-color: var(--bd); }
+html.painted .tall-dots button { background: var(--bar-grey); }
+html.painted .tall-dots button[aria-current="true"] { background: var(--ac); }
+html.painted .tall-arrow { color: var(--ink); background: none; }

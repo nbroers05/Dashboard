@@ -395,7 +395,7 @@ DASH.widget('w-weather', (card, body, guard) => {
     wx = await DASH.getJSON(URL_);
     // For the phone (phone.js): weather now and per hour
     window.DASH_WEATHER = wx;
-    window.DASH_WEATHER_INFO = { code, iconImg, rainBetween };
+    window.DASH_WEATHER_INFO = { code, iconImg, rainBetween, bikeMin: BIKE_MIN };
     window.dispatchEvent(new CustomEvent('dash:weather'));
     render();
     // Update an open popup with the new forecast (not every minute, then the hourly list jumps back)

@@ -3,6 +3,12 @@
 Every dashboard version, newest first, one table per day. Version is `1.MINOR.PATCH` (big request = MINOR, small fix = PATCH).
 Everything before 1.0.0 (versions 1 to 0.60.2): `docs/archive/CHANGELOG-pre-1.0.md`.
 
+## 15 December 2026
+
+| Version | What |
+|---|---|
+| 1.19.0 | **New style "Painted", first part (still being built).** Settings › Theme has a fourth look: title-card letters, calm tiles with some depth, blue by day and red in the evening, and a painting behind everything that follows the sun. This part: paintings, header, tiles and buttons. The other looks do not change. New folder `painted/`, tests in `tests/`. |
+
 ## 10 December 2026
 
 | Version | What |
