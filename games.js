@@ -33,9 +33,10 @@
   new ResizeObserver(() => { if (!page.hidden) place(); }).observe(bar);
 
   const GAMES = [['daily', 'Daily'], ['hl', 'Higher/lower'], ['poster', 'Guess the poster'], ['2048', '2048']];
+  let menu = null;   // Painted: the menu in letters (painted/pages.js)
   let game = store.get('games.tab') || 'daily';
   const best = (k) => +(store.get(`games.best.${k}`) || 0);
-  const setBest = (k, v) => { if (v > best(k)) store.set(`games.best.${k}`, v); };
+  const setBest = (k, v) => { if (v > best(k)) { store.set(`games.best.${k}`, v); if (menu) menu.update(game); } };
   const stars = (r) => '★'.repeat(Math.floor(r)) + (r % 1 ? '½' : '');
   const norm = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/^(the|de|het|a|an)\s+/, '').replace(/[^a-z0-9]+/g, '');
   const pick = (list) => list[Math.floor(Math.random() * list.length)];
@@ -385,6 +386,7 @@
   // ---------- Tabjes ----------
   function show(id) {
     game = id;
+    if (menu) menu.update(id);
     store.set('games.tab', id);
     for (const b of tabs.children) b.setAttribute('aria-pressed', b.dataset.game === id);
     stage.dataset.game = id;
@@ -397,6 +399,13 @@
     if (id === 'hl') return hl ? renderHL() : startHL();
     if (id === 'poster') return pz && !pz.done ? renderPoster() : startPoster();
     return render2048();
+  }
+
+  if (DASH_LOOK.on) {
+    const HINT = { daily: () => 'Tick off what you played', hl: () => best('hl') ? `Best streak ${best('hl')}` : 'Which film scores higher?', poster: () => (best('poster') ? `Best score ${best('poster')}` : 'Guess early for more points'), 2048: () => (best('2048') ? `Best score ${best('2048')}` : 'Slide with the arrow keys') };
+    menu = DASH_PAGES.gameMenu(GAMES.map(([id, label]) => ({ id, label: id === 'hl' ? 'Higher or lower' : label, hint: HINT[id] })), game, show);
+    head.replaceWith(menu.el);
+    window.addEventListener('dash:daily', () => menu.update(game));
   }
   for (const [id, label] of GAMES) {
     const b = h('button', null, label);

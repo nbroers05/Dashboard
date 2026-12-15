@@ -70,6 +70,7 @@
     if (key === last) return;
     last = key;
     title.innerHTML = C.letters(lines, opts);
+    title.classList.toggle('pt-low', /[,Q]/.test(lines.join('')));   // a comma hangs below the line: the sentence moves down a little
     sub.textContent = text || '';
     sub.hidden = !text;
   }

@@ -74,9 +74,14 @@
     news.head.querySelector('.fd-tabs')?.remove();
     news.head.append(tabs);
     const src = ok[newsTab];
+    // Painted: the newest story with a photo is the cover above the lists, and isn't repeated below
+    const top = DASH_LOOK.on ? DASH_LOOK_CORE.cover(src.items) : null;
+    grid.querySelector('.pt-cover')?.remove();
+    if (top) grid.prepend(DASH_PAGES.cover(top, src.name));
     const ul = h('div', 'fd-list');
     if (src.error) ul.append(note(src.error));
     for (const it of src.items) {
+      if (it === top) continue;
       const a = link('fd-item fd-news-item', it.link);
       if (it.img) a.append(DASH.img(it.img, 'fd-thumb', ''));
       const txt = h('span', 'fd-txt');

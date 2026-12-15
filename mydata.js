@@ -17,7 +17,8 @@
   const GROUPS = ['youtube', 'spotify', 'letterboxd', 'series', 'places', 'work', 'money', 'body', 'computer', 'social', 'checkins', 'weather', 'context'];
   const GROUP_LABEL = { youtube: 'YouTube', spotify: 'Spotify', letterboxd: 'Letterboxd', series: 'Series', places: 'Places', work: 'Work and study', money: 'Money', body: 'Body', computer: 'Computer', social: 'Messages and search', checkins: 'Check-ins', weather: 'Weather', context: 'Calendar and moon' };
   // Colors for charts with several series (fixed order, colorblind-safe on dark)
-  const SERIES = ['#3987e5', '#d95926', '#199e70', '#c98500'];
+  const PT = DASH_LOOK.on;   // Painted
+  let SERIES = ['#3987e5', '#d95926', '#199e70', '#c98500'];
 
   const page = h('section', 'md-page');
   page.id = 'mydata';
@@ -183,7 +184,7 @@
     items.forEach((it, i) => {
       const x = i * bw + gap / 2;
       const tip = `${it.label}: ${it.value == null ? 'no data' : fmt(it.value)}`;
-      if (it.value != null && it.value > 0) s += `<path d="${barPath(x, base - (it.value / max) * ph, w, (it.value / max) * ph, base)}" class="md-bar"/>`;
+      if (it.value != null && it.value > 0) s += `<path d="${barPath(x, base - (it.value / max) * ph, w, (it.value / max) * ph, base)}" class="md-bar${i === items.length - 1 ? ' md-now' : ''}"/>`;
       else if (it.value == null) s += `<rect x="${x}" y="${base - 2}" width="${w}" height="2" class="md-gap"/>`;
       s += `<rect x="${i * bw}" y="0" width="${bw}" height="${base}" class="md-hit" ${tipAttr(tip)}/>`;
     });
@@ -304,6 +305,7 @@
   custom.append(fromIn, h('span', 'w-sub', 'to'), toIn, h('button', 'w-btn ghost', 'Show'));
   const meta0 = h('p', 'w-sub md-meta');
   head.append(title, periodEl, custom, meta0);
+  if (PT) head.append(DASH_PAGES.more);
   const grid = h('div', 'md-grid');
   page.append(head, grid);
   for (const [mode, label] of [['month', 'This month'], ['year', 'Year'], ['all', 'All'], ['custom', 'Own period']]) {
@@ -423,7 +425,7 @@
     const axis = h('div', 'md-cov-axis');
     axis.append(h('span', null, start.slice(0, 4)), h('span', null, months.length > 24 ? String(Math.round((+start.slice(0, 4) + +todayIso().slice(0, 4)) / 2)) : ''), h('span', null, 'now'));
     wrap.append(h('span'), axis);
-    T.cov.body.replaceChildren(wrap, sub('Click a month to see only that month. Lighter = fewer rows.'));
+    T.cov.body.replaceChildren(wrap, sub(PT ? 'Click a month to see only that month. A stronger colour is more.' : 'Click a month to see only that month. Lighter = fewer rows.'));
   }
   // Click on a month in the coverage = own period of that month
   page.addEventListener('click', (e) => {
@@ -952,6 +954,12 @@
     }
     grid.hidden = false;
     const r = range();
+    if (PT) {
+      SERIES = DASH_LOOK.series();
+      const t = (g, m) => { try { return total(g, m, r); } catch { return null; } };
+      DASH_PAGES.data({ videos: t('youtube', 'videos'), films: t('letterboxd', 'films'), visits: t('places', 'visits'), ahHours: t('work', 'ah_hours'), songs: t('spotify', 'plays'), steps: t('body', 'steps') },
+        { month: 'this month', year: 'in the past year', all: `since ${r.from.slice(0, 4)}` }[period.mode] || `from ${fmtDate(r.from)} to ${fmtDate(r.to)}`);
+    }
     if (period.mode === 'custom') { fromIn.value = r.from; toIn.value = r.to; }
     const src = data.index.sources || {};
     const n = Object.values(src).filter((s) => s.rows > 0).length;
@@ -976,7 +984,8 @@
   // charts in that tile get taller (box._extra).
   // (Tiles across 2 columns can't: they leave a gap on one side no tile can fill.) So there are no gaps between the tiles
   // and no empty parts in a tile. Again after every render() (period, tabs) and when the width changes.
-  const ORDER = ['md-cov', 'md-kpis', 'md-watch', 'md-places', 'md-check', 'md-work', 'md-money', 'md-body', 'md-pc', 'md-overlap'];
+  const ORDER = PT ? ['md-kpis', 'md-watch', 'md-places', 'md-check', 'md-work', 'md-money', 'md-body', 'md-pc', 'md-overlap', 'md-cov']
+    : ['md-cov', 'md-kpis', 'md-watch', 'md-places', 'md-check', 'md-work', 'md-money', 'md-body', 'md-pc', 'md-overlap'];
   const WIDE = new Set(['md-cov', 'md-overlap']);
   const GAP = 16, COL_MIN = 560;
   const redraw = (f) => { try { f(); } catch (e) { console.error(e); } };
@@ -1130,6 +1139,10 @@
       else history.replaceState(null, '', location.pathname + location.search);
       pushed = false;
     }
+  }
+  if (PT) {
+    let unit = DASH_LOOK.state.unit;
+    window.addEventListener('dash:look', () => { if (DASH_LOOK.state.unit !== unit) { unit = DASH_LOOK.state.unit; if (!page.hidden && state === 'ready') render(); } });   // other chart colours in the evening
   }
   btn.onclick = () => setOpen(page.hidden);
   // Feeds and My data are in the same place: when one opens, the other closes
