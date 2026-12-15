@@ -154,7 +154,7 @@ DASH.widget('w-memory', (card, body, guard) => {
       if (x.y === main.y) continue;
       const b = h('button', 'mm-year');
       b.type = 'button';
-      b.append(h('b', null, String(x.y)), h('span', null, line(x)));
+      b.append(h('b', null, String(x.y)), h('span', null, DASH_LOOK.on ? DASH_HOUSESTYLE.plain(line(x)) : line(x)));
       b.onclick = () => { pick = x.y; render(); };
       right.append(b);
     }

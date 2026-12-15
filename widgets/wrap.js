@@ -80,7 +80,7 @@ DASH.widget('w-wrap', (card, body, guard) => {
           row.append(b);
         }
         box.append(row);
-      } else if (!ids.length) box.append(h('p', 'w-sub', 'No open tasks. Add one in tasks.exe (or Ctrl+K).'));
+      } else if (!ids.length) box.append(h('p', 'w-sub', 'No open tasks. Add one in Tasks (or Ctrl+K).'));
     }
     return box;
   }
@@ -113,7 +113,7 @@ DASH.widget('w-wrap', (card, body, guard) => {
     const today = iso(now);
     const left = openTasks().filter((t) => t.due && t.due <= today).sort((a, b) => `${a.due}${a.time || ''}`.localeCompare(`${b.due}${b.time || ''}`));
     const box = h('div', 'wr-left');
-    box.append(h('p', 'wr-h', left.length ? `${left.length} LEFT - WHERE DO THEY GO?` : 'NOTHING LEFT OPEN'));
+    box.append(h('p', 'wr-h', DASH_LOOK.on ? (left.length ? `${left.length} left. Where do they go?` : 'Nothing left open') : (left.length ? `${left.length} LEFT - WHERE DO THEY GO?` : 'NOTHING LEFT OPEN')));
     if (!left.length) { box.append(h('p', 'w-sub', 'Everything due today is done.')); return box; }
     for (const t of left.slice(0, 6)) {
       const r = h('div', 'wr-lrow');
@@ -129,7 +129,7 @@ DASH.widget('w-wrap', (card, body, guard) => {
       r.append(acts);
       box.append(r);
     }
-    if (left.length > 6) box.append(h('p', 'w-sub', `+ ${left.length - 6} more in tasks.exe`));
+    if (left.length > 6) box.append(h('p', 'w-sub', `+ ${left.length - 6} more in Tasks`));
     return box;
   }
 
@@ -152,7 +152,7 @@ DASH.widget('w-wrap', (card, body, guard) => {
     } else {
       const doneToday = doneIn(d0, d0 + 864e5);
       const open = openTasks().filter((t) => t.due && t.due <= iso(now)).length;
-      box.append(h('p', 'wr-h', 'TODAY'), h('p', 'wr-big', `${doneToday} / ${doneToday + open}`), h('p', 'wr-bigsub', 'tasks done'));
+      box.append(h('p', 'wr-h', DASH_LOOK.on ? 'Today' : 'TODAY'), h('p', 'wr-big', `${doneToday} / ${doneToday + open}`), h('p', 'wr-bigsub', 'tasks done'));
       const picks = P.top.get(iso(now)).map((id) => tasks().find((t) => t.id === id)).filter(Boolean);
       if (picks.length) { const r = h('div', 'wr-stat'); r.append(h('span', null, 'Your 3'), h('b', null, `${picks.filter((t) => t.done || (t.hist || []).includes(iso(now))).length} of ${picks.length}`)); box.append(r); }
       const hb = P.habits.list().filter((x) => P.habits.due(x, d0));
@@ -179,7 +179,7 @@ DASH.widget('w-wrap', (card, body, guard) => {
     const tName = new Date(now).getDay() === 0 ? 'Monday' : 'tomorrow';
     if (m === 'plan') {
       const line = h('p', 'wr-dayline', dayLine(now));
-      body.replaceChildren(picker(today, 'YOUR 3 FOR TODAY'), line);
+      body.replaceChildren(picker(today, DASH_LOOK.on ? 'Your 3 for today' : 'YOUR 3 FOR TODAY'), line);
       return;
     }
     if (m === 'closed') {
@@ -195,7 +195,7 @@ DASH.widget('w-wrap', (card, body, guard) => {
     const week = m === 'week';
     const grid = h('div', 'wr-grid');
     const right = h('div', 'wr-right');
-    right.append(picker(tomorrow, `YOUR 3 FOR ${tName.toUpperCase()}`));
+    right.append(picker(tomorrow, DASH_LOOK.on ? `Your 3 for ${tName}` : `YOUR 3 FOR ${tName.toUpperCase()}`));
     const doneB = h('button', 'dx-btn dx-primary wr-done', week ? `Done - plan week ${ISO_WEEK(addDays(startOfDay(now), 1))}` : 'Done - see you tomorrow');
     doneB.type = 'button';
     doneB.onclick = guard(() => { reopened = null; P.top.close(today); });

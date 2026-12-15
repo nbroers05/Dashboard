@@ -72,6 +72,7 @@ DASH.widget('w-alerts', (card, body, guard) => {
     fillAll();
     allPanel.open();
   }
+  window.addEventListener('dash:open-alerts', openAll);   // the crow in the room (painted/room.js)
   function fillAll() {
     if (!allPanel) return;
     const alerts = DASH.allAlerts().sort((a, b) => ORDER[a.level] - ORDER[b.level]);

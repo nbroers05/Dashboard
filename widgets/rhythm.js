@@ -80,7 +80,7 @@ DASH.widget('w-rhythm', (card, body, guard) => {
     cancel.onclick = () => dlg.close();
     foot.append(h('span', 'dx-grow'), cancel, save);
     const lab = (t, el) => { const l = h('label'); l.append(h('span', null, t), el); return l; };
-    f.append(h('b', 'dx-d-title', hb ? 'Habit' : 'New habit'), lab('Name', name), lab('Days', row), h('p', 'dx-hint', 'Tick it off in rhythm.exe each day. The streak counts the days in a row you did it (days off don\'t break it).'), err, foot);
+    f.append(h('b', 'dx-d-title', hb ? 'Habit' : 'New habit'), lab('Name', name), lab('Days', row), h('p', 'dx-hint', 'Tick it off in Rhythm each day. The streak counts the days in a row you did it (days off don\'t break it).'), err, foot);
     f.onsubmit = (e) => {
       e.preventDefault();
       const n = name.value.trim();
@@ -123,7 +123,7 @@ DASH.widget('w-rhythm', (card, body, guard) => {
     const headRow = h('div', 'rh-habit rh-hhead');
     const dl = h('span', 'rh-days');
     LETTERS.forEach((l, i) => dl.append(h('span', days[i] === todayMs ? 'now' : '', l)));
-    headRow.append(h('span', 'rh-hname', 'HABITS'), dl, h('span', 'rh-streak', 'streak'), h('span', 'rh-today-pad', 'today'));
+    headRow.append(h('span', 'rh-hname', DASH_LOOK.on ? 'Habits' : 'HABITS'), dl, h('span', 'rh-streak', 'streak'), h('span', 'rh-today-pad', 'today'));
     parts.push(headRow);
 
     // Gym
@@ -183,7 +183,7 @@ DASH.widget('w-rhythm', (card, body, guard) => {
     const focusMin = P ? P.focus.week(ws) : 0;
     if (focusMin) rows.push(['Focus this week', hm(focusMin)]);
     if (rows.length) {
-      parts.push(h('p', 'rh-sec', 'SCREEN TIME'));
+      parts.push(h('p', 'rh-sec', DASH_LOOK.on ? 'Screen time' : 'SCREEN TIME'));
       for (const [k, v] of rows) { const r = h('div', 'rh-row'); r.append(h('span', 'rh-label', k), h('b', 'rh-val2', v)); parts.push(r); }
     }
     body.replaceChildren(...parts);

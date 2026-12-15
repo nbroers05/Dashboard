@@ -122,14 +122,14 @@ DASH.widget('w-weather', (card, body, guard) => {
   function commute(now) {
     const box = h('div', 'wx-commute');
     if (!calendar || !calendar.connected) {
-      box.append(h('span', 'w-sub', '🚲 Link your agenda for the bike check to AH.'));
+      box.append(h('span', 'w-sub', DASH_LOOK.on ? '' : '🚲 Link your agenda for the bike check to AH.'));
       return box;
     }
     const shift = calendar.events
       .filter((e) => DASH.isAH(e) && e.start - BIKE_MIN * 60000 > now - 5 * 60000)
       .sort((a, b) => a.start - b.start)[0];
     if (!shift) {
-      box.append(h('span', 'w-sub', '🚲 No AH shift planned.'));
+      box.append(h('span', 'w-sub', DASH_LOOK.on ? 'No AH shift planned.' : '🚲 No AH shift planned.'));
       DASH.alert('ah-rain', null);
       return box;
     }
@@ -152,7 +152,7 @@ DASH.widget('w-weather', (card, body, guard) => {
       else if (r.mm < 0.1) verdict = `chance of a shower ${r.prob}%`;
       else { verdict = `rain ${dec(r.mm)} mm`; cls = 'bad'; }
     }
-    line.append(h('span', null, `🚲 AH ${when} · leave at ${fmtTime(leave)}`), h('span', `w-pill ${cls}`, verdict));
+    line.append(h('span', null, DASH_LOOK.on ? `Leave for AH at ${fmtTime(leave)}, ${when}` : `🚲 AH ${when} · leave at ${fmtTime(leave)}`), h('span', `w-pill ${cls}`, verdict));
     box.append(line);
     shiftAlerts(shift, leave, cls, verdict, now);
     return box;

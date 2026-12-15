@@ -269,5 +269,5 @@ window.DASH_RAIL = (() => {
     rail.remove();
     layer.remove();
   }
-  return { enter, leave };
+  return { enter, leave, agenda: () => { if (active) setAgenda(true); } };
 })();

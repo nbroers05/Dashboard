@@ -72,6 +72,14 @@
   }
 
   // ---------- tall: rows and the rotating tile ----------
+  // Painted: the room and the player next to each other at the top; the lyrics slide over the room (same size, same place)
+  const PT = !!(window.DASH_LOOK && DASH_LOOK.on && window.DASH_ROOM);
+  const ptTop = h('div', 'pt-top'), ptCell = h('div', 'pt-cell');
+  function roomAndPlayer() {
+    ptCell.append(DASH_ROOM.el, ...[$('lyrics')].filter(Boolean));
+    ptTop.append(ptCell, $('media-stack'));
+    return ptTop;
+  }
   const row3 = h('div', 'tall-row tall-3');
   // Canvas · Notifications · Health (since 0.59.0): equally wide columns; Canvas without open deadlines drops out (tall-auto)
   const row2 = h('div', 'tall-row tall-auto');
@@ -97,7 +105,10 @@
       el.classList.toggle('on', k === rotIndex);
       el.setAttribute('aria-hidden', k === rotIndex ? 'false' : 'true');
     });
-    [...dots.children].forEach((d, k) => d.setAttribute('aria-current', k === rotIndex ? 'true' : 'false'));
+    [...dots.children].forEach((d, k) => {
+      d.setAttribute('aria-current', k === rotIndex ? 'true' : 'false');
+      if (PT) d.hidden = k !== rotIndex && !hasData(list[k]);   // a part without data gets no button
+    });
   }
   function next(dir = 1) {
     const list = slides();
@@ -108,13 +119,19 @@
   }
   prevBtn.onclick = () => { next(-1); pausedUntil = Date.now() + 30000; };
   nextBtn.onclick = () => { next(1); pausedUntil = Date.now() + 30000; };
+  // Painted: buttons with a name instead of dots and arrows; after a click it stays for 2 minutes instead of 30 seconds
+  const NAMES = { 'w-letterboxd': 'Last watched', 'w-memory': 'In the past', 'w-friends': 'Friends', 'w-stars': 'Film tonight', 'w-sptop': 'Spotify month', 'w-episodes': 'Episodes left' };
+  let namesTimer = null;
+  if (PT) { nav.className = 'pt-names'; nav.replaceChildren(dots); dots.className = 'pt-names-in'; }
+  const PAUSE = PT ? 120000 : 30000;
   function buildDots() {
     dots.replaceChildren(...slides().map((el, k) => {
       const b = h('button');
       b.type = 'button';
-      b.setAttribute('aria-label', (el.querySelector('.eyebrow') || {}).textContent || `Onderdeel ${k + 1}`);
+      if (PT) b.textContent = NAMES[el.id] || `Part ${k + 1}`;
+      else b.setAttribute('aria-label', (el.querySelector('.eyebrow') || {}).textContent || `Onderdeel ${k + 1}`);
       // Picked yourself: 30 seconds without automatic advance
-      b.onclick = () => { show(k); pausedUntil = Date.now() + 30000; };
+      b.onclick = () => { show(k); pausedUntil = Date.now() + PAUSE; };
       return b;
     }));
   }
@@ -184,17 +201,17 @@
     },
     tall: {
       enter() {
-        const ids = ['w-weather', 'w-rain', 'w-f1', 'w-ah', 'w-canvas', 'w-alerts', 'w-health', ...ROT, 'w-mail', 'w-todo', 'w-wishes', 'w-checkin', 'version', 'calendar', 'w-day', 'w-rhythm', 'w-wrap'];
+        const ids = ['w-weather', 'w-rain', 'w-f1', 'w-ah', 'w-canvas', 'w-alerts', 'w-health', ...ROT, 'w-mail', 'w-todo', 'w-wishes', 'w-checkin', 'version', 'calendar', 'w-day', 'w-rhythm', 'w-wrap', ...(PT ? ['media-stack', 'lyrics'] : [])];
         remember(ids);
         put(weather, ['w-weather', 'w-rain']);
         put(row3, [weather, 'w-f1', 'w-ah']);
         put(row2, ['w-canvas', 'w-alerts', 'w-todo', 'w-health']);
-        thin(store.get(THIN_KEY) === true);
+        thin(!PT && store.get(THIN_KEY) === true);
         const memory = $('w-memory');   // grab before moving: rot isn't in the page yet, so $() wouldn't find them
         rot.prepend(...ROT.map($).filter(Boolean));
         if (memory) memory.hidden = false;
         const before = $('calendar');
-        [row3, row2, rot, $('w-day')].filter(Boolean).forEach((el) => dash.insertBefore(el, before));
+        [PT && roomAndPlayer(), row3, row2, rot, $('w-day')].filter(Boolean).forEach((el) => dash.insertBefore(el, before));
         put(hidden, ['w-mail', 'w-checkin', 'w-wishes', 'w-rhythm', 'w-wrap', 'calendar']);
         dash.append(hidden);
         if (window.DASH_RAIL) DASH_RAIL.enter(dash, 'tall');   // dock at the bottom (rail.js)
@@ -202,14 +219,16 @@
         show(0);
         if (!hasData(slides()[0])) next();
         rotTimer = setInterval(rotTick, ROT_MS);
+        if (PT) namesTimer = setInterval(() => show(rotIndex), 3000);   // parts get their button as soon as their data is in
       },
       leave() {
         if (window.DASH_RAIL) DASH_RAIL.leave();
         thin(false, true);
         if ($('w-memory')) $('w-memory').hidden = true;   // rot is still in the page here
         clearInterval(rotTimer);
+        clearInterval(namesTimer);
         slides().forEach((el) => { el.classList.remove('on'); el.removeAttribute('aria-hidden'); });
-        [row3, row2, rot, hidden].forEach((el) => el.remove());
+        [ptTop, row3, row2, rot, hidden].forEach((el) => el.remove());
       },
     },
     phone: {

@@ -5,7 +5,7 @@ EDGE="/c/Program Files (x86)/Microsoft/Edge/Application/msedge.exe"
 [ -f "$EDGE" ] || EDGE="/c/Program Files/Google/Chrome/Application/chrome.exe"
 OUT="${OUT:-$TEMP/dash-shots}"; mkdir -p "$OUT"
 shot() {
-  "$EDGE" --headless=new --user-data-dir="$OUT/profile" --hide-scrollbars --use-angle=swiftshader --enable-unsafe-swiftshader \
+  "$EDGE" --headless=new --user-data-dir="$OUT/profile" --hide-scrollbars --disable-http-cache --disk-cache-size=1 --use-angle=swiftshader --enable-unsafe-swiftshader \
     --window-size="$3" --virtual-time-budget="${WAIT:-9000}" --screenshot="$OUT/$1.png" \
     "http://127.0.0.1:${PORT:-8000}/?demo&r=$RANDOM&$2" >/dev/null 2>&1
 }

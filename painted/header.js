@@ -17,6 +17,9 @@
   const strip = h('div', 'card pt-strip');
   const walker = h('div', 'pt-walker');
   walker.innerHTML = `<svg class="pt-walk" viewBox="0 0 170 88" aria-hidden="true"><g><path d="M113 50 105 70 99 86M117 50 124 68 133 84" stroke="#e3b48f" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M95 87h9M131 86l8-2" stroke="#f3f0e6" stroke-width="5" stroke-linecap="round"/><path d="M107 42h17l4 18-11-2-8 4-7-3z" fill="#23304a"/><path d="M106 24q9-5 17 0l3 21h-21z" fill="#f4f1e4"/><path d="M106 24q4-2 6-2l-2 22h-5z" fill="#b9cfe0"/><path d="M95 26q8-6 13 0l1 17q-8 5-15 0z" fill="#c8321f"/><path d="M95 33l13 1" stroke="#7d160d" stroke-width="2"/><path d="M119 28 128 40 136 35" stroke="#e3b48f" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="116" cy="13" r="8.5" fill="#e3b48f"/><path d="M107 18Q103 2 116 2q11 0 10 9-9-1-11 0-1 8-8 7z" fill="#1c1a20"/></g><g><path d="M22 72q4-14 18-13l10-4q9-2 10 6l7 3-8 2q-4 12-16 11l-24 6z" fill="#2b2452"/><path d="M28 73q8-8 20-5-6 9-20 5z" fill="#5a51a0"/><path d="M60 60l10 4-9 2z" fill="#ff8a2a"/><circle cx="55" cy="60" r="1.5" fill="#7dffc0"/><path d="M42 77l-1 10M48 76l2 11" stroke="#ff8a2a" stroke-width="2"/></g></svg>`;
+  // On a birthday (own or in the calendar) the walker carries a balloon
+  const balloon = () => walker.classList.toggle('pt-bday', !!(window.DASH_THEMES && DASH_THEMES.layers().includes('birthday')));
+  walker.querySelector('g').insertAdjacentHTML('beforeend', '<g class="pt-balloon"><path d="M136 35Q141 27 138 19" stroke="#f3f0e6" fill="none"/><ellipse cx="138" cy="10" rx="7.5" ry="9.5" fill="#d8131b"/><path d="M134 6q1-3 4-3" stroke="#fff9" stroke-width="1.5" fill="none"/></g>');
   // The same elements, in another place: topbar.js and themes.js keep their references
   const words = h('p', 'pt-words');
   if ($('.tb-dayline')) words.append($('.tb-dayline'));
@@ -73,6 +76,8 @@
   DASH_LOOK.setTitle = (page, lines, text) => { own[page] = { lines, sentence: text }; draw(); };
 
   draw();
+  balloon();
+  window.addEventListener('dash:theme', balloon);
   for (const ev of ['dash:look', 'dash:dayline', 'dash:calendar', 'dash:canvas', 'dash:daily', 'dash:shop', 'dash:wake', 'resize']) window.addEventListener(ev, draw);
   DASH.every(30 * 1000, draw);
 })();

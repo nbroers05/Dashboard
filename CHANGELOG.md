@@ -7,6 +7,7 @@ Everything before 1.0.0 (versions 1 to 0.60.2): `docs/archive/CHANGELOG-pre-1.0.
 
 | Version | What |
 |---|---|
+| 1.20.0 | **Painted, second part: Today and Planner.** A small 3D room next to the music player (glass tank, monitor with your next appointment, crow, window with the real weather; click things to open them). Weather, Appie, Canvas and tasks redone. The rotating tile has named buttons and waits two minutes after a click. Today shows three days, Planner the whole week. Holidays now happen inside the pictures. The other looks do not change. |
 | 1.19.0 | **New style "Painted", first part (still being built).** Settings › Theme has a fourth look: title-card letters, calm tiles with some depth, blue by day and red in the evening, and a painting behind everything that follows the sun. This part: paintings, header, tiles and buttons. The other looks do not change. New folder `painted/`, tests in `tests/`. |
 
 ## 10 December 2026

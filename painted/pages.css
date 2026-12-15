@@ -1,0 +1,214 @@
+/* ---------- Painted: the layout per page ---------- (colors and tiles: painted.css) */
+
+/* ---------- The room ---------- */
+html.painted .pt-cell { position: relative; min-width: 0; min-height: 0; overflow: hidden; padding: 9px; margin: -2px; display: grid; }
+html.painted .pt-room { position: relative; min-height: 0; overflow: hidden; background: #111; border: 6px solid #16161c; outline: 6px solid #fff; box-shadow: 0 0 0 9px #16161c; margin: 6px; }
+html.painted .pt-room > .pt-gl, html.painted .pt-still { position: absolute; inset: 0; width: 100% !important; height: 100% !important; object-fit: cover; image-rendering: pixelated; }
+html.painted .pt-gl { cursor: pointer; }
+html.painted .pt-room.live .pt-still { display: none; }
+html.painted .pt-bub { position: absolute; right: 14px; top: 10px; max-width: 330px; margin: 0; padding: 5px 12px; background: #fff; color: #111; border: 3px solid #111; font: 19px/1.3 DotGothic16, monospace; pointer-events: none; }
+html.painted .pt-bub[hidden] { display: none; }
+/* The same things as buttons, for the keyboard: only visible while they have the focus */
+html.painted .pt-keys button { position: absolute; left: 12px; bottom: 12px; opacity: 0; pointer-events: none; padding: 8px 14px; border: 2px solid #111; background: #fff; color: #111; font: 700 1rem var(--words); }
+html.painted .pt-keys button:focus-visible { opacity: 1; pointer-events: auto; }
+
+/* ---------- Room + player ---------- */
+html.painted .pt-top { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) 452px; gap: 18px; height: 420px; min-width: 0; }
+html.painted .pt-top #lyrics { position: absolute; inset: 9px; z-index: 3; margin: 0; min-height: 0; height: auto; max-height: none; border-radius: 0; padding: 22px 30px; animation: pt-up .25s; }
+html.painted .pt-top #lyrics[hidden] { display: none; }
+@keyframes pt-up { from { transform: translateY(100%); } }
+html.painted #lyrics .ly-line { color: var(--mut); font-size: 1.55rem; line-height: 1.35; font-weight: 400; text-shadow: none; }
+html.painted #lyrics .ly-line.now { color: var(--ink); font-weight: 700; }
+html.painted .pt-top .media-stack { grid-column: auto; grid-row: auto; height: 100%; min-height: 0; grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
+html.painted .pt-top .media-stack > .player { min-height: 0; height: 100%; padding: 16px 18px 12px; }
+html.painted .pt-top .player-view { height: 100%; grid-template: "cover" minmax(0, 1fr) "info" auto "progress" auto "controls" auto / minmax(0, 1fr); gap: 8px; align-items: center; }
+html.painted .pt-top .player .cover { width: auto; height: 100%; max-height: 220px; min-height: 0; aspect-ratio: 1; justify-self: center; }
+html.painted .pt-top .player .info { align-self: end; width: 100%; }
+html.painted .pt-top .player .info .eyebrow, html.painted .pt-top .player .meta, html.painted .pt-top #player-size { display: none; }
+html.painted .pt-top .player .title { font-size: 1.55rem; line-height: 1.15; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }
+html.painted .pt-top .player .artist { font-size: 1rem; margin: 2px 0 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html.painted .pt-top .player .bar { height: 16px; }
+html.painted .pt-top .player :is(.bar::before, .fill) { height: 8px; margin-top: -4px; border-radius: 9px; }
+html.painted .pt-top .player .controls { flex-direction: row; flex-wrap: nowrap; justify-content: space-between; gap: 6px; padding-bottom: 4px; }
+html.painted .pt-top .player .group { gap: 7px; }
+html.painted .pt-top .player .extra { margin: 0; gap: 0; }
+html.painted .pt-top .player .btn { width: 52px; height: 50px; }
+html.painted .pt-top .player .btn.pill { width: 80px; }
+html.painted .pt-top .player .btn.small { width: 42px; height: 44px; background: none; border-color: transparent; box-shadow: none; }
+html.painted .pt-top .media-stack.stacked-1 { padding-bottom: 24px; }
+html.painted .pt-top .media-stack.stacked-2 { padding-bottom: 34px; }
+html.painted .pt-top .media-stack > .player[data-pos="1"] { transform: translateY(10px) scale(.96); }
+html.painted .pt-top .media-stack > .player[data-pos="2"] { transform: translateY(19px) scale(.92); }
+
+/* ---------- Today, portrait ---------- */
+html.painted.tall-mode .tall-3 { grid-template-columns: 1.15fr .8fr 1.15fr; }
+html.painted.tall-mode .tall-3:has(> #w-f1.f1-off) { grid-template-columns: 1fr 1fr; }
+html.painted.tall-mode .dashboard.tall { padding: 0 32px 110px; }
+
+/* Weather: in the color of the day, with the two stripes */
+html.painted .desk-weather { position: relative; display: grid !important; grid-template: minmax(0, 1fr) auto / minmax(0, 1fr); padding: 0; border-color: var(--a2); color: var(--at);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 60' preserveAspectRatio='none'%3E%3Cpath d='M80 0H91L74 60H63Z' fill='%23fff' fill-opacity='.95'/%3E%3Cpath d='M94 0H97L80 60H77Z' fill='%23ffb400'/%3E%3C/svg%3E") center / 100% 100% no-repeat, linear-gradient(160deg, var(--a3), var(--a) 42%, var(--a2)); }
+html.painted[data-unit="red"] .desk-weather { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 60' preserveAspectRatio='none'%3E%3Cpath d='M80 0H91L74 60H63Z' fill='%23ffb21a'/%3E%3Cpath d='M94 0H97L80 60H77Z' fill='%231b1b1b'/%3E%3C/svg%3E"), linear-gradient(160deg, var(--a3), var(--a) 42%, var(--a2)); }
+html.painted .desk-weather > .tile { color: var(--at); padding: 16px 18px 6px !important; border: 0 !important; }
+html.painted .desk-weather :is(.eyebrow, .w-mid, .w-big, .w-sub, .w-label, b, .muted) { color: var(--at) !important; }
+html.painted .desk-weather .wx-icon { display: none; }
+html.painted .desk-weather .wx-temp { display: grid; grid-template: "t m" auto "t s" auto / auto minmax(0, 1fr); gap: 0 18px; align-items: end; }
+html.painted .desk-weather .wx-temp .w-big { grid-area: t; font-size: 5.9rem; line-height: .82; }
+html.painted .desk-weather .wx-temp .w-mid { grid-area: m; font-size: 1.3rem; font-weight: 700; }
+html.painted .desk-weather .wx-temp .w-sub { grid-area: s; max-width: 11em; line-height: 1.3; }
+html.painted .desk-weather .wx-today { display: block; margin-top: 8px; }
+html.painted .desk-weather .wx-today > div { display: none; }
+html.painted .desk-weather .wx-today > div:last-child { display: flex; flex-direction: row; gap: .5em; font-size: 1rem; }
+html.painted .desk-weather .wx-commute { margin-top: 4px; max-width: 66%; display: block; padding: 0; border: 0; }
+html.painted .desk-weather .wx-commute .w-pill { margin-left: .5em; font-size: .95rem; color: var(--at); background: none; border: 0; padding: 0; }
+html.painted .desk-weather > #w-rain { padding: 0 18px 14px !important; }
+html.painted .desk-weather > #w-rain > .eyebrow, html.painted .desk-weather .rn-foot, html.painted .desk-weather .rn-flat { display: none; }
+html.painted .desk-weather .rn-chart { min-height: 40px; height: 40px; }
+html.painted .desk-weather .rn-bar i { background: var(--at); border-radius: 2px 2px 0 0; }
+
+/* Formula 1: black */
+html.painted #w-f1 { --ct: #fff; --ink: #fff; --mut: #c4c8d0; --num: #fff; --line: #3a3d46; --edge: #ffffff2e; --muted: #c4c8d0; --text: #fff; background: #000; border-color: #000; color: #fff; }
+html.painted #w-f1 .f1-count { font-size: 3.4rem; }
+
+/* Appie: AH blue, the same by day and in the evening */
+html.painted #w-ah { --ct: #001b26; --ink: #001b26; --mut: #001b26; --num: #001b26; --line: #001b2640; --edge: #fff8; --muted: #001b26; --text: #001b26; background: linear-gradient(160deg, #4fd0f8, #00ade6 45%, #0093c6); border-color: #007ba6; color: #001b26; }
+html.painted #w-ah .ah-bar .w { background: #001b26; }
+html.painted #w-ah .ah-bar .p { background: repeating-linear-gradient(-45deg, #001b26 0 5px, transparent 5px 10px); box-shadow: inset 0 0 0 2px #001b26; }
+html.painted #w-ah .ah-bar .stack { background: #001b2655; }
+
+/* Canvas, notifications, tasks and steps: one height, the lists scroll inside when they are longer */
+html.painted.tall-mode .tall-auto > .tile { overflow: hidden; }
+html.painted.tall-mode .tall-auto > .tile > .w-body { flex: 1 1 auto; min-height: 0; overflow: hidden auto; }
+html.painted :is(.al-icon, .al-emoji, .tk-src) { display: none; }
+
+/* Rotating tile with named buttons */
+html.painted .tall-rot { grid-template-rows: auto; }
+html.painted .tall .tall-rot > .tile { min-height: 0; padding: 62px 18px 12px; }
+html.painted .tall-rot > .tile > .eyebrow { display: none; }
+html.painted .tall-rot > .pt-names { position: absolute; left: 18px; top: 12px; z-index: 2; }
+html.painted .pt-names-in { display: flex; flex-wrap: wrap; gap: 7px; }
+html.painted .pt-names-in button[hidden] { display: none; }
+
+@media (prefers-reduced-motion: reduce) { html.painted .pt-top #lyrics { animation: none; } }
+
+/* Rows on a tall portrait screen: everything fits, the calendar gets the rest. On a lower window the page scrolls. */
+@media (min-height: 2000px) {
+  html.painted.tall-mode body:not(.minimal) .dashboard.tall { height: 100dvh; grid-template-rows: 300px 420px 270px 362px 290px minmax(0, 1fr); align-content: stretch; }
+  html.painted.tall-mode .tall-rot, html.painted.tall-mode .tall-row { min-height: 0; }
+  html.painted.tall-mode .tall-row { grid-template-rows: minmax(0, 1fr); }
+  html.painted.tall-mode .tall-rot { grid-template-rows: minmax(0, 1fr); }
+  html.painted.tall-mode .tall-rot > .tile { overflow: hidden auto; }
+}
+@media (max-height: 1999px) { html.painted.tall-mode #w-day.dx-three { height: 600px; } }
+
+/* ---------- Calendar ---------- */
+html.painted #w-day { --dx-red: #d8131b; --dx-up: var(--mut); --dx-bed: var(--mut); --dx-grid: var(--line); --dx-vline: var(--line); --paper-raised: var(--lo); display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
+html.painted #w-day.dx-three { position: relative; padding-bottom: 8px; }
+html.painted .dx-three .dx-head { position: absolute; right: 18px; top: 12px; }
+html.painted .dx-three :is(.dx-title, .dx-meta) { display: none; }
+html.painted .dx-three .dx-scroll { overflow: hidden; }
+html.painted .dx-title { font-size: 1.1rem; }
+html.painted .dx-meta { font-size: .95rem; color: var(--mut); }
+html.painted .dx-top { background: none; position: relative; }
+html.painted #w-day:not(.dx-three) .dx-top { background: var(--lo); position: sticky; }
+html.painted .dx-headcell { border-left-color: transparent; background: none !important; font-size: 1rem; }
+html.painted .dx-three .dx-headcell { height: 34px; font-size: 1.35rem; }
+html.painted .dx-headcell .dx-pill { background: var(--main); color: var(--at); border-radius: 6px; font-size: inherit; padding: 2px 12px; }
+html.painted .dx-chipcell, html.painted .dx-col { background-color: transparent; }
+html.painted .dx-chipcell.today, html.painted .dx-col.today::before { background: none; }
+html.painted .dx-gutter span { font-size: .85rem; color: var(--mut); }
+html.painted .dx-gutter .dx-gl { font-weight: 400; color: var(--mut); }
+html.painted .dx-line { opacity: .5; border-top-style: dotted; }
+html.painted .dx-gutter .dx-energy { left: 0; width: 100%; border-radius: 0; opacity: .28; z-index: -1; }
+html.painted .dx-chip { border: 0; border-radius: 4px; background: linear-gradient(var(--btn1), var(--btn2)); color: var(--ink); font-size: .85rem; box-shadow: 0 1px 2px #0003; }
+html.painted .dx-tk { color: var(--ink); font-size: .85rem; }
+html.painted .dx-tk input { accent-color: var(--a); }
+html.painted .dx-ev { border: 0 !important; border-radius: 5px; padding: 4px 8px; background: linear-gradient(var(--btn1), var(--btn2)) !important; color: var(--ink) !important; text-shadow: none; box-shadow: inset 0 0 0 1px var(--bd), inset 0 2px var(--edge), 0 2px 3px #0004; }
+html.painted .dx-ev :is(b, span) { color: inherit; opacity: 1; }
+html.painted .dx-ev.dx-ah { background: linear-gradient(#35c6f5, #00ade6) !important; color: #001b26 !important; box-shadow: inset 0 1px #fff5, 0 2px 3px #0004; }
+html.painted .dx-ev:is(.dx-school, .dx-gym, .dx-exam, .dx-studied) { background: var(--main) !important; color: var(--at) !important; box-shadow: inset 0 1px #fff5, 0 2px 3px #0004; }
+html.painted .dx-ev.dx-f1 { background: linear-gradient(#34353d, #111) !important; color: #fff !important; box-shadow: inset 0 1px #fff5, 0 2px 3px #0004; }
+html.painted .dx-ev:is(.dx-sug, .dx-study) { background: none !important; border: 2px dashed var(--mut) !important; box-shadow: none; }
+html.painted .dx-act button { border-radius: 4px; border: 1px solid var(--bd) !important; background: linear-gradient(var(--btn1), var(--btn2)) !important; color: var(--ink) !important; }
+html.painted .dx-three .dx-ev { font-size: 1rem; }
+html.painted .dx-three .dx-ev b { font-size: 1.05rem; line-height: 1.2; white-space: nowrap; flex: none; max-width: 100%; text-overflow: ellipsis; }
+html.painted .dx-three .dx-ev.dx-short { padding-block: 0; }
+html.painted .dx-three .dx-ev.dx-short b { font-size: .95rem; line-height: 1.1; }
+html.painted .dx-ev { z-index: 2; }
+html.painted .dx-gutter, html.painted .dx-gutter-pad { width: 54px; }
+html.painted .dx-three .dx-ev span:not(.dx-act) { font-size: .95rem; }
+html.painted .dx-three .dx-ev.dx-mid { flex-direction: row; align-items: center; justify-content: flex-start; gap: 10px; }
+html.painted .dx-three .dx-ev.dx-mid > span:not(.dx-act) { flex: 0 1 auto; min-width: 0; }
+html.painted .dx-three .dx-sug { flex-direction: row; align-items: center; justify-content: space-between; gap: 8px; }
+html.painted .dx-three .dx-act { margin: 0; }
+html.painted .dx-three .dx-act i { display: none; }
+html.painted .dx-now span { display: none; }
+html.painted .dx-now { border-top-width: 3px; z-index: 1; }
+html.painted .dx-free { margin: 0; position: absolute; left: 0; right: 0; top: 40%; text-align: center; color: var(--mut); pointer-events: none; }
+
+/* In the past */
+html.painted #w-memory :is(.mm-date, .mm-label, .mm-year b) { color: var(--ink); }
+html.painted #w-memory .mm-stat { background: none; border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; }
+html.painted :is(.lb-stars, .mm-stars, .fr-stars) { color: var(--ink); }
+
+html.painted .tile > .eyebrow { flex: none; }
+html.painted .td-cdot { display: none; }
+
+/* Appie: hours and pay next to each other, so the bars have room */
+html.painted.tall-mode #w-ah > .w-body { display: flex; flex-direction: column; min-height: 0; flex: 1; gap: 4px; }
+html.painted.tall-mode .ah-top { align-items: flex-start; }
+html.painted.tall-mode .ah-top .w-big { font-size: 4.4rem; display: flex; align-items: flex-end; gap: 10px; }
+html.painted.tall-mode .ah-month { display: flex; gap: 22px; text-align: left; }
+html.painted.tall-mode .ah-month { display: grid; grid-template-columns: auto auto; gap: 0 26px; text-align: right; }
+html.painted.tall-mode .ah-month > :not(.ah-pay) { grid-column: 1; }
+html.painted.tall-mode .ah-pay { grid-column: 2; grid-row: 1 / 5; margin: 0; padding: 0; border: 0; }
+html.painted.tall-mode .ah-pay b { display: block; font-size: 2.6rem; }
+html.painted.tall-mode :is(.ah-wk-pay, .ah-net) { display: none; }
+html.painted.tall-mode .ah-bars { flex: 1 1 0; height: auto; min-height: 0; margin: 0; }
+html.painted .ah-days { font-size: .85rem; }
+html.painted .ah-bar .v { font-size: .85rem; }
+
+/* In the past: everything in one low row */
+html.painted.tall-mode .mm-main { display: grid; grid-template-columns: auto auto minmax(0, 1fr); gap: 10px 18px; align-content: start; }
+html.painted.tall-mode .mm-head { grid-column: 1 / -1; }
+html.painted.tall-mode .mm-stats { display: flex; gap: 10px; max-height: none; }
+html.painted.tall-mode .mm-stat { min-height: 0; justify-content: flex-start; padding: 8px 14px; }
+html.painted.tall-mode .mm-stat b { font-size: 1.35rem; }
+html.painted.tall-mode .mm-poster { width: 66px; }
+html.painted.tall-mode .mm-year { padding: 3px 10px; }
+html.painted.tall-mode .mm-others { gap: 2px; }
+
+/* Weather: temperature, sun, when to leave and the rain, under each other without gaps */
+html.painted .desk-weather > #w-weather > .w-body { display: flex; flex-direction: column; gap: 0; min-height: 0; }
+html.painted .desk-weather .wx-commute { margin-top: 2px; }
+html.painted .desk-weather > #w-weather { min-height: 0; overflow: hidden; }
+html.painted.tall-mode #w-ah > .w-body > .w-sub:last-child { display: none; }
+
+/* Posters in the rotating tile: low enough to be seen whole */
+html.painted.tall-mode .tall :is(#w-letterboxd, #w-friends) .lb-row { --lb-w: 96px; gap: 14px; }
+html.painted.tall-mode .tall .film3-item .film-poster { width: 132px; }
+html.painted.tall-mode .tall .ep-covers { height: auto; max-height: none; justify-content: flex-start; padding-top: 8px; }
+html.painted.tall-mode .tall :is(.ep-cover, .ep-cover .img-box) { width: 104px; }
+html.painted.tall-mode .tall #w-sptop .sp-item { padding-block: 3px; }
+html.painted.tall-mode .tall #w-sptop .sp-img { width: 40px; height: 40px; }
+html.painted.tall-mode .tall #w-sptop .sp-col:last-child .sp-img { width: 110px; height: 110px; margin: 0 auto; }
+html.painted .ep-badge { background: #d8131b; color: #fff; }
+html.painted :is(.sp-col:last-child .sp-rank, .film-rank, .film3-n, .fr-who, .lb-who) { color: #fff; }
+html.painted.tall-mode body:not(.minimal) .ag-layer { bottom: 110px; gap: 18px; }
+
+/* ---------- Planner ---------- */
+html.painted :is(.rh-hname b, .rh-val2) { font-size: 1.02rem; }
+html.painted :is(.rh-hname small, .rh-head, .rh-label, .rh-sec, .rh-hhead, .rh-streak, .rh-hhead .rh-streak, .td-group, .td-due) { font-size: .9rem; color: var(--mut); font-weight: 400; }
+html.painted .rh-habit { border-bottom-color: var(--line); }
+html.painted .rh-days i { width: 21px; height: 21px; border: 1px solid var(--bd); background: var(--well); border-radius: 4px; box-shadow: inset 0 1px 2px #0003; }
+html.painted .rh-hhead .rh-days span { width: 21px; }
+html.painted .rh-hhead .rh-days span.now { color: var(--ink); font-weight: 700; }
+html.painted .rh-days i.on, html.painted .rh-habit.gym .rh-days i.on { background: var(--main); border-color: var(--a2); }
+html.painted .rh-days i:is(.later, .off) { opacity: .55; }
+html.painted .rh-days i.off { background: repeating-linear-gradient(45deg, var(--line) 0 2px, transparent 2px 5px); }
+html.painted .rh-days i.today { outline: 2px solid var(--ac); outline-offset: 1px; }
+html.painted .rh-days i.miss { background: var(--line); }
+html.painted .rh-today { width: 28px; height: 28px; border: 2px solid var(--bd); background: var(--well); }
+html.painted .rh-today.on { background: var(--main); border-color: var(--a2); }
+html.painted .rh-streak:not(.none) { color: var(--ink); font-weight: 700; }
+html.painted .rh-add { color: var(--ac); }

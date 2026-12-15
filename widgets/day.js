@@ -584,13 +584,22 @@ DASH.widget('w-day', (card, body, guard) => {
   seg.append(...segBtns);
   const title = h('span', 'dx-title');
   const prev = h('button', 'dx-nav', '‹'), next = h('button', 'dx-nav', '›');
-  [prev, next].forEach((b, i) => { b.type = 'button'; b.setAttribute('aria-label', i ? 'Next' : 'Previous'); b.onclick = () => { offset += i ? 1 : -1; if (view === 'week') offset = Math.max(offset, -4); render(); }; });
+  [prev, next].forEach((b, i) => { b.type = 'button'; b.setAttribute('aria-label', i ? 'Next' : 'Previous'); b.onclick = () => { offset += i ? 1 : -1; if (shown() === 'week') offset = Math.max(offset, -4); render(); }; });
   const meta = h('span', 'dx-meta');
   const addEx = h('button', 'dx-btn dx-addex', '+ Exam');
   addEx.type = 'button';
   addEx.title = 'Add an exam: the planner spreads study sessions over the days before';
   addEx.onclick = () => openExam(null);
   head.append(prev, next, meta, title, addEx, seg);
+  // Painted: on Today always today and the next two days, in Planner always the whole week (so no Today/Week buttons).
+  // shown() = what is drawn now; `view` stays the saved choice of the other looks.
+  const PT = !!(window.DASH_LOOK && DASH_LOOK.on);
+  const shown = () => (!PT || card.closest('.phone') ? view : card.closest('.ag-layer') ? 'week' : 'three');
+  const whole = h('button', 'dx-btn dx-whole', 'Whole week');
+  whole.type = 'button';
+  whole.onclick = () => window.DASH_RAIL && DASH_RAIL.agenda();
+  whole.hidden = true;
+  if (PT) head.append(whole);
   const exBar = h('div', 'dx-exams');
   const scroll = h('div', 'dx-scroll');
   body.replaceChildren(head, exBar, scroll);
@@ -625,7 +634,7 @@ DASH.widget('w-day', (card, body, guard) => {
         const b = h('button', 'dx-btn', 'Plan revision?');
         b.type = 'button';
         b.onclick = () => openExam(null, { course: c.name.replace(/\s*[-–:]?\s*\b(exam|tentamen|toets)\b.*$/i, '').trim() || c.name, due: iso(c.due), time: fmtTime(c.due), canvas: c.name });
-        r.append(h('b', null, 'CANVAS'), h('span', 'dx-exam-name', `${c.name} · ${new Date(c.due).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' })}`), b);
+        r.append(h('b', null, PT ? 'Canvas' : 'CANVAS'), h('span', 'dx-exam-name', `${c.name} · ${new Date(c.due).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' })}`), b);
         rows.push(r);
       }
     }
@@ -635,7 +644,8 @@ DASH.widget('w-day', (card, body, guard) => {
   const eyebrow = card.querySelector(':scope > .eyebrow');
   card.dataset.nhDyn = '1';   // housestyle.js leaves the window title to us (WEEK / DAY)
   function setWindowTitle() {
-    const [name, kanji] = view === 'week' ? ['week', '週'] : ['day', '日'];
+    if (shown() === 'three') { if (eyebrow) eyebrow.textContent = 'Next three days'; return; }
+    const [name, kanji] = shown() === 'week' ? ['week', '週'] : ['day', '日'];
     Object.assign(card.dataset, { nhExe: `${name}.exe`, nhName: name, nhKanji: kanji });
     if (eyebrow) { Object.assign(eyebrow.dataset, { nhExe: `${name}.exe`, nhName: name, nhKanji: kanji }); eyebrow.textContent = name[0].toUpperCase() + name.slice(1); }
   }
@@ -714,7 +724,7 @@ DASH.widget('w-day', (card, body, guard) => {
   }
 
   function column(day, ctx, items) {
-    const { px, lo, lo2, hi, now, compact, nh } = ctx;
+    const { px, lo, lo2, hi, now, compact, nh, three } = ctx;
     const isToday = day === startOfDay(now);
     const col = h('div', `dx-col${compact ? ' compact' : ''}${isToday && compact ? ' today' : ''}`);   // the tint only in the week (the day view says "today" in its title)
     Object.assign(col.dataset, { day, lo, lo2, hi, px, nh });
@@ -725,7 +735,11 @@ DASH.widget('w-day', (card, body, guard) => {
     if (ctx.tint) col.style.setProperty('--dxt', ctx.tint);
     const yMin = (m) => (m < lo2 ? (nh ? ((m - lo) / (lo2 - lo)) * nh : 0) : nh + ((m - lo2) / 60) * px);
     const y = (ms) => yMin((ms - day) / MIN);
-    for (const it of lanes(items)) {
+    // Painted: a short appointment is drawn higher than it lasts, so the next one goes beside it instead of over it
+    if (PT) for (const it of items) { it.end = it.e; it.e = Math.max(it.e, it.s + (24 / px) * HOUR); }
+    const placed = lanes(items);
+    if (PT) for (const it of items) it.e = it.end;
+    for (const it of placed) {
       const night = nh && (it.s - day) / MIN < lo2 && (it.e - day) / MIN <= lo2 + 60;   // lives in the squeezed band
       const top = Math.max(0, y(it.s));
       const minH = it.kind === 'sug' || it.kind === 'study' ? 46 : night ? 15 : 22;
@@ -776,7 +790,7 @@ DASH.widget('w-day', (card, body, guard) => {
       } else if (it.kind === 'gym' && it.done) {
         b.append(h('b', null, 'Gym'), h('span', null, `${fmtTime(it.s)} · done`));
       } else {
-        const [a, d] = lines(it.kind, it.ev, it.s, it.e, compact);
+        const [a, d] = lines(it.kind, it.ev, it.s, it.e, compact && !three);
         if (night) b.append(h('b', null, `${a} ${fmtTime(it.s)}`));
         else b.append(h('b', null, a), h('span', null, d));
         b.title = `${it.ev.title} · ${fmtTime(it.s)}–${fmtTime(it.e)}`;
@@ -805,7 +819,7 @@ DASH.widget('w-day', (card, body, guard) => {
   const ORD = (n) => ['1st', '2nd', '3rd', '4th', '5th', '6th', '7th'][n - 1] || `${n}th`;
 
   const chipFor = (e) => {
-    const c = h('button', 'dx-chip', e.birthday ? `${e.birthday} 🎂` : e.title);
+    const c = h('button', 'dx-chip', e.birthday ? (PT ? `${e.birthday}’s birthday` : `${e.birthday} 🎂`) : e.title);
     c.type = 'button';
     c.title = e.title;
     if (e.color) c.style.setProperty('--ec', e.color);
@@ -832,11 +846,16 @@ DASH.widget('w-day', (card, body, guard) => {
     return { lo, lo2, hi: Math.min(24 * 60, Math.ceil(hi / 60) * 60) };
   }
 
-  const fills = () => !!card.closest('.ag-layer, .desk');
+  const fills = () => !!card.closest('.ag-layer, .desk') || shown() === 'three';
   let lastH = 0;
   function render() {
     cleanup();
+    const view = shown(), three = view === 'three';
     setWindowTitle();
+    card.classList.toggle('dx-three', three);
+    seg.hidden = PT && !card.closest('.phone');
+    whole.hidden = !three;
+    addEx.hidden = three;
     const now = Date.now(), today = startOfDay(now);
     segBtns.forEach((b, i) => b.setAttribute('aria-pressed', String((i === 0) === (view === 'day'))));
     const c = cal();
@@ -847,10 +866,10 @@ DASH.widget('w-day', (card, body, guard) => {
       scroll.replaceChildren(h('p', 'w-note', 'Link your agenda to see your day here (Settings › Log in).'));
       return;
     }
-    prev.hidden = next.hidden = false;
+    prev.hidden = next.hidden = three;
     // From Sunday 19:00 the week view opens on next week
     const home = view === 'week' && new Date(now).getDay() === 0 && new Date(now).getHours() >= 19 ? 1 : 0;
-    const days = view === 'day' ? [addDays(today, offset)] : Array.from({ length: 7 }, (_, i) => addDays(addDays(startOfWeek(now), (offset + home) * 7), i));
+    const days = three ? DASH_LOOK_CORE.shownDays({ view, now }) : view === 'day' ? [addDays(today, offset)] : Array.from({ length: 7 }, (_, i) => addDays(addDays(startOfWeek(now), (offset + home) * 7), i));
     const s = suggest(now, startOfWeek(days[0])), w = s.w;
     meta.textContent = `Gym ${w.done.size} of ${GOAL}${w.planned.size ? ` · ${w.planned.size} planned` : ''}`;
     const sugg = s.list;
@@ -858,7 +877,7 @@ DASH.widget('w-day', (card, body, guard) => {
     drawExams(now, study);
     const { lo, lo2, hi } = range(days, sugg, study);
     const nh = lo2 > lo ? NIGHT_H : 0;
-    const compact = view === 'week';
+    const compact = view !== 'day';
     // Chips per day: all-day events (also the days in between) and tasks without a time
     const chips = days.map((d) => {
       const key = iso(d), isToday = d === today;
@@ -867,12 +886,12 @@ DASH.widget('w-day', (card, body, guard) => {
       const gh = ghostsOn(d).filter((t) => !t.time);
       return { ad, tk, gh };
     });
-    const rows = Math.max(0, ...chips.map((x) => (view === 'week' ? x.ad.length + x.tk.length + x.gh.length : Math.ceil((x.ad.length + x.tk.length + x.gh.length) / 4))));
-    const overhead = (compact ? 28 : 0) + (rows ? rows * 24 + 6 : 0) + 24 + nh;
-    const base = compact ? 30 : 42;
+    const rows = Math.max(0, ...chips.map((x) => (view !== 'day' ? x.ad.length + x.tk.length + x.gh.length : Math.ceil((x.ad.length + x.tk.length + x.gh.length) / 4))));
+    const overhead = (three ? 36 : compact ? 28 : 0) + (rows ? rows * 24 + 6 : 0) + 24 + nh;
+    const base = three ? 22 : compact ? 30 : 42;
     const hours = (hi - lo2) / 60;
     const px = fills() && scroll.clientHeight ? Math.max(base, Math.min(90, Math.floor((scroll.clientHeight - overhead) / hours))) : base;
-    const ctx = { px, lo, lo2, hi, now, compact, nh };
+    const ctx = { px, lo, lo2, hi, now, compact, nh, three };
     const sc = scroll.scrollTop;
     const yMin = (m) => (m < lo2 ? (nh ? ((m - lo) / (lo2 - lo)) * nh : 0) : nh + ((m - lo2) / 60) * px);
     const H = nh + hours * px;
@@ -907,9 +926,10 @@ DASH.widget('w-day', (card, body, guard) => {
       const isToday = d === today, tint = chips[i].ad[0] && (chips[i].ad[0].color || '#8a8aa0');
       const cell = (el, cls) => { el.dataset.day = d; el.classList.add(...cls.split(' ')); if (tint) el.style.setProperty('--dxt', tint); if (isToday) el.classList.add('today'); return el; };
       if (compact) {
-        const lab = new Date(d).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric' });
+        const lab = three ? (i < 2 ? ['Today', 'Tomorrow'][i] : `${new Date(d).toLocaleDateString('en-GB', { weekday: 'long' })} ${new Date(d).getDate()}`)
+          : new Date(d).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric' });
         const hd = cell(h('div'), 'dx-headcell');
-        hd.append(isToday ? h('span', 'dx-pill', `${lab} today`) : h('span', null, lab));
+        hd.append(isToday ? h('span', 'dx-pill', PT ? lab : `${lab} today`) : h('span', null, lab));
         headRow.append(hd);
       }
       const cc = cell(h('div'), 'dx-chipcell');
@@ -917,7 +937,9 @@ DASH.widget('w-day', (card, body, guard) => {
       for (const t of chips[i].tk) cc.append(taskBox(t, t.due < iso(d) ? ' late' : ''));
       for (const t of chips[i].gh) cc.append(taskBox(t, '', true));
       chipRow.append(cc);
-      cols.append(column(d, { ...ctx, tint }, dayItems(d, sugg, study)));
+      const items = dayItems(d, sugg, study), col = column(d, { ...ctx, tint }, items);
+      if (three && !items.length) col.append(h('p', 'dx-free', 'Nothing planned'));
+      cols.append(col);
     });
     if (nh) { const band = h('div', 'dx-night'); band.style.height = `${nh}px`; cols.append(band); }
     // One Up line and one Bed line across all days
@@ -933,7 +955,8 @@ DASH.widget('w-day', (card, body, guard) => {
     if (view === 'day') {
       title.replaceChildren(document.createTextNode(fmtDate(days[0])), ...(days[0] === today ? [h('span', 'dx-pill', 'today')] : []));
       topRow.classList.add('dx-single');
-    } else {
+    } else if (three) title.textContent = '';
+    else {
       const ws = days[0];
       title.textContent = `${new Date(ws).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })} – ${new Date(addDays(ws, 6)).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}`;
     }
@@ -955,6 +978,7 @@ DASH.widget('w-day', (card, body, guard) => {
   }
   window.addEventListener('dash:calendar', guard(render));
   window.addEventListener('dash:exams', guard(render));
+  if (PT) window.addEventListener('dash:look', () => setTimeout(guard(render), 80));   // Today ↔ Planner, or day → evening
   window.addEventListener('dash:canvas', guard(render));
   window.addEventListener('dash:tasks', guard(render));
   window.addEventListener('dash:layout', guard(() => { placed = false; setTimeout(() => { render(); toNow(); }, 300); }));
@@ -963,5 +987,6 @@ DASH.widget('w-day', (card, body, guard) => {
   window.addEventListener('resize', guard(() => { if (fills() && Math.abs(scroll.clientHeight - lastH) > 8) { lastH = scroll.clientHeight; render(); } }));
   DASH.every(60 * 1000, guard(render));
   render();
+  if (PT) new ResizeObserver(guard(() => { if (fills() && Math.abs(scroll.clientHeight - lastH) > 8) { lastH = scroll.clientHeight; render(); } })).observe(scroll);
   setTimeout(toNow, 600);
 });
