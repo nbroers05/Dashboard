@@ -185,7 +185,7 @@
         put(drawer, ['w-mail', 'w-todo', 'w-health', 'w-sptop']);
         moreList.textContent = 'Mail · To-do · Steps · Spotify';
         put(left, [weather, 'w-alerts', 'w-ah']);
-        put(mid, ['media-stack', 'w-day']);
+        put(mid, [PT && DASH_ROOM.el, 'media-stack', 'w-day'].filter(Boolean));
         put(right, ['w-canvas', 'w-f1', 'w-episodes', tabs]);
         dash.append(left, mid, right, hidden, more);
         setTab(store.get(TAB_KEY) || 'w-stars');

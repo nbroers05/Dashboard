@@ -313,6 +313,7 @@ DASH.widget('w-day', (card, body, guard) => {
     for (const el of document.elementsFromPoint(x, y)) {
       if (!card.contains(el)) continue;
       const col = el.closest('.dx-col');
+      if (col && card.classList.contains('dx-list')) return { day: Number(col.dataset.day), min: null };   // a list has days, no hours
       if (col) {
         const r = col.getBoundingClientRect(), d = col.dataset, lo = Number(d.lo), lo2 = Number(d.lo2), hi = Number(d.hi), px = Number(d.px), nh = Number(d.nh);
         const yr = y - r.top;
@@ -853,6 +854,7 @@ DASH.widget('w-day', (card, body, guard) => {
     const view = shown(), three = view === 'three';
     setWindowTitle();
     card.classList.toggle('dx-three', three);
+    card.classList.toggle('dx-list', three && !!card.closest('.desk'));   // wide screen: the same blocks as a list per day (painted/pages.css)
     seg.hidden = PT && !card.closest('.phone');
     whole.hidden = !three;
     addEx.hidden = three;
@@ -967,7 +969,7 @@ DASH.widget('w-day', (card, body, guard) => {
 
   let placed = false;
   function toNow() {
-    if (placed || !scroll.clientHeight) return;
+    if (placed || !scroll.clientHeight || card.classList.contains('dx-list')) return;
     placed = true;
     if (scroll.scrollHeight <= scroll.clientHeight + 6) return;   // everything fits: no need to scroll
     const col = scroll.querySelector('.dx-col.today') || scroll.querySelector('.dx-col');

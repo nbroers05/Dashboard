@@ -370,3 +370,231 @@ html.painted .ci-btn { color: var(--ink); }
 html.painted:not(.phone-mode) :is(#sh-todo, #sh-status) { grid-column: span 6; }
 html.painted .ci-btn > :first-child { filter: drop-shadow(0 0 1.5px #000a); }
 html.painted .sh-nothumb { font-family: var(--numbers); font-weight: 900; font-stretch: 62.5%; }
+
+/* ---------- Focus, full screen ---------- */
+html.painted .topbar .tb-focus-pill { display: none; }   /* the time stands in the Focus button */
+html.painted .tb-focus .pt-btn-lbl { font-variant-numeric: tabular-nums; }
+html.painted body.focus-full > :not(.pt-art, .pt-focus, dialog, #toast) { visibility: hidden; opacity: 0 !important; pointer-events: none; }
+html.painted.focus-on .dashboard > *, html.painted.focus-on .dashboard .tile { filter: none; opacity: 1; }   /* Focus has its own screen: the dashboard behind it needs no dimming */
+html.painted .pt-focus { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; justify-content: center; gap: 48px; padding: 70px clamp(16px, 7vw, 110px); color: var(--tt); overflow-y: auto; }
+html.painted .pt-focus[hidden] { display: none; }
+html.painted .pt-fo-time { filter: drop-shadow(0 6px 14px #000a) drop-shadow(0 0 3px #0008); }
+html.painted .pt-fo-time svg { display: block; width: 100%; height: auto; font-variant-numeric: tabular-nums; }
+html.painted .pt-fo-card { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px 30px; padding: 24px 28px; }
+html.painted .pt-fo-txt { flex: 1 1 340px; min-width: 0; }
+html.painted .pt-fo-round { margin: 0 0 4px; color: var(--mut); font-size: 1.1rem; }
+html.painted .pt-fo-what { margin: 0; color: var(--ink); font: 700 1.9rem/1.2 var(--words); overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+html.painted .pt-fo-btns { display: flex; gap: 10px; }
+html.painted .pt-fo-btns .w-btn, html.painted .pt-fo-back { min-height: 50px; padding: 0 22px; font-size: 1.05rem; }
+html.painted .pt-fo-btns .w-btn[hidden] { display: none; }
+html.painted .pt-fo-back { align-self: flex-start; }
+html.painted .pt-fo-room { height: 640px; flex: 0 1 auto; min-height: 0; display: grid; }
+html.painted .pt-fo-room:empty { display: none; }
+html.painted .pt-fo-room .pt-room { height: auto; pointer-events: none; }
+@media (orientation: landscape) and (min-width: 701px) {
+  html.painted .pt-focus:has(.pt-fo-room:not(:empty)) { display: grid; grid-template: auto auto 1fr / 1fr 1fr; align-content: center; align-items: center; gap: 30px 50px; padding: 50px 70px; }
+  html.painted .pt-focus:has(.pt-fo-room:not(:empty)) .pt-fo-time { grid-column: 1; align-self: end; }
+  html.painted .pt-focus:has(.pt-fo-room:not(:empty)) .pt-fo-card { grid-column: 1; align-self: start; }
+  html.painted .pt-focus:has(.pt-fo-room:not(:empty)) .pt-fo-room { grid-column: 2; grid-row: 1 / 3; height: min(64dvh, 640px); }
+  html.painted .pt-focus:has(.pt-fo-room:not(:empty)) .pt-fo-back { grid-column: 1; justify-self: start; align-self: end; }
+  html.painted .pt-fo-time svg { max-height: 46dvh; }
+}
+
+/* ---------- Minimal mode: the whole painting, the clock and one tile ---------- */
+html.painted .pt-min-date { display: none; }
+html.painted body.minimal .topbar { display: flex; height: auto; padding: 0 clamp(16px, 7vw, 90px) clamp(40px, 12vh, 260px); justify-content: space-between; align-items: center; gap: 0; }
+html.painted body.minimal .pt-head { display: none; }
+html.painted body.minimal .tb-clock { position: static; text-align: center; margin-top: clamp(40px, 12vh, 240px); }
+html.painted body.minimal .tb-time { font-size: clamp(6rem, min(34vw, 46vh), 30rem); }
+html.painted body.minimal .tb-day { display: none; }
+html.painted body.minimal .pt-strip { position: relative; inset: auto; width: min(100%, 1000px); height: auto; min-height: 92px; padding: 14px 18px 14px 24px; gap: 20px; }
+html.painted body.minimal .pt-min-date { display: block; flex: 1 1 auto; font-size: 1.35rem; white-space: nowrap; }
+html.painted body.minimal .pt-words { display: none; }
+html.painted body.minimal .pt-strip .tb-search { flex: 0 1 520px; height: 54px; }
+html.painted body.minimal .tb-actions { position: static; }
+html.painted body.minimal .pt-strip .tb-actions > :not(.tb-min) { display: none; }
+html.painted body.minimal .pt-walker { display: block; left: 12%; }
+html.painted body.minimal .pt-front { position: fixed; }
+@media (max-width: 700px) {
+  html.painted body.minimal .pt-strip { flex-wrap: wrap; padding: 14px; }
+  html.painted body.minimal .pt-strip .tb-search { order: 3; flex: 1 1 100%; }
+}
+
+/* ---------- Wide screen ---------- */
+html.painted.desk-mode .dashboard.desk { padding-top: 0; }
+html.painted.desk-mode body:not(.minimal) .topbar { height: 226px; }
+html.painted.desk-mode body:not(.minimal) :is(.pt-head, .tb-clock) { top: 18px; }
+html.painted.desk-mode body:not(.minimal) .tb-time { font-size: 6.4rem; }
+html.painted.desk-mode body:not(.minimal) .tb-day { margin-top: 12px; }
+html.painted.desk-mode .pt-sub { font-size: 1.7rem; margin-top: 4px; }
+html.painted.desk-mode .pt-strip { height: 54px; }
+html.painted.desk-mode .pt-strip .tb-search { height: 40px; }
+html.painted .rail-logo svg { display: block; width: 100%; height: 100%; overflow: visible; }
+html.painted .desk :is(.tile, .player) { border-radius: 10px; padding: 12px 16px; }
+html.painted .desk .tile .eyebrow { font-size: 1rem; margin-bottom: 4px; }
+html.painted .desk .w-sub { font-size: .92rem; }
+html.painted .desk-mid > .pt-room { flex: 1 1 0; min-height: 120px; margin: 9px; }
+html.painted .desk .media-stack > .player { border-radius: 10px; }
+html.painted .desk .player-view .eyebrow { display: none; }
+html.painted .desk .desk-weather .wx-temp .w-big { font-size: 4rem; }
+html.painted .desk .desk-weather > #w-weather { overflow: visible; }
+html.painted .desk .desk-weather .wx-commute { max-width: 62%; font-size: .92rem; }
+html.painted .desk .film-poster ~ * .film-score, html.painted .desk .film-info .film-score { color: var(--num); }
+html.painted .desk .desk-tabs { padding: 12px 14px; }
+html.painted .desk .desk-tabs > .tile { padding: 6px 0 0; }
+html.painted .desk .desk-tabbar button { flex: 0 1 auto; }
+/* The three days as a list: the same blocks, under each other */
+html.painted .desk #w-day.dx-list { flex: 0 0 auto; height: 236px; }
+html.painted .dx-list .dx-bodyrow > .dx-gutter, html.painted .dx-list .dx-gutter-pad, html.painted .dx-list :is(.dx-line, .dx-now, .dx-uptick, .dx-night) { display: none; }
+html.painted .dx-list .dx-scroll { overflow-y: auto; }
+html.painted .dx-list .dx-col { height: auto !important; background: none !important; display: flex; flex-direction: column; gap: 5px; padding: 0 12px 0 0; min-height: 80px; }
+html.painted .dx-list .dx-col::before, html.painted .dx-list .dx-col::after { display: none; }
+html.painted .dx-list .dx-ev { position: static; width: auto !important; height: auto !important; min-height: 30px; flex: none; flex-direction: row; align-items: center; justify-content: space-between; gap: 8px; padding: 3px 10px !important; }
+html.painted .dx-list .dx-ev b { font-size: 1rem; min-width: 0; flex: 0 1 auto; overflow: hidden; }
+html.painted .dx-list .dx-ev > span:not(.dx-act) { display: block; flex: none; font-size: .9rem; }
+html.painted .dx-list .dx-headcell { text-align: left; justify-content: flex-start; font-size: 1.15rem; height: 30px; padding-left: 0; }
+html.painted .dx-list .dx-headcell .dx-pill { padding: 1px 10px; }
+html.painted .dx-list .dx-chipcell { padding: 0 12px 5px 0; }
+html.painted .dx-list .dx-free { position: static; text-align: left; }
+html.painted .dx-list .dx-head { top: 8px; }
+/* More */
+html.painted .desk-more-bar, html.painted .desk-more-bar:hover { background: linear-gradient(#33343c, #17171d); color: #fff; border: 0; border-radius: 8px; box-shadow: inset 0 1px #fff4; font: 400 1rem/1.2 var(--words); }
+html.painted .desk-more-bar :is(.desk-more-list, .desk-more-chev, .version) { color: #d3d5dc; }
+html.painted .desk-drawer { background: #16161ce6; border: 1px solid #000; border-radius: 10px; backdrop-filter: none; -webkit-backdrop-filter: none; }
+/* Other pages */
+html.painted.desk-mode :is(.md-page > *, .md-checkin, .gm-page > *, .sh-grid, .feeds-grid) { max-width: 1800px; }
+html.painted.desk-mode .feeds-grid { grid-template: minmax(0, 1.5fr) minmax(0, 1fr) / minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr); }
+html.painted.desk-mode .feeds-grid:not(:has(.pt-cover)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+html.painted.desk-mode .pt-cover { grid-column: 1; grid-row: 1 / 3; height: auto; min-height: 0; }
+html.painted.desk-mode .fd-film-item { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 12px; align-items: start; }
+html.painted.desk-mode .gm-page:not([hidden]) { display: grid; grid-template: auto / minmax(400px, 470px) minmax(0, 1fr); gap: 16px; align-content: start; align-items: start; justify-content: center; }
+html.painted.desk-mode .gm-page > * { margin: 0; width: 100%; }
+html.painted.desk-mode .pt-menu { flex-direction: column; align-items: stretch; padding: 16px; }
+html.painted.desk-mode .pt-menu-b { flex-wrap: wrap; gap: 4px 22px; }
+html.painted.desk-mode .pt-menu-b:not([aria-pressed="true"]) .pt-menu-h { display: none; }
+html.painted.desk-mode .pt-menu-b[aria-pressed="true"] { padding-bottom: 12px; }
+html.painted.desk-mode .pt-menu-n { justify-items: start; padding-left: 16px; }
+html.painted.desk-mode .dl-rows { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+html.painted.desk-mode .sh-grid { height: auto; grid-template-rows: none; }
+html.painted.desk-mode .sh-card:is(#sh-todo, #sh-status, #sh-money, #sh-activity) { grid-column: span 4; grid-row: auto; }
+html.painted.desk-mode #sh-items { grid-column: span 8; }
+html.painted.desk-mode #sh-money { order: 1; } html.painted.desk-mode #sh-items { order: 2; } html.painted.desk-mode #sh-activity { order: 3; }
+html.painted.desk-mode .sh-items { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+html.painted.desk-mode #sh-activity .sh-scroll { max-height: 640px; }
+@media (max-height: 820px) {
+  html.painted.desk-mode body:not(.minimal) .topbar { height: 168px; }
+  html.painted.desk-mode body:not(.minimal) :is(.pt-head, .tb-clock) { top: 10px; }
+  html.painted.desk-mode body:not(.minimal) .tb-time { font-size: 4.4rem; }
+  html.painted.desk-mode body:not(.minimal) .tb-day { margin-top: 8px; font-size: 1rem; }
+  html.painted.desk-mode .pt-sub { font-size: 1.3rem; }
+  html.painted.desk-mode .pt-strip { height: 46px; }
+  html.painted.desk-mode body .pt-strip .tb-actions :is(.tb-focus, .tb-min) { height: 38px; }
+  html.painted .desk #w-day.dx-list { height: 190px; }
+  html.painted .desk .tile { padding: 8px 12px; }
+  html.painted .desk .desk-weather .wx-temp .w-big { font-size: 3rem; }
+}
+html.painted.desk-mode :is(.md-page > *, .md-checkin, .gm-page > *, .sh-grid, .feeds-grid) { max-width: 1836px; }
+html.painted.desk-mode { --pt-front: 222px; }
+html.painted.desk-mode body:not(.minimal) .ag-layer { top: 238px !important; }
+html.painted.desk-mode #feeds .feeds-grid > .pt-cover { grid-area: 1 / 1 / 3 / 2; height: 100%; align-self: stretch; }
+html.painted .desk .dx-list .dx-top { position: sticky; top: 0; z-index: 4; background: var(--lo); }
+html.painted .desk .dx-list .dx-ev b { flex: 1 1 auto; max-width: none; }
+html.painted .desk .dx-list .dx-ev > span:not(.dx-act) { flex: 0 10 auto; min-width: 2.9em; overflow: hidden; white-space: nowrap; text-overflow: clip; }
+html.painted .desk .desk-weather #w-weather .wx-temp .w-big { font-size: 4.2rem; }
+html.painted .desk .film-poster .film-score, html.painted .desk .img-box .film-score { color: #fff; }
+html.painted.desk-mode .pt-menu-b svg { height: 33px; max-width: 100%; }
+@media (max-height: 820px) {
+  html.painted.desk-mode { --pt-front: 164px; }
+  html.painted.desk-mode body:not(.minimal) .ag-layer { top: 178px !important; }
+  html.painted .desk .desk-weather #w-weather .wx-temp .w-big { font-size: 3rem; }
+}
+html.painted .desk-drawer > .tile { overflow: auto; }
+html.painted .desk .desk-tabs .desk-tabbar button { flex: 0 1 auto; white-space: nowrap; }
+@media (max-height: 820px) {
+  html.painted .desk .desk-weather .wx-commute, html.painted .desk #w-episodes { display: none; }
+  html.painted .desk #w-day.dx-list { height: 172px; }
+  html.painted .desk-mid > .pt-room { min-height: 90px; }
+  html.painted .desk .pt-bub { font-size: 14px; }
+  html.painted .desk .desk-tabbar { flex-wrap: nowrap; }
+  html.painted .desk .desk-tabbar button { min-height: 32px; padding: 0 10px; font-size: .85rem; }
+  html.painted .desk #w-ah .w-label, html.painted .desk .ah-month .w-sub { font-size: .8rem; }
+}
+
+/* ---------- Phone ---------- */
+html.painted.phone-mode { --pt-front: 0px; }
+html.painted.phone-mode .dashboard.phone { padding-top: 0; }
+html.painted.phone-mode body:not(.minimal) .topbar { height: auto; min-height: 0; padding: max(14px, env(safe-area-inset-top)) 0 0; border-radius: 0; }
+html.painted.phone-mode body:not(.minimal) .pt-head { position: static; padding: 0 4px 12px; }
+html.painted.phone-mode body:not(.minimal) .pt-sub { font-size: 1.25rem; margin-top: 8px; max-width: 78%; }
+html.painted.phone-mode body:not(.minimal) .tb-clock { display: block; top: max(14px, env(safe-area-inset-top)); right: 4px; }
+html.painted.phone-mode body:not(.minimal) .tb-time { font-size: 3rem; }
+html.painted.phone-mode body:not(.minimal) .tb-day { margin-top: 6px; font-size: .85rem; max-width: 120px; white-space: normal; line-height: 1.2; margin-left: auto; }
+html.painted.phone-mode body:not(.minimal) .topbar .tb-greet { display: none; }
+html.painted.phone-mode body:not(.minimal) .pt-strip { position: relative; height: auto; min-height: 50px; padding: 4px 8px; flex-wrap: wrap; gap: 4px 8px; }
+html.painted.phone-mode .pt-words { display: none; }
+html.painted.phone-mode body:not(.minimal) .pt-strip .tb-actions { justify-content: flex-end; gap: 6px; }
+html.painted.phone-mode body:not(.minimal) .pt-strip .tb-actions :is(.tb-feeds, .tb-mydata, .tb-games, .tb-settings, .tb-min) { display: none; }
+html.painted.phone-mode body:not(.minimal) .pt-strip .tb-btn:not(.tb-focus) { width: 42px; height: 42px; }
+html.painted.phone-mode body:not(.minimal) .pt-strip .tb-search { order: 5; flex: 1 1 100%; }
+html.painted.phone-mode body:not(.minimal) .pt-walker { left: auto; right: 8px; width: 104px; height: 54px; }
+/* Tiles */
+html.painted.phone-mode .phone { --text: var(--ink); --muted: var(--mut); }
+html.painted .ph-card { background: var(--tile); border: 1px solid var(--bd); border-radius: 10px; color: var(--ink); box-shadow: inset 0 1px var(--edge), 0 2px 8px #0003; }
+html.painted .ph-label { text-transform: none; letter-spacing: 0; font-size: .95rem; color: var(--ink); }
+html.painted :is(.ph-num, .ph-big) { font-family: var(--numbers); font-weight: 900; font-stretch: 62.5%; color: var(--num); }
+html.painted .ph-big { font-size: 3.2rem; }
+html.painted .ph-title, html.painted .ph-canvas .ph-title { color: var(--ink); font-size: 1rem; }
+html.painted :is(.ph-sub, .ph-row-when, .ph-title small, .ph-more) { color: var(--mut); font-size: .9rem; }
+html.painted .ph-row { font-size: .95rem; }
+html.painted .ph-wx { background: var(--main); color: #fff; border-color: var(--a2); }
+html.painted .ph-wx :is(.ph-big, .ph-sub, .ph-label, b) { color: #fff; }
+html.painted .ph-rainbars i { background: #fff6; } html.painted .ph-rainbars i.wet { background: #fff; }
+html.painted :is(.ph-ah, .ph-kpi-ah) { background: linear-gradient(#35c6f5, #00ade6); color: #001b26; border-color: #0082ad; }
+html.painted :is(.ph-ah, .ph-kpi-ah) :is(.ph-label, .ph-sub, .ph-num) { color: #001b26; }
+html.painted .ph-badge { background: #d8131b; }
+html.painted .ph-chip { background: var(--tile); color: var(--ink); border: 1px solid var(--bd); border-radius: 8px; font-size: .9rem; }
+html.painted.phone-mode .ph-head h2 { color: var(--tt); font: 700 2.4rem/1 "Title Card", "Century Schoolbook", Georgia, serif; text-transform: uppercase; filter: drop-shadow(0 2px 5px var(--ts)); }
+html.painted.phone-mode .ph-head .ph-link { color: var(--ink); background: var(--tile); border-radius: 7px; padding: 8px 12px; }
+html.painted :is(.ph-day, .ph-ev, .ph-round, .ph-fchip) { background: var(--tile); color: var(--ink); border: 1px solid var(--bd); border-radius: 8px; }
+html.painted .ph-weeklabel { background: var(--tile); color: var(--ink); border-radius: 8px; padding: 6px 14px; }
+html.painted .ph-day-name { color: var(--mut); text-transform: none; font-size: .78rem; }
+html.painted :is(.ph-day.today, .ph-fchip[aria-pressed="true"]) { background: var(--main); color: #fff; }
+html.painted .ph-day.today .ph-day-name { color: #fff; }
+html.painted .ph-dayhead { align-self: flex-start; background: var(--tile); color: var(--ink); border-radius: 6px; padding: 4px 10px; text-transform: none; letter-spacing: 0; font-size: .9rem; }
+html.painted :is(.ph-ev-rain, .ph-ev-rain.wet, .ph-ev-time) { color: var(--mut); font-size: .85rem; }
+html.painted .ph-ev-count { background: #d8131b; color: #fff; }
+html.painted :is(.ph-alert, .ph-alert.urgent, .ph-alert.warn) { background: none; border-radius: 0; border-bottom: 1px solid var(--line); }
+html.painted .ph-memory, html.painted .ph-note-btn { background: var(--tile); color: var(--ink); border: 1px solid var(--bd); border-radius: 10px; }
+html.painted .ph-minibars i { background: var(--bar-grey); } html.painted .ph-minibars i.today { background: var(--ac); }
+html.painted .ph-bar { background: linear-gradient(#33343c, #121217); border: 0; box-shadow: inset 0 1px #fff5; backdrop-filter: none; -webkit-backdrop-filter: none; }
+html.painted .ph-tab, html.painted .ph-tab[aria-current="page"] { color: #fff; }
+html.painted .ph-tab[aria-current="page"] .ph-tab-icon { background: var(--main); border-radius: 8px; }
+html.painted .ph-tab-label { font-size: .75rem; }
+html.painted .ph-mini { background: var(--tile); border: 1px solid var(--bd); border-radius: 10px; --text: var(--ink); --muted: var(--mut); color: var(--ink); }
+html.painted .ph-mini-play { background: var(--main); border-radius: 8px; } html.painted .ph-mini-play svg { fill: #fff; }
+html.painted.phone-mode .version { color: var(--tt); text-shadow: 0 1px 3px var(--ts); }
+html.painted.phone-mode .pt-cover { height: 320px; padding: 16px; }
+html.painted.phone-mode .pt-menu { flex-direction: column; align-items: stretch; padding: 10px; gap: 8px; }
+html.painted.phone-mode .pt-menu-b { flex-wrap: wrap; gap: 4px 14px; min-height: 46px; padding: 6px 10px; }
+html.painted.phone-mode .pt-menu-b svg { height: 27px; max-width: 100%; }
+html.painted.phone-mode .pt-menu-b:not([aria-pressed="true"]) .pt-menu-h { display: none; }
+html.painted.phone-mode .pt-menu-n { display: none; }
+html.painted.phone-mode .dl-rows { grid-template-columns: minmax(0, 1fr); }
+html.painted.desk-mode #feeds .feeds-grid > .fd-card { grid-row: auto; }
+html.painted .desk .dx-list .dx-ev b { flex: 1 1 0; }
+html.painted .desk .dx-list .dx-ev > span:not(.dx-act) { flex: none; max-width: 6.2em; min-width: 0; }
+html.painted .desk .dx-list .dx-head { z-index: 6; top: 5px; }
+html.painted .desk .dx-list .dx-head .dx-btn, html.painted .desk .dx-list .dx-head .w-btn { min-height: 28px; height: 28px; padding: 0 12px; font-size: .9rem; }
+html.painted #w-day .dx-seg button[aria-pressed="true"] { background: var(--main); color: #fff; }
+@media (max-height: 820px) {
+  html.painted .desk-mid > .pt-room { display: none; }   /* too low for the room: the three days get its place */
+  html.painted .desk #w-day.dx-list { flex: 1 1 0; height: auto; }
+  html.painted .desk #w-alerts .w-big small { display: none; }
+}
+html.painted.phone-mode body:not(.minimal) .pt-walker { display: none; }
+html.painted.phone-mode body:not(.minimal) .pt-sub { max-width: 62%; }
+html.painted.phone-mode body:not(.minimal) .tb-day { max-width: 128px; }
+html.painted.phone-mode .phone .ph-pane .tile, html.painted.phone-mode .phone #spotify { border-radius: 10px; }
+html.painted.phone-mode .ph-head { padding-top: max(14px, env(safe-area-inset-top)); }
+html.painted.desk-mode .gm-page:not([hidden]) { grid-template-columns: minmax(400px, 470px) minmax(0, 1350px); }
+@media (max-height: 820px) { html.painted .desk .dx-list .dx-ev > span:not(.dx-act) { max-width: 2.55em; } }

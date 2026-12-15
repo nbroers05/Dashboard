@@ -71,6 +71,23 @@
     if (done) notify('Focus done', 'Well done! Your study block is over.');
     apply();
   }
+  function hold() {
+    const s = state();
+    if (s && !s.pausedAt) { store.set(STATE, { ...s, pausedAt: Date.now() }); apply(); }
+  }
+  function resume() {
+    const s = state();
+    if (!s || !s.pausedAt) return;
+    const d = Date.now() - s.pausedAt;
+    store.set(STATE, { ...s, pausedAt: null, end: s.end + d, sessionEnd: s.sessionEnd + d });
+    apply();
+  }
+  // The task is done: stop and tick it off
+  function finish() {
+    const s = state();
+    stop(false);
+    if (s && s.task && window.DASH_TASKS) DASH_TASKS.update(s.task.id, { done: true });
+  }
   async function playMusic() {
     const S = window.DASH_SPOTIFY;
     if (!S || !S.connected()) return toast('Log in to Spotify to start your study playlist.');
@@ -117,6 +134,7 @@
         step();
         const cur = state();
         if (!cur) return apply();
+        if (DASH_LOOK.on && cur.phase !== DASH.focus.phase) return apply();   // Painted: the room hears about the break right away
         pill.textContent = cur.pausedAt ? `Paused ${mmss(cur.end - cur.pausedAt)}` : `${cur.phase === 'work' ? 'Focus' : 'Break'} ${mmss(cur.end - Date.now())}`;
         pill.title = `${cur.phase === 'work' ? 'Focus' : 'Break'} · round ${cur.round} of ${cur.rounds} · done at ${DASH.fmtTime(cur.sessionEnd)}`;
         if (panel && panel.dialog.open) panelStatus();
@@ -129,7 +147,9 @@
 
   // ---------- Paneel: instellen, starten, stoppen ----------
   let panel = null, statusEl = null, bigEl = null, subEl = null;
+  const full = () => (window.DASH_MODES && state() ? (DASH_MODES.focus(true), true) : false);   // Painted: full screen (painted/modes.js)
   function openPanel() {
+    if (full()) return;
     if (!panel) {
       panel = DASH.panel('Focus mode', 'var(--c-study)');
       panel.dialog.classList.add('focus-dialog');
@@ -173,16 +193,10 @@
       const info = h('p', 'w-sub fc-info', `${s.work} min focus · ${s.pause} min break${s.music ? ' · study playlist' : ''}${mins ? ` · on this task today: ${mins >= 60 ? `${Math.floor(mins / 60)} h ${mins % 60}` : mins} min` : ''}`);
       const pause = h('button', 'w-btn ghost', s.pausedAt ? 'Resume' : 'Pause');
       pause.type = 'button';
-      pause.onclick = () => {
-        const cur = state();
-        if (!cur) return;
-        if (cur.pausedAt) { const d = Date.now() - cur.pausedAt; store.set(STATE, { ...cur, pausedAt: null, end: cur.end + d, sessionEnd: cur.sessionEnd + d }); }
-        else store.set(STATE, { ...cur, pausedAt: Date.now() });
-        apply();
-      };
+      pause.onclick = () => { const cur = state(); if (cur) (cur.pausedAt ? resume : hold)(); };
       const doneB = h('button', 'w-btn', 'Done - tick off');
       doneB.type = 'button';
-      doneB.onclick = () => { const id = s.task.id; stop(false); if (window.DASH_TASKS) DASH_TASKS.update(id, { done: true }); panel.close(); };
+      doneB.onclick = () => { finish(); panel.close(); };
       const stopB = h('button', 'w-btn ghost', 'Stop');
       stopB.type = 'button';
       stopB.onclick = () => { stop(false); panel.close(); };
@@ -229,6 +243,7 @@
       const clamp = (i, lo, hi, d) => Math.min(hi, Math.max(lo, Math.round(Number(i.value)) || d));
       start({ work: clamp(work, 1, 240, 50), pause: clamp(pause, 0, 60, 10), rounds: clamp(rounds, 1, 8, 1), music: music.checked });
       panel.close();
+      full();
     };
     panel.body.replaceChildren(form);
   }
@@ -245,6 +260,7 @@
   }
   window.DASH_FOCUS = {
     startTask,
+    state, pause: hold, resume, stop: () => stop(false), finish,
     open: openPanel,
     task: () => { const s = state(); return s && s.task ? s.task : null; },
     left: () => { const s = state(); return s ? mmss(s.end - (s.pausedAt || Date.now())) : ''; },

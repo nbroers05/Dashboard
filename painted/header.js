@@ -65,7 +65,7 @@
     let [lines, text] = PAGE[page]();
     if (own[page]) { lines = own[page].lines || lines; text = own[page].sentence ?? text; }
     date.textContent = `${new Date().toLocaleDateString('en-GB', { ...(page === 'today' ? {} : { weekday: 'long' }), day: 'numeric', month: 'long' })}, ${($('.tb-week')?.textContent || '').trim()}`;
-    const opts = phone.matches ? { width: Math.min(230, innerWidth - 150), size: 62 } : wide ? { width: 540, size: 138 } : { width: 700, size: 172 };
+    const opts = phone.matches ? { width: Math.min(230, innerWidth - 150), size: 62 } : wide ? (innerHeight <= 820 ? { width: 420, size: 92 } : { width: 540, size: 128 }) : { width: 700, size: 172 };
     const key = JSON.stringify([lines, text, opts]);
     if (key === last) return;
     last = key;

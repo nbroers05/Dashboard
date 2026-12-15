@@ -41,7 +41,9 @@ window.DASH_RAIL = (() => {
   logo.type = 'button';
   logo.title = 'Minimise';
   logo.setAttribute('aria-label', 'Minimal mode');
-  logo.innerHTML = '<img src="favicon.svg" alt="">';
+  logo.innerHTML = window.DASH_LOOK && DASH_LOOK.on
+    ? '<svg viewBox="0 0 58 44" aria-hidden="true"><path d="M2 32q4-14 18-13l10-4q9-2 10 6l7 3-8 2q-4 12-16 11L-1 43z" fill="#8f86e0"/><path d="M40 20l10 4-9 2z" fill="#ff8a2a"/><circle cx="35" cy="20" r="1.8" fill="#7dffc0"/></svg>'   // Painted: the crow
+    : '<img src="favicon.svg" alt="">';
   logo.onclick = () => { const m = $('.tb-min'); if (m) m.click(); };
   // Games: the same icon as its (hidden here) top-bar button
   const copyIcon = (sel) => { const b = $(sel); const svg = b && b.querySelector('svg'); return svg ? svg.outerHTML : ''; };
