@@ -43,8 +43,9 @@ html.painted[data-unit="red"]:not([data-art="water"], [data-art="night"]) { --di
 /* ---------- Page ---------- */
 html.painted body { font-family: var(--words); line-height: 1.35; color: var(--ink); background: var(--ph); font-variant-numeric: tabular-nums; }
 html.painted body::before { display: none; }
-html.painted .pt-art { position: fixed; inset: 0; z-index: -2; background: var(--ph) center top / cover no-repeat; }
-html.painted .pt-art::after { content: ""; position: absolute; inset: 0; background: var(--dim); transition: background 1s; }
+html.painted .pt-art { position: fixed; inset: 0; z-index: -2; background: var(--ph); }
+html.painted .pt-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+html.painted .pt-art::after { content: ""; position: absolute; inset: 0; background: var(--dim); }
 html.painted .pt-front { position: fixed; top: 0; z-index: 1; max-width: none; pointer-events: none; clip-path: inset(0 0 calc(100% - var(--pt-front, 250px)) 0); }
 html.painted .pt-front[hidden] { display: none; }
 html.painted[data-unit="red"] .pt-front { filter: brightness(.42) saturate(.9); }
@@ -178,7 +179,6 @@ html.painted .panel-dialog { border: 1px solid var(--bd); border-radius: 10px; b
 html.painted .panel-dialog::backdrop { background: #05070f99; backdrop-filter: none; }
 html.painted .panel-dialog .panel-head { background: none; color: var(--ink); border-bottom: 1px solid var(--line); font: 700 1.15rem/1.2 var(--words); }
 
-@media (prefers-reduced-motion: reduce) { html.painted .pt-art::after { transition: none; } }
 
 /* ---------- Music player: a normal tile, the cover is the only picture in it ---------- */
 html.painted .player::before, html.painted .player::after { display: none; }
@@ -274,7 +274,8 @@ html.painted .panel-dialog.wx-dialog { background: var(--main); color: #fff; --m
 html.painted .panel-dialog.wx-dialog .panel-head { position: static; padding: 14px 18px; border-bottom: 1px solid #fff5; }
 html.painted .panel-dialog.wx-dialog .panel-head b { display: block; }
 html.painted .panel-dialog.wx-dialog .panel-head .w-btn { background: linear-gradient(#fff, #d9dce1); color: #111; }
-html.painted .wx-dialog .panel-body { color: #fff; text-shadow: none; height: auto; }
+html.painted .wx-dialog .panel-body { color: #fff; text-shadow: none; height: calc(100% - 62px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #ffffff80 transparent; }
+html.painted .wx-dialog .panel-body > * { flex: none; }
 html.painted .wx-dialog .wx-card { background: #0000003d; border: 0; border-radius: 8px; color: #fff; }
 /* Short status words: readable on the tile, always words and never only a colour */
 html.painted .st-state { font-size: .95rem; color: var(--mut); }

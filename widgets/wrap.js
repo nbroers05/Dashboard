@@ -39,7 +39,7 @@ DASH.widget('w-wrap', (card, body, guard) => {
   const label = (t) => `${t.rep ? '↻ ' : ''}${t.text}`;
 
   // The three slots for a day + the tasks to pick from
-  function picker(key, heading) {
+  function picker(key, heading, skip = []) {
     const ids = P.top.get(key).filter((id) => tasks().some((t) => t.id === id));
     const box = h('div', 'wr-picks');
     box.append(h('p', 'wr-h', heading));
@@ -59,17 +59,17 @@ DASH.widget('w-wrap', (card, body, guard) => {
         x.onclick = guard(() => P.top.set(key, ids.filter((id) => id !== t.id)));
         const meta = t.due && !finished ? h('small', null, window.DASH_TASKS ? DASH_TASKS.dayLabel(t.due, t.time) : t.due) : null;
         slot.append(c, h('span', 'wr-t', label(t)), ...(meta ? [meta] : []), x);
-      } else slot.append(h('span', 'wr-empty', ids.length === i ? 'Click a task below to put it here' : ''));
+      } else slot.append(h('span', 'wr-empty', ids.length === i ? (skip.length ? 'Press Top 3 on a task to put it here' : 'Click a task below to put it here') : ''));
       box.append(slot);
     }
     if (ids.length < 3) {
       const end = P.fromIso(key) + 864e5;
       const weekEnd = addDays(startOfWeek(P.fromIso(key)), 7);
-      const cands = openTasks().filter((t) => !ids.includes(t.id)).sort((a, b) => {
+      const cands = openTasks().filter((t) => !ids.includes(t.id) && !skip.includes(t.id)).sort((a, b) => {
         const ra = !a.due ? 3 : P.fromIso(a.due) < end ? 0 : P.fromIso(a.due) < weekEnd ? 1 : 2;
         const rb = !b.due ? 3 : P.fromIso(b.due) < end ? 0 : P.fromIso(b.due) < weekEnd ? 1 : 2;
         return ra - rb || `${a.due || ''}${a.time || ''}`.localeCompare(`${b.due || ''}${b.time || ''}`);
-      }).slice(0, 8);
+      }).slice(0, skip.length ? 4 : 8);
       if (cands.length) {
         const row = h('div', 'wr-cands');
         for (const t of cands) {
@@ -80,7 +80,7 @@ DASH.widget('w-wrap', (card, body, guard) => {
           row.append(b);
         }
         box.append(row);
-      } else if (!ids.length) box.append(h('p', 'w-sub', `No open tasks. Add one in ${DASH_LOOK.on ? 'Tasks' : 'tasks.exe'} (or Ctrl+K).`));
+      } else if (!ids.length && !skip.length) box.append(h('p', 'w-sub', `No open tasks. Add one in ${DASH_LOOK.on ? 'Tasks' : 'tasks.exe'} (or Ctrl+K).`));
     }
     return box;
   }
@@ -120,6 +120,11 @@ DASH.widget('w-wrap', (card, body, guard) => {
       r.append(h('span', 'wr-t', label(t)));
       const acts = h('span', 'wr-acts');
       const mk = (txt, cls, fn, tip) => { const b = h('button', `wr-btn${cls ? ` ${cls}` : ''}`, txt); b.type = 'button'; b.title = tip; b.onclick = guard(fn); acts.append(b); };
+      // Painted: straight into the 3 for tomorrow (and the task moves along), so the tasks aren't listed twice
+      if (DASH_LOOK.on) {
+        const ids = P.top.get(target).filter((id) => tasks().some((x) => x.id === id));
+        if (ids.length < 3 && !ids.includes(t.id)) mk('Top 3', 'top', () => { P.top.set(target, [...ids, t.id]); upd(t.id, { due: target }); }, `Into your 3 for ${targetName.toLowerCase()}`);
+      }
       mk(targetName, 'go', () => upd(t.id, { due: target }), `Move to ${targetName}`);
       if (!t.rep) mk('Later', '', () => upd(t.id, { due: undefined }), 'No date (Later)');
       mk(t.rep ? 'Skip' : 'Drop', '', () => {
@@ -195,7 +200,8 @@ DASH.widget('w-wrap', (card, body, guard) => {
     const week = m === 'week';
     const grid = h('div', 'wr-grid');
     const right = h('div', 'wr-right');
-    right.append(picker(tomorrow, DASH_LOOK.on ? `Your 3 for ${tName}` : `YOUR 3 FOR ${tName.toUpperCase()}`));
+    const dueIds = DASH_LOOK.on ? openTasks().filter((t) => t.due && t.due <= today).map((t) => t.id) : [];
+    right.append(picker(tomorrow, DASH_LOOK.on ? `Your 3 for ${tName}` : `YOUR 3 FOR ${tName.toUpperCase()}`, dueIds));
     const doneB = h('button', 'dx-btn dx-primary wr-done', week ? `Done - plan week ${ISO_WEEK(addDays(startOfDay(now), 1))}` : 'Done - see you tomorrow');
     doneB.type = 'button';
     doneB.onclick = guard(() => { reopened = null; P.top.close(today); });

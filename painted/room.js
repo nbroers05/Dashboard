@@ -10,6 +10,13 @@ window.DASH_ROOM = (() => {
   const { h, store } = DASH, C = DASH_LOOK_CORE;
   if (!DASH_LOOK.on) return null;
 
+  const lyClose = document.getElementById('lyrics-close');   // the lyrics get the same small x
+  if (lyClose) { lyClose.textContent = '×'; lyClose.className = 'pt-x'; lyClose.title = 'Close the lyrics'; lyClose.setAttribute('aria-label', 'Close the lyrics'); }
+
+  // Off since 15-12-2026 (it took up space and wasn't useful). Set this to true to bring the room back everywhere.
+  const ROOM_ON = false;
+  if (!ROOM_ON) { document.documentElement.classList.add('no-room'); return null; }
+
   const el = h('section', 'pt-room');
   el.id = 'w-room';
   const still = h('img', 'pt-still'), bubble = h('p', 'pt-bub'), keys = h('div', 'pt-keys');
@@ -30,8 +37,6 @@ window.DASH_ROOM = (() => {
   back.onclick = () => { hide(false); sync(); x.focus({ preventScroll: true }); };
   root.classList.toggle('no-room', store.get(HIDE) === true);
   document.querySelector('.media-stack')?.append(back);
-  const lyClose = document.getElementById('lyrics-close');   // the lyrics get the same small x
-  if (lyClose) { lyClose.textContent = '×'; lyClose.className = 'pt-x'; lyClose.title = 'Close the lyrics'; lyClose.setAttribute('aria-label', 'Close the lyrics'); }
   el.append(still, bubble, keys, x);
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 

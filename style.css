@@ -3182,7 +3182,7 @@ button.rh-hname { cursor: pointer; }
 .wr-bigsub { margin: 0 0 8px; font-size: .8rem; color: var(--muted, #999); }
 .wr-stat { display: flex; justify-content: space-between; font-size: .8rem; padding: 1px 0; }
 .wr-stat span { color: var(--muted, #999); }
-.wr-left { display: grid; gap: 5px; align-content: start; }
+.wr-left { display: grid; grid-template-columns: minmax(0, 1fr); gap: 5px; align-content: start; min-width: 0; }   /* a long task gets cut off instead of pushing the buttons out (1.26.0) */
 .wr-lrow { display: flex; align-items: center; gap: 8px; min-height: 30px; padding: 0 4px 0 10px; border: 1px solid var(--line-soft, rgba(128, 128, 128, .25)); border-radius: 4px; font-size: .84rem; }
 .wr-acts { display: flex; gap: 4px; flex: none; }
 .wr-btn { height: 22px; padding: 0 9px; border: 1px solid rgba(128, 128, 128, .5); border-radius: 4px; background: none; color: inherit; font: inherit; font-size: .72rem; font-weight: 650; cursor: pointer; }

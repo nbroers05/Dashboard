@@ -69,7 +69,7 @@
     // The same buttons on the right as for Spotify, so the layout doesn't jump; dimmed here with an explanation
     const extra = h('div', 'group extra');
     const why = 'Only for Spotify: this source doesn\'t pass this on';
-    for (const [label, src] of [['Shuffle', 'shuffle'], ['Repeat', 'repeat'], ['Lyrics', 'lyrics-btn'], ['Save to library', 'save']]) {
+    if (!(window.DASH_LOOK && DASH_LOOK.on)) for (const [label, src] of [['Shuffle', 'shuffle'], ['Repeat', 'repeat'], ['Lyrics', 'lyrics-btn'], ['Save to library', 'save']]) {
       const b = h('button', 'btn small off');
       b.type = 'button';
       b.setAttribute('aria-label', label);

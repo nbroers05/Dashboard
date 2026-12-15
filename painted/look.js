@@ -40,6 +40,13 @@ window.DASH_LOOK = (() => {
 
   // The painting covers the window; the front layer is the same picture's top strip, so it has to be scaled the same way
   let shown = null;
+  const ready = {};   // paintings that are loaded and unpacked: switching pages shows them in the same moment as the tiles
+  const load = (file) => ready[file] || (ready[file] = (async () => {
+    const img = new Image();
+    img.src = src(file);
+    try { await img.decode(); } catch (e) { delete ready[file]; throw e; }
+    return (ready[file].img = img);
+  })());
   function fit() {
     const wide = shown && shown.endsWith('-wide'), [w, h] = wide ? [1920, 1080] : [1350, 2348];
     const k = Math.max(innerWidth / w, innerHeight / h);
@@ -48,20 +55,30 @@ window.DASH_LOOK = (() => {
   function paint(name) {
     if (name === shown) return;
     shown = name;
-    const img = new Image();
+    const ahead = FRONT[name] ? `${name}-front` : null;
     // Only change once the new picture is there: never an empty background in between
     const set = () => {
       if (shown !== name) return;
-      art.style.backgroundImage = `url("${img.src}")`;
+      art.querySelector('img')?.remove();
+      art.append(ready[name].img);
       root.dataset.art = name.replace('-wide', '');
-      front.hidden = !FRONT[name];
-      if (FRONT[name]) front.src = src(`${name}-front`);
+      front.hidden = !ahead;
+      if (ahead) front.src = src(ahead);
       fit();
     };
-    img.onload = set;
-    img.onerror = () => { if (shown === name) shown = null; };   // offline: try again at the next refresh
-    img.src = src(name);
+    if (ready[name] && ready[name].img && (!ahead || (ready[ahead] && ready[ahead].img))) return set();
+    Promise.all([load(name), ahead && load(ahead)]).then(set, () => { if (shown === name) shown = null; });   // offline: try again at the next refresh
   }
+  // A few seconds after the start: get the paintings of the other pages ready, one at a time
+  async function ahead() {
+    if (matchMedia('(max-width: 700px)').matches) return;   // phone: save data
+    const { part: p, wide } = api.state;
+    for (const pg of ['today', ...PAGES.map((x) => x[1])]) {
+      const n = C.painting(pg, p, wide);
+      try { await load(n); if (FRONT[n]) await load(`${n}-front`); } catch { /* comes when the page opens */ }
+    }
+  }
+  setTimeout(ahead, 4000);
 
   let key = '';
   function refresh() {

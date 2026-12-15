@@ -116,7 +116,31 @@ DASH.widget('w-weather', (card, body, guard) => {
       cell('Sun', `${fmtTime(daily('sunrise') * 1000)}–${fmtTime(daily('sunset') * 1000)}`),
     );
 
+    if (DASH_LOOK.on) {
+      // Painted: a small weather app on a painted sky (the sky follows the weather: painted/pages.css, data-sky)
+      const box = card.closest('.desk-weather');
+      if (box) box.dataset.sky = `${c.weather_code >= 71 && c.weather_code <= 77 ? 'snow' : wet ? 'rain' : c.weather_code >= 3 ? 'grey' : 'clear'}-${c.is_day ? 'day' : 'night'}`;
+      temp.append(h('div', 'wx-hilo', `High ${deg(daily('temperature_2m_max'))}, low ${deg(daily('temperature_2m_min'))}`));
+      body.replaceChildren(top, today, nextHours(now), commute(now));
+      return;
+    }
     body.replaceChildren(top, today, commute(now));
+  }
+
+  // Painted: the next eight hours, each with an icon, the temperature and the chance of rain
+  function nextHours(now) {
+    const row = h('div', 'wx-next'), hr = wx.hourly, from = Math.floor(now / 3600000) * 3600000;
+    for (let i = 0; i < hr.time.length && row.childElementCount < 8; i++) {
+      const ms = hr.time[i] * 1000;
+      if (ms <= from) continue;
+      const [desc, d, n, e] = code(hr.weather_code[i]), prob = hr.precipitation_probability[i] || 0;
+      const col = h('div', 'wx-hr'), ic = h('span', 'wx-hic');
+      ic.append(iconImg(hr.is_day[i] ? d : n, e));
+      col.title = `${fmtTime(ms)}: ${desc}, ${prob}% chance of rain`;
+      col.append(h('span', 'wx-ht', fmtTime(ms)), ic, h('b', null, deg(hr.temperature_2m[i])), h('span', 'wx-hp', prob >= 10 ? `${prob}%` : ''));
+      row.append(col);
+    }
+    return row;
   }
 
   function commute(now) {
@@ -354,6 +378,8 @@ DASH.widget('w-weather', (card, body, guard) => {
     const c = wx.current;
     const [desc] = code(c.weather_code);
     popup.dialog.className = `panel-dialog wx-dialog ${scene(c.weather_code, c.is_day)}`;
+    const box = card.closest('.desk-weather');
+    if (box && box.dataset.sky) popup.dialog.dataset.sky = box.dataset.sky;   // Painted: the same sky as the tile
 
     const hero = h('div', 'wxp-hero');
     hero.append(

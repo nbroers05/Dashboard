@@ -16,7 +16,7 @@ window.DASH_SHOP = (() => {
   const btn = bar && bar.querySelector('.tb-shop');
   if (!btn) return null;
 
-  let S = null, source = null, lastJson = '', filter = store.get('shop.filter') || 'listed', busy = false;
+  let S = null, source = null, lastJson = '', drawn = {}, filter = store.get('shop.filter') || 'listed', busy = false;
 
   // ---------- Page ----------
   const page = h('section', 'feeds-page shop-page');
@@ -52,8 +52,8 @@ window.DASH_SHOP = (() => {
     // Control (API key, phone sync, price changes, notes) lives in Settings › Shop since 1.17.1
     control: h('div', 'sh-body sh-settings'),
   };
-  // Painted: what you have to do comes first, the log last
-  if (DASH_LOOK.on) grid.append(...['sh-todo', 'sh-status', 'sh-items', 'sh-money', 'sh-activity'].map((id) => grid.querySelector(`#${id}`)));
+  // Painted: what you have to do comes first, the long list of items last
+  if (DASH_LOOK.on) grid.append(...['sh-todo', 'sh-status', 'sh-money', 'sh-activity', 'sh-items'].map((id) => grid.querySelector(`#${id}`)));
   if (window.DASH_SETTINGS) DASH_SETTINGS.add({ id: 'shop', label: 'Shop', order: 55, render(el) {
     el.append(C.control);
     if (S) { try { renderControl(); } catch (e) { C.control.replaceChildren(note(`Couldn't show this: ${e.message}`)); } }
@@ -134,11 +134,13 @@ window.DASH_SHOP = (() => {
       if (!S) { source = null; renderEmpty(); }
       return;
     }
-    if (!force && txt === lastJson && src === source) return;
+    // The helper puts the time in every answer; only a real change counts
+    const same = txt.replace(/^\{"now": ?"[^"]*", ?/, '{');
+    if (!force && same === lastJson && src === source) { if (!page.hidden) draw(); return; }
     // Don't redraw under someone's typing
     const a = document.activeElement;
     if (!force && !page.hidden && a && page.contains(a) && a.matches('input:not([type=checkbox]), select') && (a.value || a.tagName === 'SELECT')) return;
-    lastJson = txt;
+    lastJson = same;
     source = src;
     S = JSON.parse(txt);
     S.items = S.items || []; S.todos = S.todos || []; S.expenses = S.expenses || []; S.activity = S.activity || []; S.control = S.control || {};
@@ -180,6 +182,7 @@ window.DASH_SHOP = (() => {
 
   // ---------- Render ----------
   function renderEmpty() {
+    drawn = {};
     for (const b of Object.values(C)) b.replaceChildren();
     C.status.append(note(window.DASH_SB && DASH_SB.linked && DASH_SB.linked()
       ? 'The shop hasn\'t been shared yet. Start the helper on the PC (helper/start.bat) and the shop shows up here.'
@@ -292,7 +295,19 @@ window.DASH_SHOP = (() => {
     C.activity.replaceChildren(list, noteForm('Leave Claude a note: "price the jeans higher, they\'re vintage"'));
   }
 
+  // Every photo is loaded once and then kept, so another tab (listed, shipped, all) shows it right away
+  const photos = new Map();
+  function photo(i) {
+    if (!photos.has(i.cover)) {
+      const box = DASH.img(`${HELPER}/shop/photo/${i.cover.split('/').map(encodeURIComponent).join('/')}`, 'sh-thumb', '');
+      const im = box.querySelector('img'), gone = im && im.onerror;
+      if (im) im.onerror = () => { gone(); photos.delete(i.cover); };   // try again at the next redraw
+      photos.set(i.cover, box);
+    }
+    return photos.get(i.cover);
+  }
   function renderItems() {
+    if (source === 'pc') for (const i of S.items) if (i.cover) photo(i);
     const counts = {};
     for (const i of S.items) counts[i.status] = (counts[i.status] || 0) + 1;
     const tabs = h('div', 'fd-tabs sh-tabs');
@@ -309,7 +324,7 @@ window.DASH_SHOP = (() => {
     const list = h('div', 'sh-items sh-scroll');
     for (const i of rows) {
       const r = h('div', 'sh-item');
-      if (source === 'pc' && i.cover) r.append(DASH.img(`${HELPER}/shop/photo/${i.cover.split('/').map(encodeURIComponent).join('/')}`, 'sh-thumb', ''));
+      if (source === 'pc' && i.cover) r.append(photo(i));
       else r.append(h('span', 'sh-thumb sh-nothumb', (i.title || '?').slice(0, 1)));
       const txt = h('div', 'sh-txt');
       txt.append(i.url ? vlink(i.url, i.title) : h('b', null, i.title));
@@ -469,10 +484,24 @@ window.DASH_SHOP = (() => {
     window.dispatchEvent(new CustomEvent('dash:shop'));
     // Settings › Shop open: keep it up to date too
     if (C.control.isConnected) { try { renderControl(); } catch (e) { console.warn('[shop]', e); } }
-    if (page.hidden) return;
-    const keep = page.scrollTop;
-    for (const [fn, el] of [[renderStatus, C.status], [renderTodo, C.todo], [renderActivity, C.activity], [renderItems, C.items], [renderMoney, C.money]]) {
-      try { fn(); } catch (e) { console.warn('[shop]', e); el.replaceChildren(note(`Couldn't show this part: ${e.message}`)); }
+    if (!page.hidden) draw();
+  }
+  // Only redraw the cards whose own data changed: no flashing photos, no lost scroll position
+  function draw() {
+    const keep = page.scrollTop, today = DASH.startOfDay(Date.now()), c = S.control, run = c.lastRun || {};
+    for (const [fn, el, ...uses] of [
+      [renderStatus, C.status, c, S.todos, S.items, S.expenses, ago(run.end || run.start), source === 'pc' ? '' : ago(S.at), pcOnline()],
+      [renderTodo, C.todo, S.todos, S.items.map((i) => i.title)],
+      [renderActivity, C.activity, S.activity],
+      [renderMoney, C.money, S.items, S.expenses],
+      [renderItems, C.items, S.items, S.inbox, c.priceChanges],
+    ]) {
+      const key = JSON.stringify([source, today, ...uses]);
+      if (drawn[el.parentElement.id] === key) continue;
+      const list = el.querySelector('.sh-scroll'), top = list ? list.scrollTop : 0;
+      try { fn(); drawn[el.parentElement.id] = key; } catch (e) { console.warn('[shop]', e); el.replaceChildren(note(`Couldn't show this part: ${e.message}`)); }
+      const now = el.querySelector('.sh-scroll');
+      if (now) now.scrollTop = top;
     }
     page.scrollTop = keep;
   }

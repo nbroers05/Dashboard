@@ -133,7 +133,7 @@ DASH.widget('w-stars', async (card, body, guard) => {
     const list = cinemaMatches();
     if (!list.length) return;
     const box = h('div', 'cine');
-    box.append(h('p', 'cine-head', 'Showing now in the cinema'));
+    box.append(h('p', 'cine-head', window.DASH_LOOK && DASH_LOOK.on ? 'In the cinema now' : 'Showing now in the cinema'));
     for (const f of list.slice(0, card.closest('.desk-tabs') ? 1 : 3)) {
       const a = h('a', 'cine-row');
       a.href = f.show.url;
@@ -143,7 +143,8 @@ DASH.widget('w-stars', async (card, body, guard) => {
       a.append(h('b', null, f.title), h('span', 'w-sub', `${f.show.cinema} · ${when(f.show)}`), h('span', 'cine-score', dec(f.mine.value, 1)));
       box.append(a);
     }
-    body.append(box);
+    const acts = window.DASH_LOOK && DASH_LOOK.on && !card.closest('.phone') && body.querySelector('.film-actions');
+    (acts || body).append(box);   // Painted: next to the two buttons
   }
   const loadCinema = guard(async () => {
     try {

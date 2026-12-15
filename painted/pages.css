@@ -40,7 +40,7 @@ html.painted.no-room .dashboard:not(.lyrics-open) { --top-h: 236px; }
 html.painted.no-room .dashboard:not(.lyrics-open) .pt-top { grid-template-columns: minmax(0, 1fr); height: 236px; }
 html.painted.no-room .dashboard:not(.lyrics-open) .pt-cell { display: none; }
 html.painted.no-room .dashboard:not(.lyrics-open) .pt-top .player-view { grid-template: "cover info" minmax(0, 1fr) "cover progress" auto "cover controls" auto / auto minmax(0, 1fr); column-gap: 24px; }
-html.painted.no-room .dashboard:not(.lyrics-open) .pt-top .player .title { font-size: 2rem; padding-right: 130px; }
+html.painted.no-room .dashboard:not(.lyrics-open) .pt-top .player .title { font-size: 2rem; }
 html.painted .pt-top .media-stack { grid-column: auto; grid-row: auto; height: 100%; min-height: 0; grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
 html.painted .pt-top .media-stack > .player { min-height: 0; height: 100%; padding: 16px 18px 12px; }
 html.painted .pt-top .player-view { height: 100%; grid-template: "cover" minmax(0, 1fr) "info" auto "progress" auto "controls" auto / minmax(0, 1fr); gap: 8px; align-items: center; }
@@ -67,26 +67,6 @@ html.painted.tall-mode .tall-3 { grid-template-columns: 1.15fr .8fr 1.15fr; }
 html.painted.tall-mode .tall-3:has(> #w-f1.f1-off) { grid-template-columns: 1fr 1fr; }
 html.painted.tall-mode .dashboard.tall { padding: 0 32px 110px; }
 
-/* Weather: in the color of the day, with the two stripes */
-html.painted .desk-weather { position: relative; display: grid !important; grid-template: minmax(0, 1fr) auto / minmax(0, 1fr); padding: 0; border-color: var(--a2); color: var(--at);
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 60' preserveAspectRatio='none'%3E%3Cpath d='M80 0H91L74 60H63Z' fill='%23fff' fill-opacity='.95'/%3E%3Cpath d='M94 0H97L80 60H77Z' fill='%23ffb400'/%3E%3C/svg%3E") center / 100% 100% no-repeat, linear-gradient(160deg, var(--a3), var(--a) 42%, var(--a2)); }
-html.painted[data-unit="red"] .desk-weather { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 60' preserveAspectRatio='none'%3E%3Cpath d='M80 0H91L74 60H63Z' fill='%23ffb21a'/%3E%3Cpath d='M94 0H97L80 60H77Z' fill='%231b1b1b'/%3E%3C/svg%3E"), linear-gradient(160deg, var(--a3), var(--a) 42%, var(--a2)); }
-html.painted .desk-weather > .tile { color: var(--at); padding: 16px 18px 6px !important; border: 0 !important; }
-html.painted .desk-weather :is(.eyebrow, .w-mid, .w-big, .w-sub, .w-label, b, .muted) { color: var(--at) !important; }
-html.painted .desk-weather .wx-icon { display: none; }
-html.painted .desk-weather .wx-temp { display: grid; grid-template: "t m" auto "t s" auto / auto minmax(0, 1fr); gap: 0 18px; align-items: end; }
-html.painted .desk-weather .wx-temp .w-big { grid-area: t; font-size: 5.9rem; line-height: .82; }
-html.painted .desk-weather .wx-temp .w-mid { grid-area: m; font-size: 1.3rem; font-weight: 700; }
-html.painted .desk-weather .wx-temp .w-sub { grid-area: s; max-width: 11em; line-height: 1.3; }
-html.painted .desk-weather .wx-today { display: block; margin-top: 8px; }
-html.painted .desk-weather .wx-today > div { display: none; }
-html.painted .desk-weather .wx-today > div:last-child { display: flex; flex-direction: row; gap: .5em; font-size: 1rem; }
-html.painted .desk-weather .wx-commute { margin-top: 4px; max-width: 66%; display: block; padding: 0; border: 0; }
-html.painted .desk-weather .wx-commute .w-pill { margin-left: .5em; font-size: .95rem; color: var(--at); background: none; border: 0; padding: 0; }
-html.painted .desk-weather > #w-rain { padding: 0 18px 14px !important; }
-html.painted .desk-weather > #w-rain > .eyebrow, html.painted .desk-weather .rn-foot, html.painted .desk-weather .rn-flat { display: none; }
-html.painted .desk-weather .rn-chart { min-height: 40px; height: 40px; }
-html.painted .desk-weather .rn-bar i { background: var(--at); border-radius: 2px 2px 0 0; }
 
 /* Formula 1: black */
 html.painted #w-f1 { --ct: #fff; --ink: #fff; --mut: #c4c8d0; --num: #fff; --line: #3a3d46; --edge: #ffffff2e; --muted: #c4c8d0; --text: #fff; background: #000; border-color: #000; color: #fff; }
@@ -115,7 +95,7 @@ html.painted .pt-names-in button[hidden] { display: none; }
 
 /* Rows on a tall portrait screen: everything fits, the calendar gets the rest. On a lower window the page scrolls. */
 @media (min-height: 2000px) {
-  html.painted.tall-mode body:not(.minimal) .dashboard.tall { height: 100dvh; grid-template-rows: 300px var(--top-h, 420px) 270px 362px 290px minmax(0, 1fr); align-content: stretch; }
+  html.painted.tall-mode body:not(.minimal) .dashboard.tall { height: 100dvh; padding-bottom: 112px; grid-template-rows: 300px var(--top-h, 420px) 296px 362px 300px minmax(0, 1fr); align-content: stretch; }
   html.painted.tall-mode .tall-rot, html.painted.tall-mode .tall-row { min-height: 0; }
   html.painted.tall-mode .tall-row { grid-template-rows: minmax(0, 1fr); }
   html.painted.tall-mode .tall-rot { grid-template-rows: minmax(0, 1fr); }
@@ -200,10 +180,6 @@ html.painted.tall-mode .mm-poster { width: 66px; }
 html.painted.tall-mode .mm-year { padding: 3px 10px; }
 html.painted.tall-mode .mm-others { gap: 2px; }
 
-/* Weather: temperature, sun, when to leave and the rain, under each other without gaps */
-html.painted .desk-weather > #w-weather > .w-body { display: flex; flex-direction: column; gap: 0; min-height: 0; }
-html.painted .desk-weather .wx-commute { margin-top: 2px; }
-html.painted .desk-weather > #w-weather { min-height: 0; overflow: hidden; }
 html.painted.tall-mode #w-ah > .w-body > .w-sub:last-child { display: none; }
 
 /* Posters in the rotating tile: low enough to be seen whole */
@@ -458,9 +434,6 @@ html.painted .desk .w-sub { font-size: .92rem; }
 html.painted .desk-mid > .pt-room { flex: 1 1 0; min-height: 120px; margin: 9px; }
 html.painted .desk .media-stack > .player { border-radius: 10px; }
 html.painted .desk .player-view .eyebrow { display: none; }
-html.painted .desk .desk-weather .wx-temp .w-big { font-size: 4rem; }
-html.painted .desk .desk-weather > #w-weather { overflow: visible; }
-html.painted .desk .desk-weather .wx-commute { max-width: 62%; font-size: .92rem; }
 html.painted .desk .film-poster ~ * .film-score, html.painted .desk .film-info .film-score { color: var(--num); }
 html.painted .desk .desk-tabs { padding: 12px 14px; }
 html.painted .desk .desk-tabs > .tile { padding: 6px 0 0; }
@@ -499,10 +472,9 @@ html.painted.desk-mode .pt-menu-n { justify-items: start; padding-left: 16px; }
 html.painted.desk-mode .dl-rows { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 html.painted.desk-mode .sh-grid { height: auto; grid-template-rows: none; }
 html.painted.desk-mode .sh-card:is(#sh-todo, #sh-status, #sh-money, #sh-activity) { grid-column: span 4; grid-row: auto; }
-html.painted.desk-mode #sh-items { grid-column: span 8; }
-html.painted.desk-mode #sh-money { order: 1; } html.painted.desk-mode #sh-items { order: 2; } html.painted.desk-mode #sh-activity { order: 3; }
-html.painted.desk-mode .sh-items { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-html.painted.desk-mode #sh-activity .sh-scroll { max-height: 640px; }
+html.painted.desk-mode .sh-card:is(#sh-activity, #sh-items) { grid-column: 1 / -1; }
+html.painted.desk-mode .sh-items { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+html.painted #sh-activity .sh-scroll { max-height: 440px; }
 @media (max-height: 820px) {
   html.painted.desk-mode body:not(.minimal) .topbar { height: 168px; }
   html.painted.desk-mode body:not(.minimal) :is(.pt-head, .tb-clock) { top: 10px; }
@@ -513,7 +485,6 @@ html.painted.desk-mode #sh-activity .sh-scroll { max-height: 640px; }
   html.painted.desk-mode body .pt-strip .tb-actions :is(.tb-focus, .tb-min) { height: 38px; }
   html.painted .desk #w-day.dx-list { height: 190px; }
   html.painted .desk .tile { padding: 8px 12px; }
-  html.painted .desk .desk-weather .wx-temp .w-big { font-size: 3rem; }
 }
 html.painted.desk-mode :is(.md-page > *, .md-checkin, .gm-page > *, .sh-grid, .feeds-grid) { max-width: 1836px; }
 html.painted.desk-mode { --pt-front: 222px; }
@@ -522,18 +493,16 @@ html.painted.desk-mode #feeds .feeds-grid > .pt-cover { grid-area: 1 / 1 / 3 / 2
 html.painted .desk .dx-list .dx-top { position: sticky; top: 0; z-index: 4; background: var(--lo); }
 html.painted .desk .dx-list .dx-ev b { flex: 1 1 auto; max-width: none; }
 html.painted .desk .dx-list .dx-ev > span:not(.dx-act) { flex: 0 10 auto; min-width: 2.9em; overflow: hidden; white-space: nowrap; text-overflow: clip; }
-html.painted .desk .desk-weather #w-weather .wx-temp .w-big { font-size: 4.2rem; }
 html.painted .desk .film-poster .film-score, html.painted .desk .img-box .film-score { color: #fff; }
 html.painted.desk-mode .pt-menu-b svg { height: 33px; max-width: 100%; }
 @media (max-height: 820px) {
   html.painted.desk-mode { --pt-front: 164px; }
   html.painted.desk-mode body:not(.minimal) .ag-layer { top: 178px !important; }
-  html.painted .desk .desk-weather #w-weather .wx-temp .w-big { font-size: 3rem; }
 }
 html.painted .desk-drawer > .tile { overflow: auto; }
 html.painted .desk .desk-tabs .desk-tabbar button { flex: 0 1 auto; white-space: nowrap; }
 @media (max-height: 820px) {
-  html.painted .desk .desk-weather .wx-commute, html.painted .desk #w-episodes { display: none; }
+  html.painted .desk #w-episodes { display: none; }
   html.painted .desk #w-day.dx-list { height: 172px; }
   html.painted .desk-mid > .pt-room { min-height: 90px; }
   html.painted .desk .pt-bub { font-size: 14px; }
@@ -631,12 +600,256 @@ html.painted.no-room .lyrics-open .pt-back { display: none !important; }
 html.painted.no-room .desk #w-day.dx-list { flex: 1 1 0; height: auto; }
 html.painted .desk #lyrics:not([hidden]) { background: #0b0b0d; border: 6px solid #16161c; outline: 6px solid #fff; border-radius: 0; padding: 0; }
 html.painted .desk #lyrics .ly-line { font-size: 2.1rem; }
-/* Weather with rain on the way: the leave time always stays readable */
-html.painted .desk-weather .wx-commute .w-row { display: block; }
-html.painted .desk-weather:has(.rn-chart) .wx-today { display: none; }
-html.painted .desk-weather:has(.rn-chart) .wx-commute { margin-top: 8px; padding: 0; }
-html.painted .desk-weather:has(.rn-chart) .rn-chart { flex: none !important; min-height: 0 !important; height: 24px !important; margin: 2px 0 0 !important; }
-html.painted .desk-weather:has(.rn-chart) #w-rain, html.painted .desk-weather:has(.rn-chart) #w-rain > .w-body { min-height: 0 !important; height: auto !important; flex: none; gap: 0; }
-html.painted .desk-weather:has(.rn-chart) #w-weather { padding-top: 12px !important; }
-html.painted .desk-weather:has(.rn-chart) > #w-rain { padding-bottom: 8px !important; }
 @media (max-height: 820px) { html.painted.no-room .pt-back { display: none !important; } }
+
+/* Player: the cover, blurred, behind the whole tile (like in the older looks), with white words */
+html.painted .media-stack > .player { --ink: #fff; --mut: #e2e4ea; --line: #ffffff45; --edge: #ffffff40; --ac: #fff; background: #1b1c22; border-color: #0009; color: #fff; }
+html.painted .media-stack > .player:is([data-pos="1"], [data-pos="2"]) { background: #1b1c22; border-color: #0009; }
+html.painted .media-stack > .player::before { display: block; filter: blur(38px) saturate(1.35) brightness(.72); }
+html.painted .media-stack > .player::after { display: block; background: linear-gradient(100deg, #0a0a0ca6, #0a0a0c66 60%, #0a0a0c40); }
+html.painted .media-stack > .player .cover { box-shadow: 0 3px 6px #0007, 0 14px 26px -8px #000b; }
+html.painted .media-stack > .player .btn:not(.small, .pill) { --btn1: #ffffff38; --btn2: #ffffff1c; --btnsh: #0006; --bd: #ffffff3d; color: #fff; }
+html.painted .media-stack > .player .btn.small { color: #fff; }
+html.painted .media-stack > .player .btn.small:is([aria-pressed="true"], [data-mode="context"], [data-mode="track"]) { color: #ffb21a; }
+
+/* Weather: a small weather app on a painted sky. data-sky comes from widgets/weather.js */
+html.painted .desk-weather { --ink: #fff; --mut: #f1f4fa; position: relative; display: grid !important; grid-template: minmax(0, 1fr) auto / minmax(0, 1fr); overflow: hidden; padding: 0; color: #fff; border-color: #0007; background: #1c4f9c url("art/clouds-wide.webp") 40% 30% / 150% auto; isolation: isolate; text-shadow: 0 1px 3px #0009; }
+html.painted .desk-weather::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(#06286b66, #06286b8c 55%, #06286bc0); }
+html.painted .desk-weather[data-sky^="grey"]::before { background: linear-gradient(#3b4a60a8, #2c3a50d0); }
+html.painted .desk-weather:is([data-sky^="rain"], [data-sky^="snow"])::before { background: repeating-linear-gradient(104deg, #fff0 0 13px, #ffffff24 13px 14px, #fff0 14px 31px), linear-gradient(#2b3a50bf, #1b273ae0); }
+html.painted .desk-weather[data-sky^="snow"]::before { background: radial-gradient(circle, #fffc 1.5px, #fff0 2px) 0 0 / 34px 30px, linear-gradient(#4a5a70b0, #2c3a50d0); }
+html.painted .desk-weather[data-sky$="night"] { background: #0c1238 url("art/night-wide.webp") 45% 0 / 190% auto; }
+html.painted .desk-weather[data-sky$="night"]::before { background: linear-gradient(#0a0f3a40, #0a0f30a0 45%, #080c26e0); }
+html.painted .desk-weather:is([data-sky="rain-night"], [data-sky="snow-night"])::before { background: repeating-linear-gradient(104deg, #fff0 0 13px, #ffffff1f 13px 14px, #fff0 14px 31px), linear-gradient(#141c3c80, #0a1028d8 50%, #080c20ee); }
+html.painted .desk-weather[data-sky="grey-night"]::before { background: linear-gradient(#1a2344a0, #0d1430d8 50%, #080c20ee); }
+html.painted .desk-weather > .tile { color: #fff; padding: 14px 18px 0 !important; min-height: 0; }
+html.painted .desk-weather :is(.eyebrow, .w-mid, .w-big, .w-sub, .w-label, b, .muted) { color: #fff !important; }
+html.painted .desk-weather > #w-weather { overflow: hidden; }
+html.painted .desk-weather > #w-weather > .eyebrow { margin: 0 0 4px; }
+html.painted .desk-weather > #w-weather > .w-body { display: flex; flex-direction: column; gap: 0; min-height: 0; flex: 1; }
+html.painted .desk-weather .wx-top { display: flex; align-items: center; gap: 14px; }
+html.painted .desk-weather .wx-icon { order: 2; width: 92px; height: 92px; margin: -14px 0 -8px auto; flex: none; }
+html.painted .desk-weather .wx-temp { display: grid; grid-template: "t m" auto "t s" auto "t l" auto / auto minmax(0, 1fr); gap: 0 16px; align-items: center; min-width: 0; }
+html.painted .desk-weather .wx-temp .w-big { grid-area: t; font-size: 5.2rem; line-height: .84; }
+html.painted .desk-weather .wx-temp .w-mid { grid-area: m; font-size: 1.3rem; font-weight: 700; line-height: 1.2; }
+html.painted .desk-weather .wx-temp .w-sub { grid-area: s; font-size: .92rem; line-height: 1.3; }
+html.painted .desk-weather .wx-hilo { grid-area: l; font-size: .92rem; line-height: 1.3; }
+html.painted .desk-weather .wx-today { display: none; }
+html.painted .wx-next { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); margin: 8px 0 0; padding: 6px 4px 5px; border-radius: 9px; background: #0000003d; box-shadow: inset 0 1px #ffffff2e, inset 0 0 0 1px #ffffff1f; }
+html.painted .wx-hr { display: grid; justify-items: center; line-height: 1.2; font-size: .85rem; }
+html.painted .wx-hic { height: 46px; width: 46px; margin: -7px 0 -6px; }
+html.painted .wx-hic img { width: 100%; height: 100%; display: block; }
+html.painted .wx-hr b { font-size: 1.05rem; }
+html.painted .wx-hp { font-size: .78rem; color: #a9d8ff; min-height: 1.2em; }
+html.painted .desk-weather .wx-commute { margin: 8px 0 0; padding: 0; border: 0; max-width: none; font-size: .98rem; line-height: 1.3; }
+html.painted .desk-weather .wx-commute .w-row { display: block; }
+html.painted .desk-weather .wx-commute .w-pill { margin-left: .5em; padding: 0; border: 0; background: none; color: #fff; font-size: .98rem; }
+html.painted .desk-weather > #w-rain { padding: 1px 18px 12px !important; }
+html.painted .desk-weather > #w-rain > .w-body { display: block; min-height: 0; }
+html.painted .desk-weather > #w-rain :is(.rn-chart, .rn-axis, .rn-foot, .rn-flat), html.painted .desk-weather > #w-rain > .eyebrow { display: none; }
+html.painted .desk-weather .rn-text { font-size: .98rem !important; font-weight: 700; line-height: 1.3; }
+html.painted .desk .desk-weather > .tile { padding-inline: 14px !important; }
+html.painted .desk .desk-weather .wx-temp .w-big { font-size: 4rem; }
+html.painted .desk .desk-weather .wx-temp .w-mid { font-size: 1.1rem; }
+html.painted .desk .desk-weather .wx-icon { width: 64px; height: 64px; }
+html.painted .desk .desk-weather .wx-temp :is(.w-sub), html.painted .desk .wx-hilo { font-size: .8rem; }
+html.painted .desk .wx-next { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+html.painted .desk .wx-hr:nth-child(n + 7) { display: none; }
+html.painted .desk .desk-weather :is(.wx-commute, .w-pill, .rn-text) { font-size: .85rem !important; }
+@media (max-height: 900px) {
+  html.painted .desk .desk-weather :is(.wx-next, .wx-icon, .wx-temp .w-sub) { display: none; }
+  html.painted .desk .desk-weather .wx-temp .w-big { font-size: 3rem; }
+  html.painted .desk .desk-weather .wx-temp { grid-template: "t m" auto "t l" auto / auto minmax(0, 1fr); gap: 0 12px; }
+}
+@media (max-height: 760px) { html.painted .desk .desk-weather .wx-commute { display: none; } }
+
+/* AH: blocks you could pick up, and the pay on a price tag */
+html.painted #w-ah { --edge: #ffffffb0; position: relative; overflow: hidden; background: radial-gradient(120% 90% at 18% -10%, #a5ebff, #fff0 60%), linear-gradient(#25c0f3, #00ade6 45%, #0080ad); border-color: #006a90; box-shadow: inset 0 2px var(--edge), inset 0 -5px #00628a, 0 3px 4px #0005, 0 16px 24px -12px var(--sh); }
+html.painted #w-ah .w-big { text-shadow: 0 2px #8fe0fb, 0 5px 7px #00384f55; }
+html.painted.tall-mode #w-ah .ah-pay, html.painted .desk #w-ah .ah-pay { position: relative; padding: 9px 14px 8px 24px; border: 0; border-radius: 5px; background: linear-gradient(#fff, #dfeff6); box-shadow: inset 0 1px #fff, 0 3px 0 #9fc4d4, 0 8px 12px -3px #00273a99; text-align: right; transform: rotate(-1.5deg); clip-path: none; }
+html.painted #w-ah .ah-pay::before { content: ""; position: absolute; left: 8px; top: 50%; width: 9px; height: 9px; margin-top: -5px; border-radius: 50%; background: #0093c6; box-shadow: inset 0 2px 2px #0007; }
+html.painted #w-ah .ah-pay b { color: #0079a6; }
+html.painted #w-ah .ah-bars { gap: 22px; padding-right: 12px; border-bottom: 3px solid #005f85; }
+html.painted #w-ah .ah-days { gap: 22px; padding-right: 12px; margin-top: 5px; }
+html.painted #w-ah .ah-bar { gap: 11px; }
+html.painted #w-ah .ah-bar .v { font-weight: 700; }
+html.painted #w-ah .ah-bar .stack { position: relative; overflow: visible; border-radius: 0; background: #006c94; min-height: 4px; }
+html.painted #w-ah .ah-bar .stack::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 8px; background: #3aa6cc; transform: skewX(-45deg); transform-origin: 0 100%; }
+html.painted #w-ah .ah-bar .stack::after { content: ""; position: absolute; left: 100%; top: 0; bottom: 0; width: 8px; background: #004a68; transform: skewY(-45deg); transform-origin: 0 0; }
+html.painted #w-ah .ah-bar .p { background: linear-gradient(#0b7ba6, #005d82); box-shadow: inset 1px 1px #5cc4e8; }
+html.painted #w-ah .ah-bar .w { background: linear-gradient(#fff, #cfe6ef); box-shadow: inset 1px 1px #fff; }
+html.painted #w-ah .ah-bar .stack:has(> .w:last-child)::before { background: #f4fcff; }
+html.painted #w-ah .ah-bar .stack:has(> .w:last-child)::after { background: #8db6c7; }
+html.painted #w-ah .ah-bar .stack:empty { background: #008fbe; min-height: 4px; }
+html.painted #w-ah .ah-bar .stack:empty::before { background: #4cc6ec; height: 5px; }
+html.painted #w-ah .ah-bar .stack:empty::after { background: #00739a; width: 5px; }
+html.painted .desk #w-ah :is(.ah-bars, .ah-days) { gap: 15px; }
+
+/* Rotating tile: small buttons at the bottom, in the middle */
+html.painted .tall .tall-rot > .tile { padding: 14px 18px 48px; overflow: hidden !important; }
+html.painted .tall-rot > .pt-names { left: 0; right: 0; top: auto; bottom: 10px; transform: none; justify-content: center; padding: 0; }
+html.painted .pt-names-in { justify-content: center; gap: 5px; }
+html.painted .pt-names-in button { min-height: 27px; padding: 0 10px; font-size: .8rem; border-radius: 6px; box-shadow: inset 0 1px var(--edge), 0 2px 0 var(--btnsh); }
+html.painted .pt-names-in button[aria-current="true"] { box-shadow: inset 0 1px #fff6, 0 2px 0 var(--a2); }
+/* Spotify month: five songs and five artists, all in view */
+html.painted.tall-mode .tall #w-sptop .sp-head { display: none; }
+html.painted.tall-mode .tall #w-sptop .sp-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 30px; align-items: center; }
+html.painted.tall-mode .tall #w-sptop .sp-list { gap: 2px; }
+html.painted.tall-mode .tall #w-sptop .sp-col:first-child .sp-item { padding-block: 3px; }
+html.painted.tall-mode .tall #w-sptop .sp-col:first-child .sp-img { width: 38px; height: 38px; }
+html.painted.tall-mode .tall #w-sptop .sp-txt { line-height: 1.2; }
+html.painted.tall-mode .tall #w-sptop .sp-col:last-child .sp-img { width: 100%; max-width: 132px; height: auto; }
+/* Friends and last watched: the stars are under the poster */
+html.painted.tall-mode .tall :is(#w-letterboxd, #w-friends) .lb-row { --lb-w: 100px; gap: 14px; height: 178px; margin-top: 6px; flex: none; }
+html.painted.tall-mode .tall :is(#w-letterboxd, #w-friends) .lb-stars { font-size: 1rem; line-height: 1.25; }
+html.painted.tall-mode .tall :is(#w-letterboxd, #w-friends) .lb-date { display: none; }
+/* Episodes left: up to six series get a wide card each, so the row is always full */
+html.painted.tall-mode .tall .ep-covers { flex-wrap: nowrap; gap: 14px; padding: 8px 0 0; }
+html.painted.tall-mode .tall .ep-covers:not(:has(.ep-cover:nth-child(7))) .ep-cover { flex: 1 1 0; min-width: 0; width: auto; display: grid; grid-template: auto minmax(0, 1fr) / auto minmax(0, 1fr); gap: 4px 12px; padding: 10px; border: 1px solid var(--bd); border-radius: 9px; background: linear-gradient(var(--btn1), var(--btn2)); box-shadow: inset 0 1px var(--edge), 0 3px 0 var(--btnsh); }
+html.painted.tall-mode .tall .ep-covers:not(:has(.ep-cover:nth-child(7))) .img-box { grid-row: 1 / 3; width: 94px; height: 141px; border-radius: 6px; }
+html.painted.tall-mode .tall .ep-covers:not(:has(.ep-cover:nth-child(7))) .ep-badge { position: static; justify-self: start; padding: 0; background: none; box-shadow: none; color: var(--num); font: 900 2.6rem/1 var(--numbers); font-stretch: 62.5%; }
+html.painted.tall-mode .tall .ep-covers:not(:has(.ep-cover:nth-child(7))) .ep-name { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; align-self: start; height: auto; max-height: none; margin: 0; white-space: normal; position: static; opacity: 1; text-align: left; color: var(--ink); background: none; font-size: .95rem; font-weight: 700; line-height: 1.25; }
+
+/* Calendar: every day its own sheet, with calm lines and blocks that lie on top */
+html.painted #w-day { --sheet: color-mix(in srgb, var(--ink) 5%, var(--hi)); }
+html.painted[data-unit="red"] #w-day { --sheet: #0f1014; }
+html.painted #w-day .dx-top { background: none; }
+html.painted #w-day :is(.dx-row:not(.dx-bodyrow), .dx-cols) { gap: 12px; }
+html.painted .ag-layer #w-day :is(.dx-row:not(.dx-bodyrow), .dx-cols) { gap: 7px; }
+html.painted #w-day:not(.dx-list) .dx-gutter-pad { margin-right: -12px; }
+html.painted .ag-layer #w-day .dx-gutter-pad { margin-right: -7px; }
+html.painted #w-day:not(.dx-list) .dx-bodyrow { padding: 0; }
+html.painted #w-day:not(.dx-list) :is(.dx-headcell, .dx-chipcell, .dx-col) { border: 0; background-color: var(--sheet); }
+html.painted #w-day:not(.dx-list) .dx-headcell { height: 40px; justify-content: flex-start; align-items: center; gap: 8px; padding: 0 12px; border-radius: 9px 9px 0 0; background: linear-gradient(var(--btn1), var(--btn2)) !important; box-shadow: inset 0 1px var(--edge), inset 0 -1px var(--bd); font-size: 1rem; }
+html.painted #w-day.dx-three:not(.dx-list) .dx-headcell { height: 48px; font: 700 1.6rem/1 "Title Card", "Century Schoolbook", Georgia, serif; letter-spacing: -.01em; }
+html.painted #w-day:not(.dx-list) .dx-headcell.today { background: var(--main) !important; color: var(--at); box-shadow: inset 0 1px #fff6, inset 0 -1px var(--a2); }
+html.painted #w-day:not(.dx-list) .dx-headcell .dx-pill { background: none; padding: 0; color: inherit; }
+html.painted .dx-date { margin-left: auto; font: 400 .95rem/1 var(--words); letter-spacing: 0; opacity: .85; }
+html.painted #w-day:not(.dx-list) .dx-chipcell { gap: 4px; padding: 7px 8px; border-bottom: 1px solid var(--line); }
+html.painted #w-day:not(.dx-list) .dx-col { border-radius: 0 0 9px 9px; background-image: linear-gradient(color-mix(in srgb, var(--ink) 11%, transparent) 1px, transparent 1px); }
+html.painted #w-day .dx-cols { border-radius: 0 0 9px 9px; }
+html.painted #w-day :is(.dx-tk, .dx-chip) { height: 24px; border: 0; border-radius: 5px; background: color-mix(in srgb, var(--ink) 8%, transparent); box-shadow: none; font-size: .9rem; padding: 0 8px; }
+html.painted #w-day .dx-tk input { appearance: none; width: 15px; height: 15px; border-radius: 50%; border: 2px solid var(--mut); background: none; }
+html.painted #w-day .dx-tk input:checked { background: var(--a); border-color: var(--a); }
+html.painted #w-day .dx-tk.late input { border-color: var(--red); }
+html.painted #w-day .dx-tk.late { background: color-mix(in srgb, var(--red) 13%, transparent); }
+html.painted #w-day .dx-tk.ghost { background: none; opacity: .65; }
+html.painted #w-day .dx-more { background: none; color: var(--mut); text-align: left; text-decoration: underline; text-underline-offset: 3px; }
+html.painted .dx-past { position: absolute; left: 0; right: 0; top: 0; background: color-mix(in srgb, var(--ink) 5%, transparent); pointer-events: none; }
+html.painted .dx-list .dx-past { display: none; }
+html.painted #w-day:not(.dx-list) .dx-ev:not(.dx-sug, .dx-study, .dx-task, .dx-ghostev) { border-radius: 8px; padding: 7px 11px; box-shadow: inset 0 1px #ffffff80, inset 0 0 0 1px #00000026, 0 3px 0 color-mix(in srgb, var(--ebg, #6b7180) 62%, #000), 0 8px 12px -4px #0009; }
+html.painted .ag-layer #w-day .dx-act i { display: none; }
+html.painted #w-day:not(.dx-list) .dx-head .dx-whole { min-height: 30px; height: 30px; font-size: .85rem; }
+html.painted .dx-three:not(.dx-list) .dx-head { top: 9px; }
+html.painted .dx-three:not(.dx-list) > .eyebrow { margin-bottom: 14px; }
+html.painted .dx-ev.dx-ah { --ebg: #00ade6; background: radial-gradient(130% 80% at 0 0, #9be8ff, #fff0 60%), linear-gradient(#2cc3f4, #00a3da) !important; }
+html.painted .dx-ev:is(.dx-school, .dx-gym, .dx-exam, .dx-studied) { --ebg: var(--a); }
+html.painted #w-day:not(.dx-list) .dx-ev.dx-short { padding-block: 0; border-radius: 6px; }
+html.painted #w-day:not(.dx-list) .dx-ev:is(.dx-sug, .dx-study) { border: 1.5px dashed color-mix(in srgb, var(--mut) 60%, transparent) !important; border-radius: 8px; color: var(--mut) !important; }
+html.painted #w-day:not(.dx-list) .dx-sug b { font-weight: 400; }
+html.painted .dx-act button { height: 24px; min-width: 44px; padding: 0 9px; font-size: .85rem; box-shadow: inset 0 1px var(--edge), 0 2px 0 var(--btnsh); }
+html.painted .dx-three .dx-free { top: 44%; font-size: 1rem; }
+
+/* Planner */
+html.painted.tall-mode body:not(.minimal) .ag-layer { grid-template-rows: auto minmax(0, 1fr) minmax(0, 590px); }
+html.painted.tall-mode .ag-layer #w-todo .td-list, html.painted .ag-layer #w-todo .td-list { column-count: 1; display: grid; gap: 0; align-content: start; }
+html.painted .ag-layer .td-item { min-height: 46px; padding: 6px 2px; gap: 11px; }
+html.painted .ag-layer .td-text { overflow-wrap: break-word; line-height: 1.25; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+html.painted.tall-mode .ag-layer #w-rhythm > .w-body { display: flex; flex-direction: column; flex: 1; }
+html.painted.tall-mode .ag-layer .rh-habit { flex: 1 1 auto; max-height: 84px; }
+html.painted .ag-layer .wr-grid { grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 14px 26px; }
+html.painted .ag-layer .wr-grid > * + * { border: 0; padding: 0; }
+html.painted .ag-layer .wr-stats { grid-column: 1 / -1; display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; margin-top: -4px; }
+html.painted .ag-layer .wr-stats .wr-h { display: none; }
+html.painted .ag-layer .wr-big { font: 900 2.6rem/1 var(--numbers); font-stretch: 62.5%; color: var(--num); }
+html.painted .ag-layer .wr-stats .wr-bigsub { margin: 0 16px 0 0; }
+html.painted .ag-layer .wr-stat { gap: 8px; margin-right: 16px; }
+html.painted .wr-h { margin-bottom: 2px; }
+html.painted .ag-layer .wr-left { gap: 0; }
+html.painted .ag-layer .wr-lrow { min-height: 42px; padding: 0; border: 0; border-top: 1px solid var(--line); border-radius: 0; font-size: 1rem; }
+html.painted .wr-btn { height: 28px; padding: 0 11px; border: 1px solid var(--bd); border-radius: 6px; background: linear-gradient(var(--btn1), var(--btn2)); color: var(--ink); box-shadow: inset 0 1px var(--edge), 0 2px 0 var(--btnsh); font-size: .84rem; font-weight: 700; }
+html.painted .wr-btn.go { background: linear-gradient(var(--btn1), var(--btn2)); border-color: var(--bd); color: var(--ink); }
+html.painted .wr-btn.top { color: var(--ac); }
+html.painted .ag-layer .wr-slot { min-height: 46px; border: 0; background: var(--well); box-shadow: inset 0 2px 4px #0004, inset 0 0 0 1px var(--bd); }
+html.painted .ag-layer .wr-n { font: 700 1.5rem/1 "Title Card", Georgia, serif; }
+html.painted .ag-layer #w-wrap.tile > .w-body > .wr-picks { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 12px; }
+html.painted .ag-layer #w-wrap > .w-body > .wr-picks > :is(.wr-h, .wr-cands, p) { grid-column: 1 / -1; }
+/* Tasks on Today: the date under the task, so a long task stays readable */
+html.painted.tall-mode .tall-auto #w-todo .td-item:not(.td-canvas) { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 0 10px; align-items: center; }
+html.painted.tall-mode .tall-auto #w-todo .td-item:not(.td-canvas) > * { grid-row: 1 / 3; }
+html.painted.tall-mode .tall-auto #w-todo .td-item:not(.td-canvas) > .td-text { grid-row: 1; grid-column: 2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html.painted.tall-mode .tall-auto #w-todo .td-item:not(.td-canvas) > .td-due { grid-row: 2; grid-column: 2; justify-self: start; text-align: left; padding: 0; }
+
+/* Wide screen */
+html.painted .desk .media-stack > .player .btn.small { background: none; border-color: transparent; box-shadow: none; }
+html.painted .desk #w-ah .ah-net { display: none; }
+html.painted .desk #w-ah .ah-pay { margin-top: 6px; padding: 6px 10px 5px 21px; }
+@media (max-width: 1500px) {
+  html.painted .desk .dx-list .dx-date, html.painted .desk #w-ah .ah-pay .w-sub, html.painted .desk #w-ah .ah-wk-pay { display: none; }
+}
+html.painted .ag-layer :is(.wr-left, .wr-right, .wr-picks) { min-width: 0; grid-template-columns: minmax(0, 1fr); }
+html.painted.desk-mode .ag-layer .wr-left { max-height: 176px; overflow: hidden auto; }
+html.painted.desk-mode .ag-layer .wr-grid { gap: 6px 26px; }
+html.painted.desk-mode .ag-layer .wr-stats { position: absolute; right: 18px; top: 8px; margin: 0; }
+html.painted.desk-mode .ag-layer .wr-stats :is(.wr-big) { font-size: 1.6rem; }
+html.painted.desk-mode .ag-layer #w-wrap { position: relative; }
+html.painted.desk-mode .ag-layer .wr-slot { min-height: 36px; }
+html.painted.desk-mode .ag-layer .wr-lrow { min-height: 38px; }
+@media (max-height: 820px) {
+  html.painted.desk-mode .ag-layer .wr-left { max-height: 138px; }
+  html.painted.desk-mode .ag-layer .wr-slot { min-height: 28px; }
+  html.painted.desk-mode .ag-layer .wr-right { gap: 6px; }
+  html.painted.desk-mode .ag-layer .wr-done { min-height: 32px; height: 32px; }
+}
+@media (max-width: 1500px) { html.painted.desk-mode .ag-layer { grid-template-columns: minmax(0, 1fr) 380px; } html.painted.desk-mode .ag-layer .wr-slot { font-size: .88rem; } }
+
+/* Phone: the wrap-up fits, with the buttons under each task */
+html.painted.phone-mode .wr-grid { grid-template-columns: minmax(0, 1fr); }
+html.painted.phone-mode .wr-lrow { flex-wrap: wrap; gap: 4px 8px; padding: 8px 0 10px; border: 0; border-top: 1px solid var(--line); border-radius: 0; font-size: 1rem; }
+html.painted.phone-mode .wr-lrow .wr-t { flex: 1 0 100%; }
+html.painted.phone-mode .wr-acts { gap: 7px; }
+html.painted.phone-mode .wr-btn { height: 36px; padding: 0 13px; }
+html.painted #w-day:not(.dx-list) .dx-ev.dx-mid:not(.dx-sug, .dx-study) { padding-block: 2px; line-height: 1.15; justify-content: center; }
+html.painted .dx-three:not(.dx-list) .dx-ev.dx-mid:not(.dx-sug, .dx-study) { justify-content: flex-start; }
+
+/* ---------- Pages switch in one go: no fade through the bare painting (since 1.26.0) ---------- */
+html.painted :is(.feeds-page, .md-page, .gm-page, .ag-layer) { animation: none; }
+html.painted.tall-mode .tall-rot > .tile { transition: none; }
+
+/* Film tile: the film that's in the cinema now stands in the same row as the two buttons */
+html.painted .film-actions:has(> .cine) { grid-template-columns: auto auto minmax(0, 1fr); align-items: stretch; }
+html.painted .film-actions > .cine, html.painted .desk #w-stars .film-actions > .cine { width: auto; margin: 0; padding: 0; border: 0; gap: 3px; justify-content: flex-end; min-width: 0; }
+html.painted .film-actions > .cine .cine-row { flex: 1; align-content: center; min-width: 0; border-radius: 7px; border: 1px solid var(--bd); background: var(--well); }
+html.painted .film-actions > .cine .cine-head { text-transform: none; letter-spacing: 0; font-size: .85rem; color: var(--mut); }
+html.painted .desk #w-stars .w-body:has(.film-actions > .cine) { display: grid; grid-template: minmax(0, 1fr) auto / auto minmax(0, 1fr); gap: 8px 14px; }
+html.painted .desk #w-stars .w-body:has(.film-actions > .cine) > .film { display: contents; }
+html.painted .desk #w-stars .w-body:has(.film-actions > .cine) .film-poster { grid-row: 1 / 3; height: 100%; min-height: 0; }
+html.painted .desk #w-stars .w-body:has(.film-actions > .cine) > .film-actions { grid-column: 2; width: auto; grid-template-columns: auto auto minmax(0, 1fr); gap: 8px; align-content: end; align-items: end; }
+html.painted .desk #w-stars .film-actions:has(> .cine) > .w-btn { height: 46px; padding: 4px 12px; white-space: nowrap; }
+html.painted .desk #w-stars .film-actions > .cine .cine-row { height: 46px; box-sizing: border-box; padding: 2px 10px; }
+html.painted .film-actions > .cine .cine-head { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html.painted #w-day.dx-three .dx-date { white-space: nowrap; overflow: hidden; }
+html.painted .desk #w-day.dx-three:not(.dx-list) .dx-headcell { height: 40px; font-size: 1.35rem; }
+html.painted .desk #w-day.dx-three:not(.dx-list) .dx-headcell .dx-date { font-size: .85rem; }
+@media (max-width: 1500px) {
+  html.painted .desk #w-stars .w-body:has(.film-actions > .cine) > .film-actions { grid-template-columns: 1fr 1fr; gap: 5px; }
+  html.painted .desk #w-stars .film-actions:has(> .cine) > .w-btn { height: 32px; padding: 2px 6px; }
+  html.painted .desk #w-stars .film-actions > .cine { grid-column: 1 / -1; }
+  html.painted .desk #w-stars .film-actions > .cine .cine-row { height: 28px; grid-template-areas: 't s'; }
+  html.painted .desk #w-stars .film-actions > .cine :is(.cine-head, .w-sub), html.painted .desk #w-stars .w-body:has(.film-actions > .cine) .film-info > .w-sub:last-child { display: none; }
+}
+/* Portrait: one low row under the three posters, above the buttons of the block */
+html.painted.tall-mode .tall .film3-item .film-poster { width: 118px; }
+html.painted.tall-mode .tall .film3-actions { margin-top: 8px; gap: 14px; }
+html.painted.tall-mode .tall .film3-actions:has(> .cine) { grid-template-columns: auto minmax(0, 1fr); justify-content: stretch; }
+html.painted.tall-mode .tall .film3-actions > .w-btn { height: 44px; padding: 4px 16px; white-space: nowrap; }
+html.painted.tall-mode .tall .film3-actions > .cine { flex-direction: row; align-items: center; gap: 10px; }
+html.painted.tall-mode .tall .film3-actions > .cine .cine-head { flex: none; }
+html.painted.tall-mode .tall .film3-actions > .cine .cine-row { flex: 0 1 340px; height: 44px; box-sizing: border-box; padding: 2px 12px; }
+
+/* Weather pop-up: the same painted sky as the tile */
+html.painted .panel-dialog.wx-dialog[data-sky] { background: linear-gradient(#06286b80, #06286bb8), #1c4f9c url("art/clouds-wide.webp") 40% 0 / cover; text-shadow: 0 1px 3px #0009; }
+html.painted .panel-dialog.wx-dialog:is([data-sky^="grey"], [data-sky^="rain"], [data-sky^="snow"]) { background: linear-gradient(#3b4a60a8, #1f2b40d8), #2c3a50 url("art/clouds-wide.webp") 40% 0 / cover; }
+html.painted .panel-dialog.wx-dialog[data-sky$="night"] { background: linear-gradient(#0d143070, #080c20c8), #0c1238 url("art/night-wide.webp") 45% 0 / cover; }
+html.painted .wx-dialog[data-sky] .wxp-card { background: #060b2494; border: 1px solid #ffffff26; border-radius: 9px; backdrop-filter: none; -webkit-backdrop-filter: none; }
+html.painted.tall-mode .tall .film3-actions > .cine { justify-content: flex-start; }

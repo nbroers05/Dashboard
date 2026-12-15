@@ -905,7 +905,7 @@ window.DASH_THEMES = (() => {
     el.append(grid);
     if (f) el.append(h('p', 'th-set-note', `Fixed by the link right now (${byId[f.id].name}); remove ?theme / ?${f.id} from the address to use this.`));
 
-    if (DASH_LOOK.on) el.append(h('p', 'th-set-note', 'In Painted a theme shows inside the pictures: the room, the window and the walker. Tiles and background stay calm.'));
+    if (DASH_LOOK.on) el.append(h('p', 'th-set-note', 'In Painted a theme only shows on the walker. Tiles and background stay calm.'));
     else {   // Painted has no effects on the tiles or the background, so no switches for them either
     head('Effects');
     const row = (label, sub, checked, onChange, disabled) => {

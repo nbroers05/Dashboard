@@ -750,8 +750,8 @@ DASH.widget('w-day', (card, body, guard) => {
       b.style.height = `${height}px`;
       // Short blocks: one line for the name (and the time only if it fits), never text cut in half (1.18.0)
       if (it.kind !== 'sug' && it.kind !== 'study') b.classList.add(...(height < 36 ? ['dx-short'] : height < 58 ? ['dx-mid'] : []));
-      b.style.left = `calc(${(it.col / it.n) * 100}% + 1px)`;
-      b.style.width = `calc(${100 / it.n}% - 3px)`;
+      b.style.left = `calc(${(it.col / it.n) * 100}% + ${PT ? 4 : 1}px)`;
+      b.style.width = `calc(${100 / it.n}% - ${PT ? 8 : 3}px)`;
       if (it.kind === 'sug') {
         const g = it.g;
         b.append(h('b', null, `Gym? ${fmtTime(g.start)}`));
@@ -808,6 +808,8 @@ DASH.widget('w-day', (card, body, guard) => {
       t.title = `Up ${hhmm(up)} (early shift)`;
       col.append(t);
     }
+    // Painted: what is over gets a shade
+    if (PT && (isToday || day < startOfDay(now))) { const p = h('div', 'dx-past'); p.style.height = `${isToday ? Math.max(0, Math.min(H, y(now))) : H}px`; col.append(p); }
     if (isToday) {   // after Bed or before Up the line sticks to the edge, with the time in a small label
       const n = h('div', 'dx-now');
       n.style.top = `${Math.max(0, Math.min(H - 3, y(now)))}px`;
@@ -848,13 +850,14 @@ DASH.widget('w-day', (card, body, guard) => {
   }
 
   const fills = () => !!card.closest('.ag-layer, .desk') || shown() === 'three';
-  let lastH = 0;
+  let lastH = 0, allChips = false;
   function render() {
     cleanup();
     const view = shown(), three = view === 'three';
     setWindowTitle();
     card.classList.toggle('dx-three', three);
-    card.classList.toggle('dx-list', three && !!card.closest('.desk'));   // wide screen: the same blocks as a list per day (painted/pages.css)
+    // Wide screen: the same day sheets; only a tile too low for the hours shows the blocks as a list per day (painted/pages.css)
+    card.classList.toggle('dx-list', three && !!card.closest('.desk') && card.clientHeight > 0 && card.clientHeight < 380);
     seg.hidden = PT && !card.closest('.phone');
     whole.hidden = !three;
     addEx.hidden = three;
@@ -888,17 +891,18 @@ DASH.widget('w-day', (card, body, guard) => {
       const gh = ghostsOn(d).filter((t) => !t.time);
       return { ad, tk, gh };
     });
-    // Painted, portrait: the tile doesn't scroll, so at most 4 rows here; the rest is in Planner
-    if (three && !card.classList.contains('dx-list')) {
+    // Painted: at most 4 rows here (wide screen: 3), so the appointments stay in view; the rest is in Planner
+    const capWeek = PT && view === 'week' && !card.closest('.phone');   // Planner: 4 too, with a button that shows them all
+    if (three || (capWeek && !allChips)) {
       for (const x of chips) {
-        const all = [...x.ad.map((e) => ['ad', e]), ...x.tk.map((t) => ['tk', t]), ...x.gh.map((t) => ['gh', t])], c = DASH_LOOK_CORE.capped(all, 4);
+        const all = [...x.ad.map((e) => ['ad', e]), ...x.tk.map((t) => ['tk', t]), ...x.gh.map((t) => ['gh', t])], c = DASH_LOOK_CORE.capped(all, card.classList.contains('dx-list') ? 3 : 4);
         for (const k of ['ad', 'tk', 'gh']) x[k] = c.show.filter((y) => y[0] === k).map((y) => y[1]);
         x.more = c.more;
       }
-    }
-    const rows = Math.max(0, ...chips.map((x) => (view !== 'day' ? x.ad.length + x.tk.length + x.gh.length + (x.more ? 1 : 0) : Math.ceil((x.ad.length + x.tk.length + x.gh.length) / 4))));
-    const overhead = (three ? 36 : compact ? 28 : 0) + (rows ? rows * 24 + 6 : 0) + 24 + nh;
-    const base = three ? 12 : compact ? 30 : 42;
+    } else if (capWeek) for (const x of chips) x.less = x.ad.length + x.tk.length + x.gh.length > 4;
+    const rows = Math.max(0, ...chips.map((x) => (view !== 'day' ? x.ad.length + x.tk.length + x.gh.length + (x.more || x.less ? 1 : 0) : Math.ceil((x.ad.length + x.tk.length + x.gh.length) / 4))));
+    const overhead = (three ? 48 : PT && compact ? 40 : compact ? 28 : 0) + (rows ? rows * (PT ? 28 : 24) + (PT ? 14 : 6) : 0) + 24 + nh;
+    const base = three ? 12 : compact ? (PT ? 22 : 30) : 42;
     const hours = (hi - lo2) / 60;
     const px = DASH_LOOK_CORE.hourHeight({ room: fills() && scroll.clientHeight, over: overhead, hours, base });
     const ctx = { px, lo, lo2, hi, now, compact, nh, three };
@@ -936,20 +940,21 @@ DASH.widget('w-day', (card, body, guard) => {
       const isToday = d === today, tint = chips[i].ad[0] && (chips[i].ad[0].color || '#8a8aa0');
       const cell = (el, cls) => { el.dataset.day = d; el.classList.add(...cls.split(' ')); if (tint) el.style.setProperty('--dxt', tint); if (isToday) el.classList.add('today'); return el; };
       if (compact) {
-        const lab = three ? (i < 2 ? ['Today', 'Tomorrow'][i] : `${new Date(d).toLocaleDateString('en-GB', { weekday: 'long' })} ${new Date(d).getDate()}`)
+        const lab = three ? (i < 2 ? ['Today', 'Tomorrow'][i] : new Date(d).toLocaleDateString('en-GB', { weekday: 'long' }))
           : new Date(d).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric' });
         const hd = cell(h('div'), 'dx-headcell');
         hd.append(isToday ? h('span', 'dx-pill', PT ? lab : `${lab} today`) : h('span', null, lab));
+        if (three) hd.append(h('small', 'dx-date', new Date(d).toLocaleDateString('en-GB', i < 2 ? { weekday: 'short', day: 'numeric', month: 'short' } : { day: 'numeric', month: 'short' })));
         headRow.append(hd);
       }
       const cc = cell(h('div'), 'dx-chipcell');
       for (const e of chips[i].ad) cc.append(chipFor(e));
       for (const t of chips[i].tk) cc.append(taskBox(t, t.due < iso(d) ? ' late' : ''));
       for (const t of chips[i].gh) cc.append(taskBox(t, '', true));
-      if (chips[i].more) {
-        const b = h('button', 'dx-chip dx-more', `${chips[i].more} more`);
+      if (chips[i].more || chips[i].less) {
+        const b = h('button', 'dx-chip dx-more', chips[i].less ? 'Show less' : `${chips[i].more} more`);
         b.type = 'button';
-        b.onclick = () => window.DASH_RAIL && DASH_RAIL.agenda();
+        b.onclick = () => { if (three) return window.DASH_RAIL && DASH_RAIL.agenda(); allChips = !allChips; render(); };
         cc.append(b);
       }
       chipRow.append(cc);

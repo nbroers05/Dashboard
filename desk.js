@@ -73,10 +73,10 @@
 
   // ---------- tall: rows and the rotating tile ----------
   // Painted: the player and the room next to each other at the top; the lyrics come in the room's frame (same size, same place)
-  const PT = !!(window.DASH_LOOK && DASH_LOOK.on && window.DASH_ROOM);
+  const PT = !!(window.DASH_LOOK && DASH_LOOK.on);
   const ptTop = h('div', 'pt-top'), ptCell = h('div', 'pt-cell');
   function roomAndPlayer() {
-    ptCell.append(DASH_ROOM.el, ...[$('lyrics')].filter(Boolean));
+    ptCell.append(...[window.DASH_ROOM && DASH_ROOM.el, $('lyrics')].filter(Boolean));   // the room can be off (painted/room.js)
     ptTop.append($('media-stack'), ptCell);
     return ptTop;
   }
@@ -185,7 +185,7 @@
         put(drawer, ['w-mail', 'w-todo', 'w-health', 'w-sptop']);
         moreList.textContent = 'Mail · To-do · Steps · Spotify';
         put(left, [weather, 'w-alerts', 'w-ah']);
-        put(mid, [PT && DASH_ROOM.el, 'media-stack', 'w-day'].filter(Boolean));
+        put(mid, [PT && window.DASH_ROOM && DASH_ROOM.el, 'media-stack', 'w-day'].filter(Boolean));
         put(right, ['w-canvas', 'w-f1', 'w-episodes', tabs]);
         dash.append(left, mid, right, hidden, more);
         setTab(store.get(TAB_KEY) || 'w-stars');
