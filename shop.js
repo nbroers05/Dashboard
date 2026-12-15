@@ -52,6 +52,8 @@ window.DASH_SHOP = (() => {
     // Control (API key, phone sync, price changes, notes) lives in Settings › Shop since 1.17.1
     control: h('div', 'sh-body sh-settings'),
   };
+  // Painted: what you have to do comes first, the log last
+  if (DASH_LOOK.on) grid.append(...['sh-todo', 'sh-status', 'sh-items', 'sh-money', 'sh-activity'].map((id) => grid.querySelector(`#${id}`)));
   if (window.DASH_SETTINGS) DASH_SETTINGS.add({ id: 'shop', label: 'Shop', order: 55, render(el) {
     el.append(C.control);
     if (S) { try { renderControl(); } catch (e) { C.control.replaceChildren(note(`Couldn't show this: ${e.message}`)); } }
@@ -362,7 +364,7 @@ window.DASH_SHOP = (() => {
     chart.setAttribute('aria-label', 'Sales per week, last 8 weeks');
     for (const w of weeks) {
       const col = h('div', 'sh-col');
-      const bar = h('i');
+      const bar = h('i', w === weeks[weeks.length - 1] ? 'now' : '');
       bar.style.height = `${(w.sum / max) * 100}%`;
       const d = new Date(w.from);
       col.append(h('span', 'w-sub', w.sum ? eur(w.sum) : ''), bar, h('span', 'w-sub', d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })));

@@ -7,6 +7,7 @@ Everything before 1.0.0 (versions 1 to 0.60.2): `docs/archive/CHANGELOG-pre-1.0.
 
 | Version | What |
 |---|---|
+| 1.23.0 | **Painted: Shop.** Your to-dos come first, then the status, large item photos, money and the log, with plain titles and the market painting. The other looks do not change. |
 | 1.22.0 | **Painted: Data, Feeds and Games.** Data opens with one big fact about the chosen period (another one each visit). Feeds has the newest story as a cover with its own photo. Games has a menu in title-card letters. The other looks do not change. |
 | 1.21.0 | **Painted: pop-ups and Settings.** Every pop-up has the same calm look by day and in the evening, with the main button in colour. Settings › Theme shows a real picture of each look, and hides the switches that do nothing in Painted. The other looks do not change. |
 | 1.20.0 | **Painted, second part: Today and Planner.** A small 3D room next to the music player (glass tank, monitor with your next appointment, crow, window with the real weather; click things to open them). Weather, Appie, Canvas and tasks redone. The rotating tile has named buttons and waits two minutes after a click. Today shows three days, Planner the whole week. Holidays now happen inside the pictures. The other looks do not change. |

@@ -326,3 +326,47 @@ html.painted.tall-mode #feeds .fd-card:is(#fd-yt, #fd-mkt):where(:has(.w-note:on
 html.painted .md-checkin { min-height: 0; }
 html.painted.tall-mode .gm-2048 { width: min(100%, 1000px); }
 html.painted .gm-tile { font-family: var(--numbers); font-weight: 900; }
+
+/* ---------- Shop ---------- */
+html.painted .sh-card { --text: var(--ink); --muted: var(--mut); }
+html.painted :is(#sh-items, #sh-money, #sh-activity) { grid-column: 1 / -1; }
+html.painted .sh-stat { background: none; border-radius: 0; padding: 4px 12px 4px 0; }
+html.painted #sh-status .sh-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+html.painted .sh-stat b, html.painted .sh-stat.hi b { color: var(--num); font-size: 2.2rem; line-height: 1; }
+html.painted .sh-stat .w-sub { white-space: normal; }
+html.painted .sh-sub { text-transform: none; letter-spacing: 0; font-size: 1rem; color: var(--ink); }
+html.painted :is(.sh-select, .sh-input) { background: var(--well); color: var(--ink); border: 1px solid var(--bd); border-radius: 7px; min-height: 40px; }
+html.painted .sh-select option { background: var(--hi); color: var(--ink); }
+html.painted :is(.sh-todo, .sh-item, .sh-note, .sh-act, .sh-cost-row) { background: none; border-radius: 0; border-bottom: 1px solid var(--line); }
+html.painted .sh-todo { padding: 12px 2px; }
+html.painted .sh-todo.done { opacity: .7; }
+html.painted .sh-todo input[type="checkbox"], html.painted .sh-vat input { accent-color: var(--a); }
+html.painted .sh-act.you { background: color-mix(in srgb, var(--ac) 9%, transparent); }
+html.painted .sh-kind { color: var(--ac); }
+html.painted .sh-tag, html.painted .sh-tag[class*="t-"] { color: var(--ink); background: var(--line); border-radius: 5px; font-size: .85rem; font-weight: 400; }
+html.painted .sh-where.bad { color: var(--red); }
+html.painted .sh-items { gap: 14px 28px; }
+html.painted #sh-items .sh-scroll { max-height: none; }
+html.painted .sh-item { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 6px 18px; align-content: start; align-items: start; padding: 0 0 14px; }
+html.painted .sh-thumb { grid-row: 1 / 5; width: 180px; height: 180px; border-radius: 7px; }
+html.painted .sh-item > :not(.sh-thumb) { grid-column: 2; }
+html.painted .sh-nothumb { background: var(--main); color: #fff; font: 400 6rem/1 var(--words); }
+html.painted .sh-item .sh-txt :is(.sh-link, b) { font-size: 1.15rem; font-weight: 700; }
+html.painted .sh-item .w-sub .sh-link { font-size: inherit; font-weight: inherit; }
+html.painted .sh-price { align-items: flex-start; }
+html.painted .sh-price b { font-family: var(--numbers); font-weight: 900; font-stretch: 62.5%; font-size: 2.4rem; line-height: 1; color: var(--num); }
+html.painted .sh-pform { align-items: center; }
+html.painted .sh-col i { background: var(--bar-grey); border-radius: 3px 3px 0 0; }
+html.painted .sh-col i.now { background: var(--ac); }
+html.painted .sh-col .w-sub { font-size: .85rem; }
+html.painted .sh-dot::before { background: var(--ac); }
+html.painted .sh-dot.bad::before { background: var(--red); }
+html.painted .sh-box { border-color: var(--line); }
+@media (max-width: 700px) {
+  html.painted .sh-item { grid-template-columns: 110px minmax(0, 1fr); }
+  html.painted .sh-thumb { width: 110px; height: 110px; }
+}
+html.painted .ci-btn { color: var(--ink); }
+html.painted:not(.phone-mode) :is(#sh-todo, #sh-status) { grid-column: span 6; }
+html.painted .ci-btn > :first-child { filter: drop-shadow(0 0 1.5px #000a); }
+html.painted .sh-nothumb { font-family: var(--numbers); font-weight: 900; font-stretch: 62.5%; }
