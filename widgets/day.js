@@ -888,11 +888,19 @@ DASH.widget('w-day', (card, body, guard) => {
       const gh = ghostsOn(d).filter((t) => !t.time);
       return { ad, tk, gh };
     });
-    const rows = Math.max(0, ...chips.map((x) => (view !== 'day' ? x.ad.length + x.tk.length + x.gh.length : Math.ceil((x.ad.length + x.tk.length + x.gh.length) / 4))));
+    // Painted, portrait: the tile doesn't scroll, so at most 4 rows here; the rest is in Planner
+    if (three && !card.classList.contains('dx-list')) {
+      for (const x of chips) {
+        const all = [...x.ad.map((e) => ['ad', e]), ...x.tk.map((t) => ['tk', t]), ...x.gh.map((t) => ['gh', t])], c = DASH_LOOK_CORE.capped(all, 4);
+        for (const k of ['ad', 'tk', 'gh']) x[k] = c.show.filter((y) => y[0] === k).map((y) => y[1]);
+        x.more = c.more;
+      }
+    }
+    const rows = Math.max(0, ...chips.map((x) => (view !== 'day' ? x.ad.length + x.tk.length + x.gh.length + (x.more ? 1 : 0) : Math.ceil((x.ad.length + x.tk.length + x.gh.length) / 4))));
     const overhead = (three ? 36 : compact ? 28 : 0) + (rows ? rows * 24 + 6 : 0) + 24 + nh;
-    const base = three ? 22 : compact ? 30 : 42;
+    const base = three ? 12 : compact ? 30 : 42;
     const hours = (hi - lo2) / 60;
-    const px = fills() && scroll.clientHeight ? Math.max(base, Math.min(90, Math.floor((scroll.clientHeight - overhead) / hours))) : base;
+    const px = DASH_LOOK_CORE.hourHeight({ room: fills() && scroll.clientHeight, over: overhead, hours, base });
     const ctx = { px, lo, lo2, hi, now, compact, nh, three };
     const sc = scroll.scrollTop;
     const yMin = (m) => (m < lo2 ? (nh ? ((m - lo) / (lo2 - lo)) * nh : 0) : nh + ((m - lo2) / 60) * px);
@@ -938,6 +946,12 @@ DASH.widget('w-day', (card, body, guard) => {
       for (const e of chips[i].ad) cc.append(chipFor(e));
       for (const t of chips[i].tk) cc.append(taskBox(t, t.due < iso(d) ? ' late' : ''));
       for (const t of chips[i].gh) cc.append(taskBox(t, '', true));
+      if (chips[i].more) {
+        const b = h('button', 'dx-chip dx-more', `${chips[i].more} more`);
+        b.type = 'button';
+        b.onclick = () => window.DASH_RAIL && DASH_RAIL.agenda();
+        cc.append(b);
+      }
       chipRow.append(cc);
       const items = dayItems(d, sugg, study), col = column(d, { ...ctx, tint }, items);
       if (three && !items.length) col.append(h('p', 'dx-free', 'Nothing planned'));

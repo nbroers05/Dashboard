@@ -53,23 +53,33 @@ globalThis.DASH_LOOK_CORE = (() => {
   }
 
   // ---------- The next appointment today ----------
+  // Nothing more to come, but something going on right now: that one, with `until` = when it ends.
   // Not all-day events and not deadlines. bikeMin = minutes of cycling to AH, for "leave at".
   function nextUp(events, now, { isAH = () => false, bikeMin = 0 } = {}) {
     const end = day(new Date(now), 1);
-    const e = (events || []).filter((x) => !x.allDay && !x.canvas && x.start > now && x.start < end).sort((a, b) => a.start - b.start)[0];
-    if (!e) return null;
-    if (isAH(e)) return { name: 'Appie', at: e.start, ...(bikeMin ? { leave: e.start - bikeMin * 60000 } : {}), ev: e };
+    const timed = (events || []).filter((x) => !x.allDay && !x.canvas).sort((a, b) => a.start - b.start);
+    const e = timed.find((x) => x.start > now && x.start < end);
+    if (!e) {
+      const on = timed.filter((x) => x.start <= now && x.end > now && x.end - now < 24 * 3600000).pop();
+      return on ? { name: nameOf(on, isAH), at: on.start, until: on.end, ev: on } : null;
+    }
+    return { name: nameOf(e, isAH), at: e.start, ...(isAH(e) && bikeMin ? { leave: e.start - bikeMin * 60000 } : {}), ev: e };
+  }
+  function nameOf(e, isAH) {
+    if (isAH(e)) return 'Appie';
     const title = String(e.title || '').trim();
-    if (/formula\s*1|\bf1\b|grand prix/i.test(title)) return { name: 'Formula 1', at: e.start, ev: e };
+    if (/formula\s*1|\bf1\b|grand prix/i.test(title)) return 'Formula 1';
     const m = title.match(/^\S*\d\S*(?:\s*\/\s*\S+)*\s+[-–]\s+(.+)$/);   // "CODE123 - Name" → Name
-    return { name: wrap(m ? m[1] : title || 'Something', 28, 1)[0], at: e.start, ev: e };
+    return wrap(m ? m[1] : title || 'Something', 28, 1)[0];
   }
 
   // ---------- Sentences ----------
   const lateText = (n) => (n === 1 ? '1 deadline is late.' : `${n} deadlines are late.`);
-  function daySentence({ next, dryUntil, rainFrom, late } = {}) {
-    if (next) return `${next.name} at ${hhmm(next.at)}${rainFrom ? `, and rain from ${hhmm(rainFrom)}` : dryUntil ? `, and dry until ${hhmm(dryUntil)}` : ''}.`;
+  // agenda: 'off' (not linked) or 'loading'; nothing when it is there
+  function daySentence({ next, dryUntil, rainFrom, late, agenda } = {}) {
+    if (next) return `${next.name} ${next.until ? `until ${hhmm(next.until)}` : `at ${hhmm(next.at)}`}${rainFrom ? `, and rain from ${hhmm(rainFrom)}` : dryUntil ? `, and dry until ${hhmm(dryUntil)}` : ''}.`;
     if (late) return lateText(late);
+    if (agenda) return agenda === 'off' ? 'The agenda isn’t linked.' : 'The agenda is loading.';
     if (rainFrom) return `Nothing planned. Rain from ${hhmm(rainFrom)}.`;
     if (dryUntil) return `Nothing planned, and dry until ${hhmm(dryUntil)}.`;
     return 'Nothing planned today.';
@@ -87,7 +97,7 @@ globalThis.DASH_LOOK_CORE = (() => {
     return 'rain';
   }
   const HOLIDAYS = ['sinterklaas', 'christmas', 'newyear', 'halloween', 'kingsday', 'birthday', 'winter'];
-  function roomState({ code, next, steps, tasks, late, layers, focus, now } = {}) {
+  function roomState({ code, next, steps, tasks, late, layers, focus, now, agenda } = {}) {
     const cap = (n, max) => Math.max(0, Math.min(max, Math.floor(n || 0)));
     let bubble = '';
     if (focus === 'pause') bubble = 'Break. Look outside.';
@@ -96,7 +106,8 @@ globalThis.DASH_LOOK_CORE = (() => {
     else if (next && next.leave && now && next.leave > now && next.leave - now <= 30 * 60000) bubble = `Leave at ${hhmm(next.leave)}.`;
     return {
       sky: sky(code),
-      monitor: next ? [String(next.name).toUpperCase().slice(0, 10).trim(), hhmm(next.at), ...(next.leave ? [`GO ${hhmm(next.leave)}`] : [])] : ['FREE'],
+      monitor: !next ? [agenda === 'off' ? 'NO AGENDA' : agenda ? '...' : 'FREE'] : next.until ? [`${String(next.name).toUpperCase().slice(0, 10).trim()} UNTIL`, hhmm(next.until)]
+        : [String(next.name).toUpperCase().slice(0, 10).trim(), hhmm(next.at), ...(next.leave ? [`GO ${hhmm(next.leave)}`] : [])],
       trees: cap((steps || 0) / 1000, 6), white: cap(tasks, 4), red: cap(late, 2), bubble,
       holiday: HOLIDAYS.find((x) => (layers || []).includes(x)) || null,
     };
@@ -112,6 +123,11 @@ globalThis.DASH_LOOK_CORE = (() => {
     return Array.from({ length: 7 }, (_, i) => day(d, monday + i));
   }
 
+  // At most `max` rows in a day; when there are more, the last row says how many
+  const capped = (list, max) => (list.length <= max ? { show: list, more: 0 } : { show: list.slice(0, max - 1), more: list.length - max + 1 });
+  // Height of one hour so the whole day fits in `room`
+  const hourHeight = ({ room, over, hours, base }) => (room ? Math.max(base, Math.min(90, Math.floor((room - over) / hours))) : base);
+
   // ---------- Data: one big statement ----------
   function facts(t, period) {
     const list = [['films', 'FILM', 'Watched'], ['visits', 'PLACE', 'Visited'], ['songs', 'SONG', 'Played'], ['steps', 'STEP', 'Walked'],
@@ -125,5 +141,5 @@ globalThis.DASH_LOOK_CORE = (() => {
   // ---------- Feeds: the newest story with a picture goes on the cover ----------
   const cover = (items) => (items || []).filter((x) => x && x.img).sort((a, b) => (Date.parse(b.time) || 0) - (Date.parse(a.time) || 0))[0] || null;
 
-  return { readStyle, hhmm, dayPart, unit, painting, esc, wrap, letters, nextUp, daySentence, roomState, shownDays, facts, cover };
+  return { readStyle, hhmm, dayPart, unit, painting, esc, wrap, letters, nextUp, daySentence, roomState, shownDays, capped, hourHeight, facts, cover };
 })();

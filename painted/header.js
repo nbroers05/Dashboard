@@ -40,7 +40,7 @@
     const wet = slots.find((s) => s.end > now && s.mmh >= DASH.RAIN_MIN), last = slots[slots.length - 1];
     const items = (window.DASH_CANVAS && DASH_CANVAS.items()) || [];
     return C.daySentence({
-      next: DASH_LOOK.next(),
+      next: DASH_LOOK.next(), agenda: DASH_LOOK.agenda(),
       rainFrom: wet ? Math.max(now, wet.start) : null,
       dryUntil: !wet && last && last.end > now + 30 * 60000 ? last.end : null,
       late: items.filter((i) => !i.done && i.due < now).length,

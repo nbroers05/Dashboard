@@ -86,3 +86,33 @@ test('the next appointment today', () => {
   assert.equal(C.nextUp(list, at(18), { isAH }), null); assert.equal(C.nextUp(undefined, at(18), { isAH }), null);
   assert.equal(C.nextUp([ev('FORMULA 1 GRAND PRIX - Race', 14)], at(12), { isAH }).name, 'Formula 1');
 });
+
+// ---------- Found in the review: never say you are free when you aren't ----------
+test('an appointment that is going on counts', () => {
+  const ev = (title, a, b) => ({ title, start: a, end: b }), isAH = (e) => /^AH/.test(e.title);
+  const shift = ev('AH Somewhere', at(17), at(21, 30));
+  const now = C.nextUp([shift], at(17, 30), { isAH, bikeMin: 25 });
+  assert.equal(now.name, 'Appie'); assert.equal(now.until, at(21, 30)); assert.equal(now.leave, undefined);
+  assert.equal(C.nextUp([shift, ev('Dentist', at(20), at(21))], at(17, 30), { isAH }).name, 'Dentist');
+  assert.equal(C.nextUp([shift], at(21, 30), { isAH }), null);
+  assert.equal(C.daySentence({ next: now, dryUntil: at(19, 30) }), 'Appie until 21:30, and dry until 19:30.');
+  assert.deepEqual(C.roomState({ next: now }).monitor, ['APPIE UNTIL', '21:30']);
+});
+test('no agenda is not the same as an empty day', () => {
+  assert.equal(C.daySentence({ agenda: 'off' }), 'The agenda isn’t linked.');
+  assert.equal(C.daySentence({ agenda: 'loading', dryUntil: at(19) }), 'The agenda is loading.');
+  assert.equal(C.daySentence({ agenda: 'off', late: 2 }), '2 deadlines are late.');
+  assert.deepEqual(C.roomState({ agenda: 'off' }).monitor, ['NO AGENDA']);
+  assert.deepEqual(C.roomState({ agenda: 'loading' }).monitor, ['...']);
+});
+test('a busy day still fits in the three days', () => {
+  const list = [1, 2, 3, 4, 5, 6, 7, 8, 9];
+  assert.deepEqual(C.capped(list, 4), { show: [1, 2, 3], more: 6 });
+  assert.deepEqual(C.capped([1, 2, 3, 4], 4), { show: [1, 2, 3, 4], more: 0 });
+  for (const rows of [0, 1, 4]) for (const hours of [15, 16, 17]) {
+    const over = 60 + (rows ? rows * 24 + 6 : 0), px = C.hourHeight({ room: 450, over, hours, base: 12 });
+    assert.ok(over + px * hours <= 450, `${rows} rows, ${hours} hours`);
+  }
+  assert.equal(C.hourHeight({ room: 0, over: 60, hours: 15, base: 12 }), 12);
+  assert.equal(C.hourHeight({ room: 5000, over: 60, hours: 15, base: 12 }), 90);
+});

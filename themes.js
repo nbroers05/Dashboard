@@ -846,7 +846,7 @@ window.DASH_THEMES = (() => {
       const pv = h('span', 'th-look-pv');
       pv.setAttribute('aria-hidden', 'true');
       pv.append(h('i'), h('i'));
-      if (DASH_LOOK.on) pv.style.backgroundImage = `url("painted/art/look-${k}.webp?v=${DASH.VERSION}")`;   // a real picture of each look
+      if (DASH_LOOK.on || k === 'painted') pv.style.backgroundImage = `url("painted/art/look-${k}.webp?v=${DASH.VERSION}")`;   // a real picture of each look
       b.append(pv, h('span', 'th-look-name', label));
       if (k === 'painted') b.title = 'New, still being built';
       b.onclick = () => {

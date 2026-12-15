@@ -106,11 +106,11 @@ html.painted #w-day { --dx-red: #d8131b; --dx-up: var(--mut); --dx-bed: var(--mu
 html.painted #w-day.dx-three { position: relative; padding-bottom: 8px; }
 html.painted .dx-three .dx-head { position: absolute; right: 18px; top: 12px; }
 html.painted .dx-three :is(.dx-title, .dx-meta) { display: none; }
-html.painted .dx-three .dx-scroll { overflow: hidden; }
+html.painted .dx-three .dx-scroll { overflow: hidden auto; }
 html.painted .dx-title { font-size: 1.1rem; }
 html.painted .dx-meta { font-size: .95rem; color: var(--mut); }
-html.painted .dx-top { background: none; position: relative; }
-html.painted #w-day:not(.dx-three) .dx-top { background: var(--lo); position: sticky; }
+html.painted .dx-top { background: var(--lo); position: sticky; }
+html.painted .dx-more { font-weight: 700; cursor: pointer; }
 html.painted .dx-headcell { border-left-color: transparent; background: none !important; font-size: 1rem; }
 html.painted .dx-three .dx-headcell { height: 34px; font-size: 1.35rem; }
 html.painted .dx-headcell .dx-pill { background: var(--main); color: var(--at); border-radius: 6px; font-size: inherit; padding: 2px 12px; }
@@ -601,3 +601,4 @@ html.painted.desk-mode .gm-page:not([hidden]) { grid-template-columns: minmax(40
 html.painted.phone-mode .sp-col .sp-rank { color: var(--ink); }
 html.painted.phone-mode .phone :is(.film-poster, .img-box, .tile) .film-score { color: #fff; background: #000c; }
 html.painted.phone-mode .phone .film-info .film-score { color: var(--num); background: none; }
+html.painted .dx-three .dx-ev.dx-mid b { flex: 0 1 auto; min-width: 0; }

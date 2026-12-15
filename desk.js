@@ -206,7 +206,7 @@
         put(weather, ['w-weather', 'w-rain']);
         put(row3, [weather, 'w-f1', 'w-ah']);
         put(row2, ['w-canvas', 'w-alerts', 'w-todo', 'w-health']);
-        thin(!PT && store.get(THIN_KEY) === true);
+        thin(!PT && store.get(THIN_KEY) === true, PT);   // Painted has no thin player, but leaves the choice of the other looks alone
         const memory = $('w-memory');   // grab before moving: rot isn't in the page yet, so $() wouldn't find them
         rot.prepend(...ROT.map($).filter(Boolean));
         if (memory) memory.hidden = false;

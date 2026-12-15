@@ -31,7 +31,7 @@ window.DASH_ROOM = (() => {
     const focus = root.classList.contains('focus-pause') ? 'pause' : root.classList.contains('focus-on') ? 'work' : null;
     return {
       ...C.roomState({
-        code: wx && wx.current ? wx.current.weather_code : null, next: DASH_LOOK.next(), steps: steps ? steps.count : 0,
+        code: wx && wx.current ? wx.current.weather_code : null, next: DASH_LOOK.next(), agenda: DASH_LOOK.agenda(), steps: steps ? steps.count : 0,
         tasks: window.DASH_TASKS ? DASH_TASKS.list().filter((t) => !t.done).length : 0,
         late: canvas.filter((i) => !i.done && i.due < now).length, layers: window.DASH_THEMES ? DASH_THEMES.layers() : [], focus, now,
       }),
@@ -88,18 +88,31 @@ window.DASH_ROOM = (() => {
     const blob = URL.createObjectURL(new Blob([buf], { type: 'text/javascript' }));
     try { return await import(blob); } finally { URL.revokeObjectURL(blob); }
   }
-  let seen = false, started = false;
+  // It went wrong (no internet, or the graphics card let go after sleep): the still picture, and later another try.
+  // At most 5 in a row, every 5 minutes; waking up or getting the internet back starts counting again.
+  let seen = false, started = false, three = null, tries = 0, retry = 0;
+  function failed(why) {
+    console.info('[room] Still picture instead of 3D:', why);
+    if (scene) scene.stop();
+    scene = null;
+    started = false;
+    zoomed = false;
+    el.classList.remove('live');
+    sync();
+    clearTimeout(retry);
+    if (++tries <= 5) retry = setTimeout(again, 5 * 60000);
+  }
+  function again() { if (seen && !started) start(); }
+  window.addEventListener('dash:wake', () => { tries = 0; again(); });
   async function start() {
     started = true;
     try {
-      const T = await importChecked(THREE_URL, THREE_SHA384);
-      scene = build(T);
+      three = three || await importChecked(THREE_URL, THREE_SHA384);
+      scene = build(three);
       last = '';
       sync();
     } catch (e) {
-      console.info('[room] Still picture instead of 3D:', e.message);
-      scene = null;
-      el.classList.remove('live');
+      failed(e.message);
     }
   }
   new IntersectionObserver((es) => {
@@ -271,23 +284,25 @@ window.DASH_ROOM = (() => {
       while (o && !GS.some((g) => g[0] === o)) o = o.parent;
       if (o) GO[GS.find((g) => g[0] === o)[1]]();
     };
-    cv.addEventListener('webglcontextlost', () => { el.classList.remove('live'); cv.remove(); scene = null; });
-    new ResizeObserver(() => size()).observe(el);
+    let stopped = false;
+    cv.addEventListener('webglcontextlost', () => { if (!stopped) failed('the graphics card let go'); });
+    const ro = new ResizeObserver(() => size());
+    ro.observe(el);
     el.prepend(cv);
     el.classList.add('live');
     if (!calm) {
       // At most 20 times a second, and not when nobody can see it
       let before = 0;
       const loop = (n) => {
-        if (!cv.isConnected) return;
-        requestAnimationFrame(loop);
-        if (!seen || document.hidden || document.querySelector('dialog[open]') || n - before < 50) return;
+        if (stopped) return;
+        requestAnimationFrame(loop);   // also while the room is out of the page (a narrow window): it comes back
+        if (!seen || !cv.isConnected || document.hidden || document.querySelector('dialog[open]') || n - before < 50) return;
         before = n;
         draw(1 + n / 1000);
       };
       requestAnimationFrame(loop);
     }
-    return { set, zoom(on) { lean = on ? 1 : 0; bubble.hidden = on || !bubble.textContent; if (calm) draw(1); } };
+    return { set, stop() { stopped = true; ro.disconnect(); cv.remove(); R.dispose(); }, zoom(on) { lean = on ? 1 : 0; bubble.hidden = on || !bubble.textContent; if (calm) draw(1); } };
   }
 
   return { el, sync, size() { window.dispatchEvent(new Event('resize')); } };

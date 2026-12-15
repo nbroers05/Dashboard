@@ -85,6 +85,8 @@ window.DASH_LOOK = (() => {
     if (!cal || !cal.connected) return null;
     return C.nextUp(cal.events, Date.now(), { isAH: DASH.isAH, bikeMin: (window.DASH_WEATHER_INFO || {}).bikeMin || 0 });
   };
+  // Not linked or still loading is something else than an empty day
+  api.agenda = () => (!window.DASH_CALENDAR ? 'loading' : DASH_CALENDAR.connected ? undefined : 'off');
   // Colors for charts with several lines, in this fixed order (checked for color blindness)
   api.series = () => (api.state.unit === 'red' ? ['#5b8cff', '#f0642a', '#1fa37f', '#c9940f'] : ['#1746c4', '#d9480f', '#0f8f6f', '#b8860b']);
 
