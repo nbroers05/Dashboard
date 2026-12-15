@@ -1,5 +1,5 @@
 {
- "day": "2026-12-14",
+ "day": "2026-12-15",
  "sources": [
   "LantarenVenster"
  ],
@@ -130,7 +130,7 @@
      "url": "https://www.lantarenvenster.nl/programma/behemoth/",
      "day": null,
      "next": null,
-     "until": "2026-12-16"
+     "until": "2026-12-22"
     }
    ]
   },
@@ -312,7 +312,7 @@
      "url": "https://www.lantarenvenster.nl/programma/club-kid/",
      "day": null,
      "next": null,
-     "until": "2026-12-15"
+     "until": "2026-12-23"
     }
    ]
   },
@@ -366,6 +366,20 @@
     {
      "cinema": "LantarenVenster",
      "url": "https://www.lantarenvenster.nl/programma/de-dag-van-de-korte-film-kids/",
+     "day": null,
+     "next": null,
+     "until": null
+    }
+   ]
+  },
+  {
+   "title": "De Kerst van Ernest & Célestine (6+)",
+   "key": "dekerstvanernestandcelestine6",
+   "poster": null,
+   "shows": [
+    {
+     "cinema": "LantarenVenster",
+     "url": "https://www.lantarenvenster.nl/programma/de-kerst-van-ernest-celestine-6/",
      "day": null,
      "next": null,
      "until": null
@@ -438,7 +452,7 @@
      "url": "https://www.lantarenvenster.nl/programma/disneys-hexed-nl/",
      "day": null,
      "next": null,
-     "until": "2026-12-22"
+     "until": "2026-12-23"
     }
    ]
   },
@@ -578,7 +592,7 @@
      "url": "https://www.lantarenvenster.nl/programma/fatherland/",
      "day": null,
      "next": null,
-     "until": "2026-12-16"
+     "until": "2026-12-23"
     }
    ]
   },
@@ -690,7 +704,21 @@
      "url": "https://www.lantarenvenster.nl/programma/fjord/",
      "day": null,
      "next": null,
-     "until": "2026-12-16"
+     "until": "2026-12-23"
+    }
+   ]
+  },
+  {
+   "title": "Flesh and Fuel",
+   "key": "fleshandfuel",
+   "poster": null,
+   "shows": [
+    {
+     "cinema": "LantarenVenster",
+     "url": "https://www.lantarenvenster.nl/programma/flesh-and-fuel/",
+     "day": null,
+     "next": null,
+     "until": null
     }
    ]
   },
@@ -704,7 +732,7 @@
      "url": "https://www.lantarenvenster.nl/programma/foret-ivre/",
      "day": null,
      "next": null,
-     "until": "2026-12-15"
+     "until": "2026-12-23"
     }
    ]
   },
@@ -732,7 +760,7 @@
      "url": "https://www.lantarenvenster.nl/programma/het-geheim-van-hotel-new-york/",
      "day": null,
      "next": null,
-     "until": "2026-12-16"
+     "until": "2026-12-22"
     }
    ]
   },
@@ -998,7 +1026,7 @@
      "url": "https://www.lantarenvenster.nl/programma/killer-of-sheep-1978-4k-restoration/",
      "day": null,
      "next": null,
-     "until": "2026-12-15"
+     "until": "2026-12-23"
     }
    ]
   },
@@ -1031,20 +1059,6 @@
    ]
   },
   {
-   "title": "La Bola Negra - Queer Cinema Preview",
-   "key": "labolanegraqueercinemapreview",
-   "poster": null,
-   "shows": [
-    {
-     "cinema": "LantarenVenster",
-     "url": "https://www.lantarenvenster.nl/programma/la-bola-negra-queer-cinema-preview/",
-     "day": null,
-     "next": null,
-     "until": null
-    }
-   ]
-  },
-  {
    "title": "La La Land (2016) - 10th Anniversary",
    "key": "lalaland201610thanniversary",
    "poster": null,
@@ -1066,6 +1080,20 @@
     {
      "cinema": "LantarenVenster",
      "url": "https://www.lantarenvenster.nl/programma/la-vie-dune-femme/",
+     "day": null,
+     "next": null,
+     "until": null
+    }
+   ]
+  },
+  {
+   "title": "La vie d'une femme - Film&Ontbijt",
+   "key": "laviedunefemmefilmandontbijt",
+   "poster": null,
+   "shows": [
+    {
+     "cinema": "LantarenVenster",
+     "url": "https://www.lantarenvenster.nl/programma/la-vie-dune-femme-filmontbijt/",
      "day": null,
      "next": null,
      "until": null
@@ -1157,20 +1185,6 @@
    ]
   },
   {
-   "title": "Makandra: Roots",
-   "key": "makandraroots",
-   "poster": null,
-   "shows": [
-    {
-     "cinema": "LantarenVenster",
-     "url": "https://www.lantarenvenster.nl/programma/makandra-roots/",
-     "day": null,
-     "next": null,
-     "until": "2026-12-14"
-    }
-   ]
-  },
-  {
    "title": "Makandra: Toekomst",
    "key": "makandratoekomst",
    "poster": null,
@@ -1250,7 +1264,7 @@
      "url": "https://www.lantarenvenster.nl/programma/minotaur/",
      "day": null,
      "next": null,
-     "until": "2026-12-16"
+     "until": "2026-12-23"
     }
    ]
   },
@@ -1264,7 +1278,7 @@
      "url": "https://www.lantarenvenster.nl/programma/missie-muizenjacht-5/",
      "day": null,
      "next": null,
-     "until": "2026-12-19"
+     "until": "2026-12-23"
     }
    ]
   },
@@ -1278,7 +1292,7 @@
      "url": "https://www.lantarenvenster.nl/programma/mouse/",
      "day": null,
      "next": null,
-     "until": "2026-12-17"
+     "until": "2026-12-23"
     }
    ]
   },
@@ -1318,6 +1332,34 @@
     {
      "cinema": "LantarenVenster",
      "url": "https://www.lantarenvenster.nl/programma/nik-bartsch-ronin-27/",
+     "day": null,
+     "next": null,
+     "until": null
+    }
+   ]
+  },
+  {
+   "title": "NT Live 2027 – Golden Boy",
+   "key": "ntlive2027goldenboy",
+   "poster": null,
+   "shows": [
+    {
+     "cinema": "LantarenVenster",
+     "url": "https://www.lantarenvenster.nl/programma/nt-live-2027-golden-boy/",
+     "day": null,
+     "next": null,
+     "until": null
+    }
+   ]
+  },
+  {
+   "title": "NT Live 2027 – The Misanthrope",
+   "key": "ntlive2027themisanthrope",
+   "poster": null,
+   "shows": [
+    {
+     "cinema": "LantarenVenster",
+     "url": "https://www.lantarenvenster.nl/programma/nt-live-2027-the-misanthrope/",
      "day": null,
      "next": null,
      "until": null
@@ -1460,7 +1502,7 @@
      "url": "https://www.lantarenvenster.nl/programma/shutter-island-2010/",
      "day": null,
      "next": null,
-     "until": null
+     "until": "2026-12-18"
     }
    ]
   },
@@ -1502,7 +1544,7 @@
      "url": "https://www.lantarenvenster.nl/programma/sneakpreview/",
      "day": null,
      "next": null,
-     "until": "2026-12-14"
+     "until": "2026-12-21"
     }
    ]
   },
@@ -1558,7 +1600,7 @@
      "url": "https://www.lantarenvenster.nl/programma/the-cycle-of-love/",
      "day": null,
      "next": null,
-     "until": "2026-12-14"
+     "until": "2026-12-23"
     }
    ]
   },
@@ -1572,7 +1614,7 @@
      "url": "https://www.lantarenvenster.nl/programma/the-debut/",
      "day": null,
      "next": null,
-     "until": "2026-12-16"
+     "until": "2026-12-23"
     }
    ]
   },
@@ -1670,7 +1712,7 @@
      "url": "https://www.lantarenvenster.nl/programma/time-and-water/",
      "day": null,
      "next": null,
-     "until": "2026-12-15"
+     "until": "2026-12-22"
     }
    ]
   },
@@ -1796,7 +1838,7 @@
      "url": "https://www.lantarenvenster.nl/programma/violette/",
      "day": null,
      "next": null,
-     "until": "2026-12-16"
+     "until": "2026-12-23"
     }
    ]
   },
@@ -1815,16 +1857,16 @@
    ]
   },
   {
-   "title": "Whispers in May",
-   "key": "whispersinmay",
+   "title": "Werwulf",
+   "key": "werwulf",
    "poster": null,
    "shows": [
     {
      "cinema": "LantarenVenster",
-     "url": "https://www.lantarenvenster.nl/programma/whispers-in-may/",
+     "url": "https://www.lantarenvenster.nl/programma/werwulf/",
      "day": null,
      "next": null,
-     "until": "2026-12-14"
+     "until": null
     }
    ]
   },
@@ -1838,7 +1880,7 @@
      "url": "https://www.lantarenvenster.nl/programma/wild-horse-nine/",
      "day": null,
      "next": null,
-     "until": "2026-12-16"
+     "until": "2026-12-23"
     }
    ]
   },
