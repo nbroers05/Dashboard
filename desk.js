@@ -72,12 +72,12 @@
   }
 
   // ---------- tall: rows and the rotating tile ----------
-  // Painted: the room and the player next to each other at the top; the lyrics slide over the room (same size, same place)
+  // Painted: the player and the room next to each other at the top; the lyrics come in the room's frame (same size, same place)
   const PT = !!(window.DASH_LOOK && DASH_LOOK.on && window.DASH_ROOM);
   const ptTop = h('div', 'pt-top'), ptCell = h('div', 'pt-cell');
   function roomAndPlayer() {
     ptCell.append(DASH_ROOM.el, ...[$('lyrics')].filter(Boolean));
-    ptTop.append(ptCell, $('media-stack'));
+    ptTop.append($('media-stack'), ptCell);
     return ptTop;
   }
   const row3 = h('div', 'tall-row tall-3');

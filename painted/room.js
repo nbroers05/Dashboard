@@ -7,7 +7,7 @@
 // notifications, picture = player. The same five as hidden buttons for the keyboard.
 // three.js (3D) loads only when the room is really on screen; until then, and when 3D doesn't work, there is a still picture.
 window.DASH_ROOM = (() => {
-  const { h } = DASH, C = DASH_LOOK_CORE;
+  const { h, store } = DASH, C = DASH_LOOK_CORE;
   if (!DASH_LOOK.on) return null;
 
   const el = h('section', 'pt-room');
@@ -15,7 +15,24 @@ window.DASH_ROOM = (() => {
   const still = h('img', 'pt-still'), bubble = h('p', 'pt-bub'), keys = h('div', 'pt-keys');
   still.alt = 'A small desk with a glass tank, a monitor and a crow';
   bubble.hidden = true;
-  el.append(still, bubble, keys);
+  // Small x: hide the room; "Show room" on the player brings it back. Remembered in this browser. Focus always shows the room.
+  const HIDE = 'room.hidden', root = document.documentElement;
+  const x = h('button', 'pt-x', '×'), back = h('button', 'pt-back', 'Show room');
+  x.type = back.type = 'button';
+  x.title = 'Hide the room';
+  x.setAttribute('aria-label', 'Hide the room');
+  function hide(on) {
+    store.set(HIDE, on);
+    root.classList.toggle('no-room', on);
+    window.dispatchEvent(new Event('resize'));
+  }
+  x.onclick = () => { hide(true); back.focus({ preventScroll: true }); };
+  back.onclick = () => { hide(false); sync(); x.focus({ preventScroll: true }); };
+  root.classList.toggle('no-room', store.get(HIDE) === true);
+  document.querySelector('.media-stack')?.append(back);
+  const lyClose = document.getElementById('lyrics-close');   // the lyrics get the same small x
+  if (lyClose) { lyClose.textContent = '×'; lyClose.className = 'pt-x'; lyClose.title = 'Close the lyrics'; lyClose.setAttribute('aria-label', 'Close the lyrics'); }
+  el.append(still, bubble, keys, x);
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // ---------- What is in the room right now ----------

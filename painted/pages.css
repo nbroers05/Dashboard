@@ -6,19 +6,41 @@ html.painted .pt-room { position: relative; min-height: 0; overflow: hidden; bac
 html.painted .pt-room > .pt-gl, html.painted .pt-still { position: absolute; inset: 0; width: 100% !important; height: 100% !important; object-fit: cover; image-rendering: pixelated; }
 html.painted .pt-gl { cursor: pointer; }
 html.painted .pt-room.live .pt-still { display: none; }
-html.painted .pt-bub { position: absolute; right: 14px; top: 10px; max-width: 330px; margin: 0; padding: 5px 12px; background: #fff; color: #111; border: 3px solid #111; font: 19px/1.3 DotGothic16, monospace; pointer-events: none; }
+html.painted .pt-bub { position: absolute; right: 48px; top: 8px; max-width: 330px; margin: 0; padding: 5px 12px; background: #fff; color: #111; border: 3px solid #111; font: 19px/1.3 DotGothic16, monospace; pointer-events: none; }
 html.painted .pt-bub[hidden] { display: none; }
 /* The same things as buttons, for the keyboard: only visible while they have the focus */
 html.painted .pt-keys button { position: absolute; left: 12px; bottom: 12px; opacity: 0; pointer-events: none; padding: 8px 14px; border: 2px solid #111; background: #fff; color: #111; font: 700 1rem var(--words); }
 html.painted .pt-keys button:focus-visible { opacity: 1; pointer-events: auto; }
 
 /* ---------- Room + player ---------- */
-html.painted .pt-top { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) 452px; gap: 18px; height: 420px; min-width: 0; }
-html.painted .pt-top #lyrics { position: absolute; inset: 9px; z-index: 3; margin: 0; min-height: 0; height: auto; max-height: none; border-radius: 0; padding: 22px 30px; animation: pt-up .25s; }
+html.painted .pt-top { grid-column: 1 / -1; display: grid; grid-template-columns: 452px minmax(0, 1fr); gap: 18px; height: 420px; min-width: 0; }
+/* Lyrics: a black title card with white serif letters, in the same frame as the room */
+html.painted #lyrics { background: #0b0b0d; --ink: #fff; --mut: #a5a5ad; color: #fff; padding: 0; }
+html.painted #lyrics .w-row { position: static; margin: 0; }
+html.painted #lyrics .eyebrow { display: none; }
+html.painted #lyrics .w-body { position: absolute; inset: 0; margin: 0; }
+html.painted #lyrics .ly-scroll { padding: 34px 60px 45% 34px; -webkit-mask-image: linear-gradient(transparent, #000 34px, #000 78%, transparent); mask-image: linear-gradient(transparent, #000 34px, #000 78%, transparent); }
+html.painted .pt-top #lyrics { position: absolute; inset: 15px; z-index: 3; margin: 0; min-height: 0; height: auto; max-height: none; border-radius: 0; border: 6px solid #16161c; outline: 6px solid #fff; box-shadow: 0 0 0 9px #16161c; animation: pt-up .25s; }
 html.painted .pt-top #lyrics[hidden] { display: none; }
 @keyframes pt-up { from { transform: translateY(100%); } }
-html.painted #lyrics .ly-line { color: var(--mut); font-size: 1.55rem; line-height: 1.35; font-weight: 400; text-shadow: none; }
-html.painted #lyrics .ly-line.now { color: var(--ink); font-weight: 700; }
+html.painted #lyrics :is(.ly-line, .ly-note) { margin: 0 0 14px; color: #85858f; font: 700 2.1rem/1.16 "Title Card", "Century Schoolbook", Georgia, serif; letter-spacing: -.01em; text-shadow: none; transform: none; padding: 0; }
+html.painted #lyrics .ly-line.now, html.painted #lyrics .ly-note { color: #fff; }
+html.painted #lyrics .ly-scroll.plain .ly-line { color: #fff; font-size: 1.5rem; }
+html.painted #lyrics .ly-scroll.plain .ly-note { color: var(--mut); font-size: 1.1rem; }
+/* The small x on the room and the lyrics, and the button that brings the room back */
+html.painted .pt-x { position: absolute; right: 8px; top: 8px; z-index: 4; width: 30px; height: 30px; padding: 0; border: 0; border-radius: 6px; background: #000a; color: #fff; font: 700 1.3rem/30px var(--words); text-align: center; text-decoration: none; cursor: pointer; }
+html.painted .pt-x:hover { background: #d8131b; }
+html.painted .pt-fo-room .pt-x { display: none; }
+html.painted .pt-back { display: none; }
+html.painted.no-room:not(.phone-mode) .pt-back { display: block; position: absolute; right: 12px; top: 12px; z-index: 5; }
+html.painted.no-room .media-stack { position: relative; }
+html.painted.no-room :is(.pt-cell, .desk-mid) > .pt-room { display: none; }
+/* Without the room (and without lyrics) the player is a low, wide tile */
+html.painted.no-room .dashboard:not(.lyrics-open) { --top-h: 236px; }
+html.painted.no-room .dashboard:not(.lyrics-open) .pt-top { grid-template-columns: minmax(0, 1fr); height: 236px; }
+html.painted.no-room .dashboard:not(.lyrics-open) .pt-cell { display: none; }
+html.painted.no-room .dashboard:not(.lyrics-open) .pt-top .player-view { grid-template: "cover info" minmax(0, 1fr) "cover progress" auto "cover controls" auto / auto minmax(0, 1fr); column-gap: 24px; }
+html.painted.no-room .dashboard:not(.lyrics-open) .pt-top .player .title { font-size: 2rem; padding-right: 130px; }
 html.painted .pt-top .media-stack { grid-column: auto; grid-row: auto; height: 100%; min-height: 0; grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
 html.painted .pt-top .media-stack > .player { min-height: 0; height: 100%; padding: 16px 18px 12px; }
 html.painted .pt-top .player-view { height: 100%; grid-template: "cover" minmax(0, 1fr) "info" auto "progress" auto "controls" auto / minmax(0, 1fr); gap: 8px; align-items: center; }
@@ -93,7 +115,7 @@ html.painted .pt-names-in button[hidden] { display: none; }
 
 /* Rows on a tall portrait screen: everything fits, the calendar gets the rest. On a lower window the page scrolls. */
 @media (min-height: 2000px) {
-  html.painted.tall-mode body:not(.minimal) .dashboard.tall { height: 100dvh; grid-template-rows: 300px 420px 270px 362px 290px minmax(0, 1fr); align-content: stretch; }
+  html.painted.tall-mode body:not(.minimal) .dashboard.tall { height: 100dvh; grid-template-rows: 300px var(--top-h, 420px) 270px 362px 290px minmax(0, 1fr); align-content: stretch; }
   html.painted.tall-mode .tall-rot, html.painted.tall-mode .tall-row { min-height: 0; }
   html.painted.tall-mode .tall-row { grid-template-rows: minmax(0, 1fr); }
   html.painted.tall-mode .tall-rot { grid-template-rows: minmax(0, 1fr); }
@@ -602,3 +624,19 @@ html.painted.phone-mode .sp-col .sp-rank { color: var(--ink); }
 html.painted.phone-mode .phone :is(.film-poster, .img-box, .tile) .film-score { color: #fff; background: #000c; }
 html.painted.phone-mode .phone .film-info .film-score { color: var(--num); background: none; }
 html.painted .dx-three .dx-ev.dx-mid b { flex: 0 1 auto; min-width: 0; }
+
+/* ---------- 1.25.0 ---------- */
+html.painted.no-room:not(.phone-mode) .pt-back { padding: 7px 14px; border: 1px solid var(--bd); border-radius: 7px; background: linear-gradient(var(--btn1), var(--btn2)); color: var(--ink); font: 700 .95rem var(--words); cursor: pointer; }
+html.painted.no-room .lyrics-open .pt-back { display: none !important; }
+html.painted.no-room .desk #w-day.dx-list { flex: 1 1 0; height: auto; }
+html.painted .desk #lyrics:not([hidden]) { background: #0b0b0d; border: 6px solid #16161c; outline: 6px solid #fff; border-radius: 0; padding: 0; }
+html.painted .desk #lyrics .ly-line { font-size: 2.1rem; }
+/* Weather with rain on the way: the leave time always stays readable */
+html.painted .desk-weather .wx-commute .w-row { display: block; }
+html.painted .desk-weather:has(.rn-chart) .wx-today { display: none; }
+html.painted .desk-weather:has(.rn-chart) .wx-commute { margin-top: 8px; padding: 0; }
+html.painted .desk-weather:has(.rn-chart) .rn-chart { flex: none !important; min-height: 0 !important; height: 24px !important; margin: 2px 0 0 !important; }
+html.painted .desk-weather:has(.rn-chart) #w-rain, html.painted .desk-weather:has(.rn-chart) #w-rain > .w-body { min-height: 0 !important; height: auto !important; flex: none; gap: 0; }
+html.painted .desk-weather:has(.rn-chart) #w-weather { padding-top: 12px !important; }
+html.painted .desk-weather:has(.rn-chart) > #w-rain { padding-bottom: 8px !important; }
+@media (max-height: 820px) { html.painted.no-room .pt-back { display: none !important; } }

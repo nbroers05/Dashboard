@@ -7,6 +7,7 @@ Everything before 1.0.0 (versions 1 to 0.60.2): `docs/archive/CHANGELOG-pre-1.0.
 
 | Version | What |
 |---|---|
+| 1.25.0 | **Painted: player, room and lyrics.** The player is on the left, the room on the right. Lyrics are now a black title card with big white letters in the same frame as the room. A small x hides the room (the player becomes a low, wide tile) and "Show room" on the player brings it back; remembered per browser. The weather tile no longer cuts off the leave time for AH when rain is coming. |
 | 1.24.2 | **Painted: fixes after the review.** A busy day always fits in the three days ("6 more" opens Planner). The big sentence and the monitor also know the appointment that is going on now, and say so when the agenda isn't linked. The 3D room comes back by itself after sleep or lost internet. Trying Painted no longer changes the player size of the other looks, and its button in Settings has a picture. |
 | 1.24.1 | **Painted: final check.** White text on blue and red buttons is easier to read, the numbers in the Spotify list and the film score show on the phone, and the old looks have their old words back (tasks.exe, rhythm.exe). |
 | 1.24.0 | **Painted: Focus, Minimal, wide screen and phone.** Focus fills the screen with a huge timer and the room; the crow keeps quiet until the break. Minimal shows the whole painting with the clock. The wide screen has the room in the middle and the three days as a list, and the phone has the new colours and letters without the 3D room. The other looks do not change. |

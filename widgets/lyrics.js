@@ -16,6 +16,8 @@ DASH.widget('lyrics', (card, body, guard) => {
   let active = -1;
   let userScrollUntil = 0;
   let tickTimer = null;
+  // Where the current line sits: halfway, in Painted a bit higher so you see what's coming
+  const spot = (cur) => cur.offsetTop - (box.clientHeight - cur.offsetHeight) * (DASH_LOOK.on ? 0.34 : 0.5);
 
   // ---------- Opening / closing ----------
   function setOpen(open) {
@@ -113,7 +115,7 @@ DASH.widget('lyrics', (card, body, guard) => {
     if (shown !== track.id) return; // another track in the meantime
     active = -1;
     box.scrollTop = 0;
-    if (entry.instrumental) return note('Instrumentaal ♪');
+    if (entry.instrumental) return note('Instrumental ♪');
     if (entry.lines && entry.lines.length) {
       lines = entry.lines;
       box.classList.remove('plain');
@@ -148,7 +150,7 @@ DASH.widget('lyrics', (card, body, guard) => {
     });
     const cur = box.children[idx];
     if (cur && Date.now() > userScrollUntil) {
-      box.scrollTo({ top: cur.offsetTop - box.clientHeight / 2 + cur.offsetHeight / 2, behavior: 'smooth' });
+      box.scrollTo({ top: spot(cur), behavior: 'smooth' });
     }
   }
 
@@ -163,7 +165,7 @@ DASH.widget('lyrics', (card, body, guard) => {
   // The tile changed size (thin/big player, another screen): the current line back in the middle right away (0.60.2)
   window.addEventListener('resize', () => {
     const cur = active >= 0 && box.children[active];
-    if (cur && !card.hidden && Date.now() > userScrollUntil) requestAnimationFrame(() => { box.scrollTop = cur.offsetTop - box.clientHeight / 2 + cur.offsetHeight / 2; });
+    if (cur && !card.hidden && Date.now() > userScrollUntil) requestAnimationFrame(() => { box.scrollTop = spot(cur); });
   });
   window.addEventListener('dash:track', guard((e) => show(e.detail)));
   if (store.get(KEY)) setOpen(true);
