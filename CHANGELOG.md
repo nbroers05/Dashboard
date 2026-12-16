@@ -7,6 +7,7 @@ Everything before 1.0.0 (versions 1 to 0.60.2): `docs/archive/CHANGELOG-pre-1.0.
 
 | Version | What |
 |---|---|
+| 1.28.0 | **Painted is the standard look.** Every device that still had the old standard (Digital Future by day, Title card at night) switches to Painted once. Legacy stays if you had chosen it. The other looks are still in Settings › Theme, and a look you pick there from now on stays. |
 | 1.27.2 | **Shop page tidied up (Painted).** The Shop box is a slim bar on top: open or paused, the last run and the buttons. Profit and the to-do count are gone from it, because Money and To-do show them right below. Activity sits next to To-do, just as tall, and scrolls inside. |
 | 1.27.1 | **Cleanup.** Grimsby is gone for good: his paused tile and its styling are removed. The docs say that the Sterrenvoorspeller now lives in Letterboxd Wide. Nothing changes on screen. |
 

@@ -5,8 +5,15 @@ const C = globalThis.DASH_LOOK_CORE;
 test('saved style', () => {
   assert.equal(C.readStyle({ style: 'painted', styleV: 2 }, null), 'painted');
   assert.equal(C.readStyle({ style: 'legacy', styleV: 2 }, null), 'legacy');
-  assert.equal(C.readStyle({}, null), 'housestyle');
-  assert.equal(C.readStyle({ style: 'modern' }, null), 'housestyle');
+  assert.equal(C.readStyle({}, null), 'painted');
+  assert.equal(C.readStyle(null, null), 'painted');
+  assert.equal(C.readStyle({ style: 'modern' }, null), 'painted');
+  assert.equal(C.readStyle({ style: 'housestyle', styleV: 2 }, null), 'painted');      // was the standard, moves along once
+  assert.equal(C.readStyle({ style: 'housestyle', styleV: 3 }, null), 'housestyle');   // chosen after 1.28.0: stays
+  assert.equal(C.readStyle({ style: 'legacy', styleV: 3 }, null), 'legacy');
+  assert.equal(C.readStyle({ style: 'painted', styleV: 3 }, null), 'painted');
+  assert.equal(C.readStyle({}, 'housestyle'), 'housestyle');
+  assert.equal(C.readStyle({}, 'nonsense'), 'painted');
   assert.equal(C.readStyle({ style: 'legacy', styleV: 2 }, 'painted'), 'painted');
 });
 

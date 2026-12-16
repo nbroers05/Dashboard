@@ -4,11 +4,12 @@
 //   node --test tests/*.test.js
 // Design: "Claude eigen mapje/design-language/DESIGN.md" (outside this repo).
 globalThis.DASH_LOOK_CORE = (() => {
-  // Which style: the link (?style=) wins, then what is saved; without a saved choice the house style
+  // Which style: the link (?style=) wins, then what is saved; without a saved choice Painted.
+  // styleV 3 = chosen since Painted is the standard (1.28.0); from before that only Legacy counts as a choice. Same rule in the head of index.html
   function readStyle(saved, urlStyle) {
     if (['painted', 'housestyle', 'legacy'].includes(urlStyle)) return urlStyle;
     const s = saved || {};
-    return s.styleV === 2 && ['painted', 'legacy'].includes(s.style) ? s.style : 'housestyle';
+    return (s.styleV === 3 && s.style === 'housestyle') || (s.styleV >= 2 && s.style === 'legacy') ? s.style : 'painted';
   }
 
   // ---------- Time ----------

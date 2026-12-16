@@ -108,27 +108,26 @@ window.DASH_THEMES = (() => {
   const kind = (name, def) => { kinds[name] = def; };
 
   // ---------- Settings ----------
-  // style: 'housestyle' (default, housestyle.css + housestyle.js) or 'legacy' (the old plain look, style.css only);
+  // style: 'painted' (the standard since 1.28.0, painted/), 'housestyle' (housestyle.css + housestyle.js) or 'legacy' (the old plain look, style.css only);
   // mood: 'auto' (= "Follow the sun" on every screen) | 'digital' | 'titlecard'
-  const DEFAULTS = { choice: 'auto', all: true, particles: true, deco: true, topbar: true, bg: true, weather: true, fx: true, amount: 'normal', serif: true, style: 'housestyle', mood: 'auto' };
+  const DEFAULTS = { choice: 'auto', all: true, particles: true, deco: true, topbar: true, bg: true, weather: true, fx: true, amount: 'normal', serif: true, style: 'painted', mood: 'auto' };
   const AMOUNT = { calm: { parts: 10, deco: 0.5 }, normal: { parts: 30, deco: 1 }, party: { parts: 60, deco: 1.6 } };
-  // Settings saved before 1.2.0 always have style: 'modern' (the old default) without styleV: those go to the house style.
+  // Which saved style counts (styleV): readStyle in painted/core.js
   // Values saved before 1.7.0 were Dutch; the migration at the top of index.html converts them, this does it again to be safe.
   const OLD = { huisstijl: 'housestyle', titel: 'titlecard', rustig: 'calm', normaal: 'normal', feestje: 'party' };
   const settings = () => {
     const saved = store.get('theme.settings') || {}, s = { ...DEFAULTS, ...saved };
     if (saved.stand && !saved.mood) s.mood = saved.stand;
     for (const k of ['style', 'mood', 'amount']) if (OLD[s[k]]) s[k] = OLD[s[k]];
-    if (s.style !== 'legacy' && s.style !== 'painted') s.style = 'housestyle';   // Y2K and Modern were converted at the top of index.html (1.8.0)
     if (window.DASH_OLD_THEME_IDS && DASH_OLD_THEME_IDS[s.choice]) s.choice = DASH_OLD_THEME_IDS[s.choice];
     delete s.stand;
-    if (saved.styleV !== 2) s.style = 'housestyle';
+    s.style = DASH_LOOK_CORE.readStyle(saved, null);
     return s;
   };
   function set(key, value) {
     const s = settings();
     s[key] = value;
-    s.styleV = 2;
+    s.styleV = 3;
     store.set('theme.settings', s);
     serif();
     style();
@@ -848,12 +847,11 @@ window.DASH_THEMES = (() => {
       pv.append(h('i'), h('i'));
       if (DASH_LOOK.on || k === 'painted') pv.style.backgroundImage = `url("painted/art/look-${k}.webp?v=${DASH.VERSION}")`;   // a real picture of each look
       b.append(pv, h('span', 'th-look-name', label));
-      if (k === 'painted') b.title = 'New, still being built';
       b.onclick = () => {
         const v = settings();
         v.style = k === 'legacy' || k === 'painted' ? k : 'housestyle';
         if (v.style === 'housestyle') v.mood = k;
-        v.styleV = 2;
+        v.styleV = 3;
         store.set('theme.settings', v);
         if ((k === 'painted') !== DASH_LOOK.on && !urlStyle) return location.reload();   // Painted has its own layout: start fresh
         style(); refresh(); redraw();
@@ -861,7 +859,7 @@ window.DASH_THEMES = (() => {
       looks.append(b);
     }
     el.append(looks);
-    if (look === 'painted') el.append(h('p', 'th-set-note', 'Painted is new and still being built. It follows the sun by itself.'));
+    if (look === 'painted') el.append(h('p', 'th-set-note', 'Painted is the standard look. It follows the sun by itself.'));
     else {
       const row = h('label', 'th-sw th-sun');
       const box = h('input');
@@ -870,7 +868,7 @@ window.DASH_THEMES = (() => {
       box.onchange = () => {
         const v = settings();
         if (box.checked) { v.style = 'housestyle'; v.mood = 'auto'; } else v.mood = look === 'titlecard' ? 'titlecard' : 'digital';
-        v.styleV = 2;
+        v.styleV = 3;
         store.set('theme.settings', v);
         style(); refresh(); redraw();
       };
