@@ -2760,7 +2760,19 @@ body.room-on { overflow: hidden; }
 .mm-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); grid-auto-rows: 1fr; gap: 12px; flex: 1 1 auto; max-height: 260px; }   /* fills the empty space when there's little (0.60.1) */
 .mm-stat { justify-content: center; }
 .mm-stat { display: flex; flex-direction: column; gap: 4px; padding: 14px 18px; min-height: 92px; border-radius: 16px; background: rgba(255, 255, 255, .06); min-width: 0; color: inherit; text-decoration: none; }
-a.mm-stat:hover, a.mm-stat:focus-visible { background: rgba(255, 255, 255, .11); }
+button.mm-stat { border: 0; font: inherit; text-align: left; cursor: pointer; }
+.mm-go:hover, .mm-go:focus-visible { background: rgba(255, 255, 255, .11); }
+:is(a.mm-date, .mm-film, a.mm-agenda) { text-decoration: none; }
+:is(a.mm-date, a.mm-agenda):hover, .mm-film:hover b, .mm-v-title:hover, a.mm-v-ch:hover { text-decoration: underline; text-underline-offset: 3px; }
+.mm-film, .mm-agenda { color: inherit; }
+/* Pop-up: the videos of that day */
+.panel-dialog.mm-dialog { width: min(760px, calc(100vw - 24px)); height: fit-content; max-height: min(900px, calc(100dvh - 24px)); }
+.mm-dialog[open] { display: flex; flex-direction: column; }
+.mm-dialog .panel-body { height: auto; min-height: 0; overflow-y: auto; padding: 8px 18px 18px; }
+.mm-videos { list-style: none; margin: 0; padding: 0; }
+.mm-videos li { display: grid; grid-template-columns: 3.4em minmax(0, 1fr); gap: 2px 8px; padding: 9px 0; border-bottom: 1px solid var(--line-soft, rgba(255, 255, 255, .1)); align-items: baseline; }
+.mm-v-title { color: inherit; text-decoration: none; font-weight: 600; overflow-wrap: anywhere; }
+.mm-v-ch { grid-column: 2; justify-self: start; text-decoration: none; }
 .mm-stat b { font-size: 1.7rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .mm-stat .w-sub { overflow-wrap: anywhere; }
 .mm-films { display: flex; gap: 16px; min-width: 0; }

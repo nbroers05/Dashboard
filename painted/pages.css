@@ -857,3 +857,56 @@ html.painted.tall-mode .tall .film3-actions > .cine { justify-content: flex-star
 html.painted .player .devices button { border: 1px solid var(--bd); border-radius: 7px; padding: 10px 16px; background: linear-gradient(var(--btn1), var(--btn2)); color: var(--ink); text-shadow: none; box-shadow: inset 0 1px var(--edge), 0 2px 0 var(--btnsh); font: 700 1rem/1.2 var(--words); }
 html.painted .player .devices #sp-here { background: var(--main); color: var(--at); border-color: var(--a2); }
 html.painted .player .devices button:not(#sp-here) { background: linear-gradient(#ffffff38, #ffffff1c); color: #fff; border-color: #ffffff3d; box-shadow: inset 0 1px #ffffff30, 0 2px 0 #0006; }
+
+/* ---------- In the past (since 1.27.0): the day fills the left, every year has its own button on the right ---------- */
+html.painted .mm-dialog .mm-v-title { font-weight: 700; }
+html.painted #w-memory .mm-go, html.painted #w-memory .mm-film, html.painted #w-memory .mm-year { background: linear-gradient(var(--btn1), var(--btn2)); border: 1px solid var(--bd); border-radius: 8px; box-shadow: inset 0 1px var(--edge), 0 2px 0 var(--btnsh); color: var(--ink); cursor: pointer; }
+html.painted #w-memory :is(.mm-go, .mm-film, .mm-year):hover { border-color: var(--ac); text-decoration: none; }
+html.painted #w-memory :is(.mm-go, .mm-film, .mm-year):active { transform: translateY(2px); box-shadow: inset 0 1px var(--edge); }
+html.painted #w-memory .mm-year[aria-pressed="true"] { background: var(--main); border-color: var(--a2); cursor: default; }
+html.painted #w-memory .mm-year[aria-pressed="true"] :is(b, span) { color: var(--at); }
+html.painted.tall-mode #w-memory .w-body { height: 100%; }
+html.painted.tall-mode #w-memory .mm-wrap { height: 100%; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 20px; }
+html.painted.tall-mode #w-memory .mm-main { display: grid; grid-template: auto minmax(0, 1fr) auto / auto minmax(0, 1fr); gap: 10px; align-content: stretch; min-height: 0; }
+html.painted.tall-mode #w-memory .mm-head { grid-area: 1 / 1 / 2 / -1; }
+html.painted.tall-mode #w-memory .mm-date { font-size: 1.6rem; font-weight: 700; }
+html.painted.tall-mode #w-memory .mm-films { grid-area: 2 / 1; gap: 10px; min-height: 0; }
+html.painted.tall-mode #w-memory .mm-film { width: 218px; gap: 12px; padding: 8px; align-items: center; min-width: 0; flex: 0 1 auto; }
+html.painted.tall-mode #w-memory .mm-poster { width: auto; height: 100%; max-height: 148px; aspect-ratio: 2 / 3; border-radius: 5px; }
+html.painted.tall-mode #w-memory .mm-film:nth-child(2):last-child, html.painted.tall-mode #w-memory .mm-film:has(+ .mm-film:last-child) { width: 196px; }
+html.painted.tall-mode #w-memory .mm-films:has(.mm-film:nth-child(3)) .mm-film { width: 138px; flex-direction: column; align-items: flex-start; gap: 5px; }
+html.painted.tall-mode #w-memory .mm-films:has(.mm-film:nth-child(3)) .mm-poster { height: auto; flex: 1 1 0; min-height: 0; }
+html.painted.tall-mode #w-memory .mm-films:has(.mm-film:nth-child(3)) .mm-film-txt { width: 100%; }
+html.painted #w-memory .mm-film-txt { gap: 4px; }
+html.painted #w-memory .mm-film-txt b { white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; line-height: 1.2; }
+html.painted #w-memory .mm-films:has(.mm-film:nth-child(3)) .mm-film-txt b { -webkit-line-clamp: 1; }
+html.painted.tall-mode #w-memory .mm-stats { grid-area: 2 / 2; display: grid; grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); grid-auto-rows: minmax(0, 1fr); gap: 10px; min-height: 0; max-height: none; }
+html.painted.tall-mode #w-memory .mm-main:not(:has(.mm-films)) .mm-stats { grid-column: 1 / -1; }
+html.painted.tall-mode #w-memory .mm-stat { justify-content: center; padding: 6px 14px; gap: 2px; overflow: hidden; }
+html.painted.tall-mode #w-memory .mm-stat b { font: 900 1.9rem/1.05 var(--numbers); font-stretch: 62.5%; color: var(--num); }
+html.painted.tall-mode #w-memory .mm-stats:not(:has(.mm-stat:nth-child(4))) .mm-stat b { font-size: 2.5rem; }
+html.painted.tall-mode #w-memory .mm-stat .w-sub { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html.painted.tall-mode #w-memory .mm-agenda { grid-area: 3 / 1 / 4 / -1; display: flex; gap: 10px; align-items: baseline; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html.painted.tall-mode #w-memory .mm-others { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); gap: 8px; min-height: 0; overflow: visible; }
+html.painted.tall-mode #w-memory .mm-others > .mm-label { display: none; }
+html.painted.tall-mode #w-memory .mm-year { padding: 2px 12px; gap: 10px; align-items: center; overflow: hidden; }
+html.painted.tall-mode #w-memory .mm-year b { font: 900 1.35rem/1 var(--numbers); font-stretch: 62.5%; }
+html.painted.tall-mode #w-memory .mm-year span { white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; font-size: .82rem; line-height: 1.2; color: var(--mut); }
+html.painted #w-memory .mm-year[aria-pressed="true"] > :is(b, span) { color: var(--at) !important; }
+html.painted.tall-mode #w-memory .mm-wrap { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); }
+html.painted.tall-mode #w-memory .mm-films:not(:has(.mm-film:nth-child(3))) .mm-film { width: 232px; }
+html.painted.tall-mode #w-memory .mm-films:not(:has(.mm-film:nth-child(3))) .mm-film .mm-poster { max-height: 138px; }
+html.painted.tall-mode #w-memory .mm-films:has(.mm-film:nth-child(2)):not(:has(.mm-film:nth-child(3))) .mm-film { width: 214px; gap: 9px; }
+html.painted.tall-mode #w-memory .mm-films:has(.mm-film:nth-child(2)):not(:has(.mm-film:nth-child(3))) .mm-poster { max-height: 126px; }
+html.painted.tall-mode #w-memory .mm-films:has(.mm-film:nth-child(2)) ~ .mm-stats .mm-stat b, html.painted.tall-mode #w-memory .mm-main:has(.mm-film:nth-child(2)) .mm-stats .mm-stat b { font-size: 1.9rem; }
+html.painted #w-memory .mm-film .w-sub { white-space: nowrap; font-size: .85rem; }
+/* A lot on one day: each number on one line with its name */
+html.painted.tall-mode #w-memory .mm-stats:has(.mm-stat:nth-child(4)) .mm-stat { flex-direction: row; flex-wrap: wrap; align-items: baseline; align-content: center; justify-content: flex-start; gap: 0 8px; padding: 2px 12px; }
+html.painted.tall-mode #w-memory .mm-stats:has(.mm-stat:nth-child(4)) .mm-stat .mm-label { order: 2; }
+html.painted.tall-mode #w-memory .mm-main .mm-stats:has(.mm-stat:nth-child(4)) .mm-stat b { font-size: 1.45rem; }
+html.painted.tall-mode #w-memory .mm-stats:has(.mm-stat:nth-child(4)) .mm-stat .w-sub { display: none; }
+html.painted.tall-mode #w-memory .mm-main:not(:has(.mm-films)) .mm-stats:has(.mm-stat:nth-child(4)) .mm-stat { padding: 8px 16px; }
+html.painted.tall-mode #w-memory .mm-stats:has(.mm-stat:nth-child(4)) .mm-stat { flex-wrap: nowrap; align-items: center; }
+html.painted.tall-mode #w-memory .mm-stats:has(.mm-stat:nth-child(4)) .mm-stat b { flex: none; }
+html.painted.tall-mode #w-memory .mm-stats:has(.mm-stat:nth-child(4)) .mm-stat .mm-label { min-width: 0; overflow: hidden; text-overflow: clip; }
+html.painted.tall-mode #w-memory .mm-stats:has(.mm-stat:nth-child(4)) .mm-stat:not([data-k="pc"]) .mm-label { display: none; }
