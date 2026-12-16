@@ -716,17 +716,6 @@ html.nh[data-mood="digital"] .tall.player-thin #lyrics .ly-line { font-size: 1.0
   html.nh body::before { transition: none; }
 }
 
-/* ---------- Grimsby (since 1.9.0): a picture in a paper frame, name in the serif, labels in pixels ---------- */
-html.nh #w-grimsby .gb-pic { border: 1px solid var(--line); box-shadow: var(--shadow-control); }
-html.nh #w-grimsby .gb-name { font-family: var(--font-display); font-weight: 800; color: var(--ink); }
-html.nh #w-grimsby .gb-state { font-family: var(--font-body); color: var(--ink); }
-html.nh #w-grimsby .gb-state.awake { background: var(--titlebar); border-color: var(--line); color: var(--on-eva); }
-html.nh #w-grimsby :is(.gb-label, .gb-meta) { font-family: var(--font-pixel); letter-spacing: .02em; color: var(--nh-muted); }
-html.nh #w-grimsby .gb-where { color: var(--nh-muted); }
-html.nh #w-grimsby .gb-diary { border-top-color: var(--line-soft); }
-html.nh #w-grimsby .gb-zzz { font-family: var(--font-display); }
-html.nh[data-mood="titlecard"] #w-grimsby .gb-pic { border-color: var(--line); box-shadow: none; }
-
 /* Planner v2 (1.13.0): line colours that read on the paper of Digital Future */
 html.nh[data-mood="digital"] #w-day { --dx-up: #8a6508; --dx-bed: #4a3fb0; --dx-grid: rgba(22, 19, 15, .10); --dx-vline: rgba(22, 19, 15, .22); }
 html.nh .dx-ev, html.nh .dx-tk, html.nh .dx-chip, html.nh .tk-pop { border-radius: 0; }

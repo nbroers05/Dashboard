@@ -55,11 +55,11 @@ The TMDB **API Key** (the short key, not the long Read Access Token) is in `conf
 Two of your own extensions pass data to the dashboard, only on the dashboard page:
 
 - **Episodes Left** (`Episodes Left/episodes-left`): your LiveChart list with how many episodes are left.
-- **Sterrenvoorspeller** (`Episodes Left/letterboxd-voorspeller`): your Letterboxd watchlist with predicted ratings. In `about:addons` → Sterrenvoorspeller → **Permissions**, allow `nbroers05.github.io`.
+- **Sterrenvoorspeller**, part of **Letterboxd Wide** (`letterboxd-wide/src/sterren`): your Letterboxd watchlist with predicted ratings. In `about:addons` → Letterboxd Wide → **Permissions**, allow `nbroers05.github.io`.
 
 New version: zip the **contents** of the extension folder, sign it on addons.mozilla.org as "unlisted" and install it in Firefox. Quick test: `about:debugging` → **This Firefox** → **Load Temporary Add-on** → `manifest.json`.
 
-The `sterrenvoorspeller/` folder in this repo is a copy of the extension's popup. After changing the extension, copy `lib/`, `popup/` (except `dashboard-shim.js` and `dashboard.css`) and `fonts/` again.
+The `sterrenvoorspeller/` folder in this repo is the dashboard's own copy of the old separate extension's popup. The prediction code itself lives in Letterboxd Wide (`src/sterren/`); copy changes to the formula over by hand.
 
 ## 7. Data Action (Letterboxd, cinema, feeds)
 

@@ -3,6 +3,12 @@
 Every dashboard version, newest first, one table per day. Version is `1.MINOR.PATCH` (big request = MINOR, small fix = PATCH).
 Everything before 1.0.0 (versions 1 to 0.60.2): `docs/archive/CHANGELOG-pre-1.0.md`.
 
+## 16 December 2026
+
+| Version | What |
+|---|---|
+| 1.27.1 | **Cleanup.** Grimsby is gone for good: his paused tile and its styling are removed. The docs say that the Sterrenvoorspeller now lives in Letterboxd Wide. Nothing changes on screen. |
+
 ## 15 December 2026
 
 | Version | What |
