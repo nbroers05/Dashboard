@@ -327,9 +327,15 @@ html.painted .gm-tile { font-family: var(--numbers); font-weight: 900; }
 
 /* ---------- Shop ---------- */
 html.painted .sh-card { --text: var(--ink); --muted: var(--mut); }
-html.painted :is(#sh-items, #sh-money, #sh-activity) { grid-column: 1 / -1; }
+html.painted :is(#sh-status, #sh-items, #sh-money, #sh-activity) { grid-column: 1 / -1; }
 html.painted .sh-stat { background: none; border-radius: 0; padding: 4px 12px 4px 0; }
-html.painted #sh-status .sh-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+/* shop.exe is one slim bar: open or paused, the last run, the buttons */
+html.painted:not(.phone-mode) #sh-status > .eyebrow { display: none; }
+html.painted:not(.phone-mode) #sh-status { min-height: 0; }
+html.painted:not(.phone-mode) #sh-status .sh-body { flex-flow: row wrap; align-items: center; justify-content: space-between; gap: 10px 24px; }
+html.painted #sh-status .sh-stats { display: flex; flex-wrap: wrap; gap: 10px 32px; flex: 1 1 380px; }
+html.painted #sh-status .sh-stat:last-child { flex: 1 1 200px; }
+html.painted #sh-status .sh-where { flex-basis: 100%; }
 html.painted .sh-stat b, html.painted .sh-stat.hi b { color: var(--num); font-size: 2.2rem; line-height: 1; }
 html.painted .sh-stat .w-sub { white-space: normal; }
 html.painted .sh-sub { text-transform: none; letter-spacing: 0; font-size: 1rem; color: var(--ink); }
@@ -365,7 +371,9 @@ html.painted .sh-box { border-color: var(--line); }
   html.painted .sh-thumb { width: 110px; height: 110px; }
 }
 html.painted .ci-btn { color: var(--ink); }
-html.painted:not(.phone-mode) :is(#sh-todo, #sh-status) { grid-column: span 6; }
+html.painted:not(.phone-mode) :is(#sh-todo, #sh-activity) { grid-column: span 6; }
+/* Activity is as tall as the to-dos next to it and scrolls inside */
+html.painted:not(.phone-mode) #sh-activity .sh-body { flex: 1 1 auto; }
 html.painted .ci-btn > :first-child { filter: drop-shadow(0 0 1.5px #000a); }
 html.painted .sh-nothumb { font-family: var(--numbers); font-weight: 900; font-stretch: 62.5%; }
 
@@ -471,10 +479,11 @@ html.painted.desk-mode .pt-menu-b[aria-pressed="true"] { padding-bottom: 12px; }
 html.painted.desk-mode .pt-menu-n { justify-items: start; padding-left: 16px; }
 html.painted.desk-mode .dl-rows { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 html.painted.desk-mode .sh-grid { height: auto; grid-template-rows: none; }
-html.painted.desk-mode .sh-card:is(#sh-todo, #sh-status, #sh-money, #sh-activity) { grid-column: span 4; grid-row: auto; }
-html.painted.desk-mode .sh-card:is(#sh-activity, #sh-items) { grid-column: 1 / -1; }
+html.painted.desk-mode .sh-card:is(#sh-todo, #sh-money, #sh-activity) { grid-column: span 4; grid-row: auto; }
+html.painted.desk-mode .sh-card:is(#sh-status, #sh-items) { grid-column: 1 / -1; }
 html.painted.desk-mode .sh-items { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-html.painted #sh-activity .sh-scroll { max-height: 440px; }
+html.painted.phone-mode #sh-activity .sh-scroll { max-height: 440px; }
+html.painted:not(.phone-mode) #sh-activity .sh-scroll { contain: size; flex: 1 1 auto; min-height: 300px; max-height: none; }
 @media (max-height: 820px) {
   html.painted.desk-mode body:not(.minimal) .topbar { height: 168px; }
   html.painted.desk-mode body:not(.minimal) :is(.pt-head, .tb-clock) { top: 10px; }

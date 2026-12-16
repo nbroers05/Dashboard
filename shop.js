@@ -52,8 +52,8 @@ window.DASH_SHOP = (() => {
     // Control (API key, phone sync, price changes, notes) lives in Settings › Shop since 1.17.1
     control: h('div', 'sh-body sh-settings'),
   };
-  // Painted: what you have to do comes first, the long list of items last
-  if (DASH_LOOK.on) grid.append(...['sh-todo', 'sh-status', 'sh-money', 'sh-activity', 'sh-items'].map((id) => grid.querySelector(`#${id}`)));
+  // Painted: a slim status bar, then what you have to do next to the activity, the long list of items last
+  if (DASH_LOOK.on) grid.append(...['sh-status', 'sh-todo', 'sh-activity', 'sh-money', 'sh-items'].map((id) => grid.querySelector(`#${id}`)));
   if (window.DASH_SETTINGS) DASH_SETTINGS.add({ id: 'shop', label: 'Shop', order: 55, render(el) {
     el.append(C.control);
     if (S) { try { renderControl(); } catch (e) { C.control.replaceChildren(note(`Couldn't show this: ${e.message}`)); } }
@@ -197,8 +197,10 @@ window.DASH_SHOP = (() => {
     const stat = (label, value, sub, hi) => { const s = h('div', `sh-stat${hi ? ' hi' : ''}`); s.append(h('span', 'w-sub', label), h('b', null, value), h('span', 'w-sub', sub || '')); row.append(s); };
     stat('Shop', c.paused ? 'Paused' : 'Open', c.paused && c.pausedAt ? `since ${c.pausedAt.slice(0, 16).replace('T', ' ')}` : 'Claude works during runs');
     stat('Last run', run ? ago(run.end || run.start) : 'never', run ? (run.summary || (run.actions != null ? `${run.actions} actions` : '')) : '');
-    stat('To-do', String(open), open ? 'waiting on you' : 'nothing waiting');
-    stat('Profit', eur(m.profit), m.revenue ? `${eur(m.revenue)} sold` : 'no sales yet', true);
+    if (!DASH_LOOK.on) {   // Painted shows these right below, in To-do and Money
+      stat('To-do', String(open), open ? 'waiting on you' : 'nothing waiting');
+      stat('Profit', eur(m.profit), m.revenue ? `${eur(m.revenue)} sold` : 'no sales yet', true);
+    }
     const where = source === 'demo' ? 'Demo shop (made up)' : source === 'pc' ? 'On this PC' : pcOnline() ? `PC online · synced ${ago(S.at)}` : `PC offline since ${S.at ? ago(S.at) : '?'}: what you do here waits until it's back`;
     const acts = h('div', 'sh-actions');
     acts.append(
@@ -218,7 +220,8 @@ window.DASH_SHOP = (() => {
     }
     model.onchange = async () => { if (await send('model', { model: model.value })) toast(sentMsg(`Runs now use ${model.value}`, 'Model change sent.')); };
     acts.append(model, button('Settings ›', 'ghost', () => { if (window.DASH_SETTINGS) DASH_SETTINGS.open('shop'); }));
-    C.status.replaceChildren(row, acts, h('p', `w-sub sh-where${pcOnline() || source === 'demo' ? '' : ' bad'}`, where));
+    C.status.replaceChildren(row, acts);
+    if (!DASH_LOOK.on || source !== 'pc') C.status.append(h('p', `w-sub sh-where${pcOnline() || source === 'demo' ? '' : ' bad'}`, where));
   }
 
   function renderTodo() {
