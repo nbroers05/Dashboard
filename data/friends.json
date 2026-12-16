@@ -15,6 +15,20 @@
  ],
  "logs": [
   {
+   "title": "Dune: Part Three",
+   "year": 2026,
+   "rating": 4.0,
+   "watched": "2026-12-15",
+   "rewatch": false,
+   "liked": false,
+   "link": "https://letterboxd.com/loekatheactor/film/dune-part-three/",
+   "slug": "dune-part-three",
+   "tmdbId": "1170608",
+   "poster": "https://image.tmdb.org/t/p/w342/grg52RywkcHKmxx2a8N1xWvnNyL.jpg",
+   "user": "loekatheactor",
+   "name": "Loeka"
+  },
+  {
    "title": "Gremlins",
    "year": 1984,
    "rating": 4.0,
@@ -305,20 +319,6 @@
    "slug": "karate-kid-legends",
    "tmdbId": "1011477",
    "poster": "https://a.ltrbxd.com/resized/film-poster/9/1/1/3/3/3/911333-karate-kid-legends-0-600-0-900-crop.jpg?v=b1e2bd1286",
-   "user": "loekatheactor",
-   "name": "Loeka"
-  },
-  {
-   "title": "Bubble Boy",
-   "year": 2001,
-   "rating": 2.0,
-   "watched": "2026-09-16",
-   "rewatch": false,
-   "liked": false,
-   "link": "https://letterboxd.com/loekatheactor/film/bubble-boy/",
-   "slug": "bubble-boy",
-   "tmdbId": "9683",
-   "poster": "https://a.ltrbxd.com/resized/film-poster/4/6/9/2/1/46921-bubble-boy-0-600-0-900-crop.jpg?v=9ef1717aa8",
    "user": "loekatheactor",
    "name": "Loeka"
   },

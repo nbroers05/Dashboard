@@ -1,5 +1,5 @@
 {
- "day": "2026-12-15",
+ "day": "2026-12-16",
  "sources": [
   "LantarenVenster"
  ],
@@ -32,7 +32,7 @@
      "url": "https://www.lantarenvenster.nl/programma/a-talent-for-murder/",
      "day": null,
      "next": null,
-     "until": null
+     "until": "2026-12-30"
     }
    ]
   },
@@ -130,7 +130,7 @@
      "url": "https://www.lantarenvenster.nl/programma/behemoth/",
      "day": null,
      "next": null,
-     "until": "2026-12-22"
+     "until": "2026-12-30"
     }
    ]
   },
@@ -312,7 +312,7 @@
      "url": "https://www.lantarenvenster.nl/programma/club-kid/",
      "day": null,
      "next": null,
-     "until": "2026-12-23"
+     "until": "2026-12-30"
     }
    ]
   },
@@ -452,7 +452,7 @@
      "url": "https://www.lantarenvenster.nl/programma/disneys-hexed-nl/",
      "day": null,
      "next": null,
-     "until": "2026-12-23"
+     "until": "2026-12-30"
     }
    ]
   },
@@ -583,6 +583,20 @@
    ]
   },
   {
+   "title": "Everybody To Kenmure Street",
+   "key": "everybodytokenmurestreet",
+   "poster": null,
+   "shows": [
+    {
+     "cinema": "LantarenVenster",
+     "url": "https://www.lantarenvenster.nl/programma/everybody-to-kenmure-street/",
+     "day": null,
+     "next": null,
+     "until": "2026-12-27"
+    }
+   ]
+  },
+  {
    "title": "Fatherland",
    "key": "fatherland",
    "poster": null,
@@ -592,7 +606,7 @@
      "url": "https://www.lantarenvenster.nl/programma/fatherland/",
      "day": null,
      "next": null,
-     "until": "2026-12-23"
+     "until": "2026-12-30"
     }
    ]
   },
@@ -704,7 +718,7 @@
      "url": "https://www.lantarenvenster.nl/programma/fjord/",
      "day": null,
      "next": null,
-     "until": "2026-12-23"
+     "until": "2026-12-30"
     }
    ]
   },
@@ -760,7 +774,7 @@
      "url": "https://www.lantarenvenster.nl/programma/het-geheim-van-hotel-new-york/",
      "day": null,
      "next": null,
-     "until": "2026-12-22"
+     "until": "2026-12-29"
     }
    ]
   },
@@ -816,7 +830,7 @@
      "url": "https://www.lantarenvenster.nl/programma/inception-2010/",
      "day": null,
      "next": null,
-     "until": null
+     "until": "2026-12-19"
     }
    ]
   },
@@ -1110,7 +1124,7 @@
      "url": "https://www.lantarenvenster.nl/programma/laatbloeier/",
      "day": null,
      "next": null,
-     "until": "2026-12-22"
+     "until": "2026-12-30"
     }
    ]
   },
@@ -1166,7 +1180,7 @@
      "url": "https://www.lantarenvenster.nl/programma/de-magische-jungle-5/",
      "day": null,
      "next": null,
-     "until": "2026-12-23"
+     "until": "2026-12-30"
     }
    ]
   },
@@ -1264,7 +1278,7 @@
      "url": "https://www.lantarenvenster.nl/programma/minotaur/",
      "day": null,
      "next": null,
-     "until": "2026-12-23"
+     "until": "2026-12-30"
     }
    ]
   },
@@ -1278,7 +1292,7 @@
      "url": "https://www.lantarenvenster.nl/programma/missie-muizenjacht-5/",
      "day": null,
      "next": null,
-     "until": "2026-12-23"
+     "until": "2026-12-30"
     }
    ]
   },
@@ -1292,7 +1306,7 @@
      "url": "https://www.lantarenvenster.nl/programma/mouse/",
      "day": null,
      "next": null,
-     "until": "2026-12-23"
+     "until": "2026-12-30"
     }
    ]
   },
@@ -1544,7 +1558,7 @@
      "url": "https://www.lantarenvenster.nl/programma/sneakpreview/",
      "day": null,
      "next": null,
-     "until": "2026-12-21"
+     "until": "2026-12-28"
     }
    ]
   },
@@ -1591,6 +1605,20 @@
    ]
   },
   {
+   "title": "The Breath + Spafford Campbell",
+   "key": "thebreathspaffordcampbell",
+   "poster": null,
+   "shows": [
+    {
+     "cinema": "LantarenVenster",
+     "url": "https://www.lantarenvenster.nl/programma/the-breath-spafford-campbell/",
+     "day": null,
+     "next": null,
+     "until": null
+    }
+   ]
+  },
+  {
    "title": "The Cycle of Love",
    "key": "thecycleoflove",
    "poster": null,
@@ -1600,7 +1628,7 @@
      "url": "https://www.lantarenvenster.nl/programma/the-cycle-of-love/",
      "day": null,
      "next": null,
-     "until": "2026-12-23"
+     "until": "2026-12-30"
     }
    ]
   },
@@ -1614,7 +1642,7 @@
      "url": "https://www.lantarenvenster.nl/programma/the-debut/",
      "day": null,
      "next": null,
-     "until": "2026-12-23"
+     "until": "2026-12-30"
     }
    ]
   },
@@ -1754,7 +1782,7 @@
      "url": "https://www.lantarenvenster.nl/programma/tristan-forever/",
      "day": null,
      "next": null,
-     "until": "2026-12-21"
+     "until": "2026-12-28"
     }
    ]
   },
@@ -1838,7 +1866,7 @@
      "url": "https://www.lantarenvenster.nl/programma/violette/",
      "day": null,
      "next": null,
-     "until": "2026-12-23"
+     "until": "2026-12-30"
     }
    ]
   },
@@ -1880,7 +1908,7 @@
      "url": "https://www.lantarenvenster.nl/programma/wild-horse-nine/",
      "day": null,
      "next": null,
-     "until": "2026-12-23"
+     "until": "2026-12-30"
     }
    ]
   },
