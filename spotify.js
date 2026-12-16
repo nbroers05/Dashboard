@@ -326,7 +326,9 @@
       el.idleTitle.textContent = 'Nothing playing';
       el.idleMsg.textContent = d.device ? `Spotify is open on ${d.device.name}. Start something there.` : 'Start something in Spotify.';
       el.devices.replaceChildren();
+      here.hidden = true;
     } else {
+      here.hidden = !matchMedia('(pointer: fine)').matches;   // not on a phone
       el.idleTitle.textContent = 'No active device';
       el.idleMsg.textContent = 'Open Spotify on your phone, PC or speaker, or pick a device below.';
       loadDevices();
@@ -334,6 +336,36 @@
     setState('idle');
     publish(null);
   }
+
+  // "Open Spotify on this computer": the spotify: link starts the installed app (the browser may ask once). As soon as
+  // Spotify lists this computer as a device, the music goes on there.
+  const here = $('sp-here');
+  let opening = false;
+  const hereText = here.textContent;
+  here.onclick = async () => {
+    if (opening) return;
+    opening = true;
+    here.disabled = true;
+    here.textContent = 'Opening Spotify…';
+    const computers = async () => (((await api('GET', '/me/player/devices')) || {}).devices || []).filter((d) => d.type === 'Computer' && !d.is_restricted);
+    try {
+      const before = (await computers().catch(() => [])).map((d) => d.id);
+      if (!DEMO) location.href = 'spotify:';
+      for (let i = 0; i < 15; i++) {
+        await new Promise((r) => setTimeout(r, 2000));
+        if (card.dataset.state !== 'idle' || here.hidden) return;   // already playing
+        const list = await computers().catch(() => []);
+        // A computer that just appeared; after 10 seconds also one that was already in the list
+        const d = list.find((x) => !before.includes(x.id)) || (i >= 4 && list.length === 1 ? list[0] : null);
+        if (d) return await action(() => api('PUT', '/me/player', { device_ids: [d.id], play: true }), null, 1200);
+      }
+      toast('Spotify didn\'t show up. Is it open and logged in on this computer?');
+    } finally {
+      opening = false;
+      here.disabled = false;
+      here.textContent = hereText;
+    }
+  };
 
   async function loadDevices() {
     try {
@@ -635,11 +667,20 @@
     })) };
   }
 
+  let demoNoDevice = new URLSearchParams(location.search).has('nodevice') ? {} : null;
   function demoApi(method, path) {
     const now = Date.now();
     if (demo.is_playing) demo.progress_ms = Math.min(demo.progress_ms + (now - demoAt), demo.item.duration_ms);
     demoAt = now;
     const q = new URLSearchParams(path.split('?')[1] || '');
+    // ?demo&nodevice: nothing open yet, this computer appears 5 seconds after the start button
+    if (demoNoDevice) {
+      if (opening && !demoNoDevice.at) demoNoDevice.at = now;
+      const pc = demoNoDevice.at && now - demoNoDevice.at > 5000;
+      if (path.startsWith('/me/player?')) return Promise.resolve(null);
+      if (path === '/me/player/devices') return Promise.resolve({ devices: [{ id: 'tv', name: '43" QLED', type: 'TV' }, ...(pc ? [{ id: 'pc', name: 'This PC', type: 'Computer' }] : [])] });
+      if (path === '/me/player' && method === 'PUT') { demoNoDevice = null; return Promise.resolve(null); }
+    }
     if (path.startsWith('/me/player?')) return Promise.resolve(JSON.parse(JSON.stringify(demo)));
     if (path === '/me/player/pause') demo.is_playing = false;
     else if (path === '/me/player/play') demo.is_playing = true;

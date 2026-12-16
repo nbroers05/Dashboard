@@ -853,3 +853,7 @@ html.painted .panel-dialog.wx-dialog:is([data-sky^="grey"], [data-sky^="rain"], 
 html.painted .panel-dialog.wx-dialog[data-sky$="night"] { background: linear-gradient(#0d143070, #080c20c8), #0c1238 url("art/night-wide.webp") 45% 0 / cover; }
 html.painted .wx-dialog[data-sky] .wxp-card { background: #060b2494; border: 1px solid #ffffff26; border-radius: 9px; backdrop-filter: none; -webkit-backdrop-filter: none; }
 html.painted.tall-mode .tall .film3-actions > .cine { justify-content: flex-start; }
+/* No active device: real buttons, the one for this computer first */
+html.painted .player .devices button { border: 1px solid var(--bd); border-radius: 7px; padding: 10px 16px; background: linear-gradient(var(--btn1), var(--btn2)); color: var(--ink); text-shadow: none; box-shadow: inset 0 1px var(--edge), 0 2px 0 var(--btnsh); font: 700 1rem/1.2 var(--words); }
+html.painted .player .devices #sp-here { background: var(--main); color: var(--at); border-color: var(--a2); }
+html.painted .player .devices button:not(#sp-here) { background: linear-gradient(#ffffff38, #ffffff1c); color: #fff; border-color: #ffffff3d; box-shadow: inset 0 1px #ffffff30, 0 2px 0 #0006; }

@@ -338,6 +338,9 @@ button { font: inherit; color: inherit; }
   background: var(--surface);
   cursor: pointer;
 }
+.devices > span { display: contents; }
+.devices button[hidden] { display: none; }
+.devices button:disabled { opacity: .7; cursor: default; }
 .devices button:hover { background: var(--surface-hover); }
 
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
