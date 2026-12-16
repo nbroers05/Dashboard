@@ -91,14 +91,6 @@ def log(type_, text, why="", who="noah", **extra):
         f.write(json.dumps(entry, ensure_ascii=False) + "\n")
 
 
-def key_ok():
-    """Runs must bill the shop's own API key; never fall back to Noah's Claude plan."""
-    try:
-        return KEY_FILE.read_text(encoding="utf-8").strip().startswith("sk-ant-")
-    except OSError:
-        return False
-
-
 def save_key(key):
     key = str(key or "").strip()
     if not re.fullmatch(r"sk-ant-[A-Za-z0-9_\-]{20,300}", key):
@@ -123,7 +115,7 @@ def state():
             "expenses": read_json("expenses.json", []),
             "todos": read_json("todos.json", []),
             "control": read_json("control.json", {}),
-            "apiKeyOk": key_ok(),
+            "apiKeyOk": True,   # runs use the Claude plan since 1.28.1; the phone app still warns when this is false
             "inbox": inbox_folders(),
             "sync": status(),
             "local": True,
@@ -139,7 +131,7 @@ def photo(rel):
 
 
 def start_run(model, remote=False):
-    """A shop run in a terminal (run.ps1), billed to the shop's API key. remote = nobody at the PC."""
+    """A shop run in a terminal (run.ps1), on Noah's Claude plan. remote = nobody at the PC."""
     ps = ["powershell", "-NoExit", "-ExecutionPolicy", "Bypass", "-File", str(SCRIPTS / "run.ps1"), "-Model", model]
     if remote:
         ps.append("-Remote")
@@ -274,12 +266,10 @@ def act(name, body, via="pc"):
         if name == "run":
             if ctl.get("paused"):
                 return 409, {"error": "The shop is paused. Reopen it first."}
-            if not key_ok():
-                return 409, {"error": "Add the shop's API key first (Shop › Control)."}
             model = ctl.get("runModel") if ctl.get("runModel") in MODELS else "auto"
             start_run(model, remote=remote)
             log("control", "Started a shop run" + tag,
-                f"Model {model}, billed to the shop's API key." + (" Nobody at the PC: no purchases this run." if remote else ""))
+                f"Model {model}, on the Claude plan." + (" Nobody at the PC: no purchases this run." if remote else ""))
             return 200, {"ok": True}
 
     return 404, {"error": "unknown action"}
@@ -429,7 +419,7 @@ def _payload():
             "control": {k: ctl.get(k) for k in ("paused", "pausedAt", "lastRun", "runModel", "statsAt")}
                        | {"notes": ctl.get("notes", [])[-10:], "priceChanges": [x for x in ctl.get("priceChanges", []) if not x.get("applied")]},
             "items": items, "todos": todos, "expenses": read_json("expenses.json", []),
-            "activity": read_activity()[-60:], "inbox": inbox_folders(), "apiKeyOk": key_ok(),
+            "activity": read_activity()[-60:], "inbox": inbox_folders(), "apiKeyOk": True,
         }
     body = json.dumps(p, ensure_ascii=False)
     while len(body.encode()) > 60000 and p["activity"]:      # the row limit is 64 KB

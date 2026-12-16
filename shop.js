@@ -49,7 +49,7 @@ window.DASH_SHOP = (() => {
     activity: card('sh-activity', 'Activity', 'activity.log', '記録'),
     money: card('sh-money', 'Money', 'money.xls', 'お金'),
     items: card('sh-items', 'Items', 'inventory.db', '在庫'),
-    // Control (API key, phone sync, price changes, notes) lives in Settings › Shop since 1.17.1
+    // Control (billing, phone sync, price changes, notes) lives in Settings › Shop since 1.17.1
     control: h('div', 'sh-body sh-settings'),
   };
   // Painted: a slim status bar, then what you have to do next to the activity, the long list of items last
@@ -426,21 +426,9 @@ window.DASH_SHOP = (() => {
   function renderControl() {
     const c = S.control;
     const parts = [];
-    // Billing: the shop's own API key (only on the PC; it never leaves it)
+    // Billing: Noah's Claude plan since 1.28.1 (run.ps1 never uses an API key)
     const bill = h('div', 'sh-box');
-    bill.append(h('p', 'sh-sub', 'Billing'));
-    const keyOk = S.apiKeyOk ?? (S.apiKey && S.apiKey.ok);
-    bill.append(h('p', `sh-dot${keyOk ? '' : ' bad'}`, keyOk ? 'Shop API key found' : 'No API key yet: runs won\'t start'));
-    bill.append(note('Runs are billed to the shop\'s own Anthropic API key, never your Claude plan. Set a monthly limit in the Anthropic Console.'));
-    if (source === 'pc') {
-      const f = h('form', 'sh-form');
-      const inp = h('input', 'sh-input');
-      Object.assign(inp, { type: 'password', autocomplete: 'off', placeholder: keyOk ? 'Paste a new key to replace it' : 'Paste the shop\'s API key (sk-ant-…)' });
-      inp.setAttribute('aria-label', 'Shop API key');
-      f.append(inp, h('button', 'w-btn ghost', 'Save'));
-      f.onsubmit = async (e) => { e.preventDefault(); if (!inp.value.trim()) return; if (await send('key', { key: inp.value })) { inp.value = ''; toast('Key saved on this PC'); } };
-      bill.append(f);
-    }
+    bill.append(h('p', 'sh-sub', 'Billing'), note('Runs use your Claude plan, so they share its limits with your own chats. No API key is used.'));
     parts.push(bill);
     // Sync with the phone app and other devices (only managed on the PC)
     if (source === 'pc' && S.sync) {
