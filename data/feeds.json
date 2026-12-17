@@ -4,6 +4,12 @@
    "name": "NOS",
    "items": [
     {
+     "title": "Platenlabel: zangeres Doechii had toestemming om hit van Gotye te gebruiken",
+     "link": "https://nos.nl/l/2644380",
+     "time": "2026-12-17T17:45:30+01:00",
+     "img": "https://images.cdn.nos.nl/8/G/2/R/K/v/oQcSSxAft9BwRPciLW1QUn1gEMySSGsp74JrGt4/0x0x1920x1080-1024x576.webp"
+    },
+    {
      "title": "Oekraïne: Rusland ronselt meisjes om militairen te vergiftigen tijdens nepdates",
      "link": "https://nos.nl/l/2644376",
      "time": "2026-12-17T17:19:45+01:00",
@@ -86,12 +92,6 @@
      "link": "https://nos.nl/l/2644341",
      "time": "2026-12-17T12:58:10+01:00",
      "img": "https://images.cdn.nos.nl/4/3/Q/K/E/k/P2WYGxpTXqngb6gbm6j8AaHSH3EUPqERQo4sRDA/8x468x3984x2241-1024x576.webp"
-    },
-    {
-     "title": "EU-boete van 1,9 miljard euro voor TikTok vanwege verslavende app, grootste bedrag ooit",
-     "link": "https://nos.nl/l/2644330",
-     "time": "2026-12-17T12:00:30+01:00",
-     "img": "https://images.cdn.nos.nl/8/C/o/B/6/a/EswW2e7fxgGyvTB7XX5QCVmvQdgq1Q4oymfjk3o/8x4x3984x2241-1024x576.webp"
     }
    ]
   },
@@ -194,6 +194,18 @@
    "name": "NU.nl",
    "items": [
     {
+     "title": "Geweld tegen sekswerkers blijft onder de radar: slechts 4 procent doet aangifte",
+     "link": "https://www.nu.nl/binnenland/6420251/geweld-tegen-sekswerkers-blijft-onder-de-radar-slechts-4-procent-doet-aangifte.html",
+     "time": "2026-12-17T17:49:58+01:00",
+     "img": "https://images.nu.nl/m/x1sxpgvat42z_sqr256/1616/1038/2991/2991/geweld-tegen-sekswerkers-blijft-onder-de-radar-slechts-4-procent-doet-aangifte.jpg"
+    },
+    {
+     "title": "Goed nieuws voor wintersporters: vakantie in Alpen start met sneeuw en föhnwind",
+     "link": "https://www.nu.nl/buitenland/6420249/goed-nieuws-voor-wintersporters-vakantie-in-alpen-start-met-sneeuw-en-fohnwind.html",
+     "time": "2026-12-17T17:32:21+01:00",
+     "img": "https://images.nu.nl/m/y8ox0suaqz2e_sqr256/905/0/3800/3800/goed-nieuws-voor-wintersporters-vakantie-in-alpen-start-met-sneeuw-en-fohnwind.jpg"
+    },
+    {
      "title": "Corrupte gemeenteambtenaar die adresgegevens verkocht krijgt 9 jaar cel",
      "link": "https://www.nu.nl/misdaad/6420227/corrupte-gemeenteambtenaar-die-adresgegevens-verkocht-krijgt-9-jaar-cel.html",
      "time": "2026-12-17T16:58:44+01:00",
@@ -206,10 +218,10 @@
      "img": "https://images.nu.nl/m/hjlxa5pa8v44_sqr256/844/0/3840/3840/trump-zegt-vrijgave-epstein-files-keer-op-keer-te-vetoen-maar-dat-kan-hij-niet.jpg"
     },
     {
-     "title": "17-jarige verdacht van moord of doodslag bij steekpartij Dordrecht, andere verdachte vrij",
-     "link": "https://www.nu.nl/binnenland/6420239/17-jarige-verdacht-van-moord-of-doodslag-bij-steekpartij-dordrecht-andere-verdachte-vrij.html",
+     "title": "Verdachte dodelijke steekpartij Dordrecht langer vast, andere op vrije voeten",
+     "link": "https://www.nu.nl/binnenland/6420239/verdachte-dodelijke-steekpartij-dordrecht-langer-vast-andere-op-vrije-voeten.html",
      "time": "2026-12-17T16:16:56+01:00",
-     "img": "https://images.nu.nl/m/kqaxzg1a0cx5_sqr256/306/0/4603/4603/17-jarige-verdacht-van-moord-of-doodslag-bij-steekpartij-dordrecht-andere-verdachte-vrij.jpg"
+     "img": "https://images.nu.nl/m/kqaxzg1a0cx5_sqr256/306/0/4603/4603/verdachte-dodelijke-steekpartij-dordrecht-langer-vast-andere-op-vrije-voeten.jpg"
     },
     {
      "title": "ADO-directeur Mark Wotte heeft ziekte van Parkinson en doet stap terug",
@@ -260,28 +272,16 @@
      "img": "https://images.nu.nl/m/yqaxe4aau1yk_sqr256/188/0/555/555/getuige-filmt-striptease-tijdens-sinterklaasfeest-op-militaire-school-in-brussel.jpg"
     },
     {
-     "title": "Live | WK darts | Vreugde bij Van Duijvenbode na zege, Bunting nu in actie",
-     "link": "https://www.nu.nl/darts/6420180/wk-darts-vreugde-bij-van-duijvenbode-na-zege-bunting-nu-in-actie.html",
+     "title": "Live | WK darts | Vreugde bij Van Duijvenbode na zege in openingspartij",
+     "link": "https://www.nu.nl/darts/6420180/wk-darts-vreugde-bij-van-duijvenbode-na-zege-in-openingspartij.html",
      "time": "2026-12-17T13:26:39+01:00",
-     "img": "https://images.nu.nl/m/cqnxec6aho7y_sqr256/1393/0/3709/3709/wk-darts-vreugde-bij-van-duijvenbode-na-zege-bunting-nu-in-actie.jpg"
+     "img": "https://images.nu.nl/m/cqnxec6aho7y_sqr256/1393/0/3709/3709/wk-darts-vreugde-bij-van-duijvenbode-na-zege-in-openingspartij.jpg"
     },
     {
      "title": "Khloé Kardashians bedrijf moet miljoenen betalen aan ex-werknemer met kanker",
      "link": "https://www.nu.nl/achterklap/6420203/khloe-kardashians-bedrijf-moet-miljoenen-betalen-aan-ex-werknemer-met-kanker.html",
      "time": "2026-12-17T13:15:56+01:00",
      "img": "https://images.nu.nl/m/v7cx32ga5wbq_sqr256/0/266/3486/3486/khloe-kardashians-bedrijf-moet-miljoenen-betalen-aan-ex-werknemer-met-kanker.jpg"
-    },
-    {
-     "title": "Duizenden gestolen boodschappen gevonden op Brabantse vakantieparken",
-     "link": "https://www.nu.nl/binnenland/6420205/duizenden-gestolen-boodschappen-gevonden-op-brabantse-vakantieparken.html",
-     "time": "2026-12-17T13:07:32+01:00",
-     "img": "https://images.nu.nl/m/zgoxnwdatm6y_sqr256/0/0/1440/1440/duizenden-gestolen-boodschappen-gevonden-op-brabantse-vakantieparken.jpg"
-    },
-    {
-     "title": "Speciale politieteams krijgen tijdens jaarwisseling nieuw luchtdrukwapen",
-     "link": "https://www.nu.nl/binnenland/6420207/speciale-politieteams-krijgen-tijdens-jaarwisseling-nieuw-luchtdrukwapen.html",
-     "time": "2026-12-17T12:31:24+01:00",
-     "img": "https://images.nu.nl/m/lpqxymwa9q90_sqr256/1187/0/4032/4032/speciale-politieteams-krijgen-tijdens-jaarwisseling-nieuw-luchtdrukwapen.jpg"
     }
    ]
   }
