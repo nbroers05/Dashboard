@@ -4,6 +4,18 @@
    "name": "NOS",
    "items": [
     {
+     "title": "Harvey Goldsmith, 'hoeksteen van de Britse popmuziek', overleden",
+     "link": "https://nos.nl/l/2644452",
+     "time": "2026-12-18T07:55:47+01:00",
+     "img": "https://images.cdn.nos.nl/5/7/o/D/F/W/SKQ8sAKhj4Vadsi8ZK1A8ossDMwuVLDBDh63dK3/1080x1336x1568x882-1024x576.webp"
+    },
+    {
+     "title": "'Hackers van ander land maakten onderzoeksgegevens TU Delft buit'",
+     "link": "https://nos.nl/l/2644451",
+     "time": "2026-12-18T07:51:56+01:00",
+     "img": "https://images.cdn.nos.nl/2/A/n/f/X/F/KiSAbGxWNUjk51hWGF3tMQtwSS8kZPpnmjfYiLT/8x4x3984x2241-1024x576.webp"
+    },
+    {
      "title": "Verdachte (15) in zaak van mishandeling Chinese kok in New York vrijgelaten",
      "link": "https://nos.nl/l/2644449",
      "time": "2026-12-18T07:28:11+01:00",
@@ -80,18 +92,6 @@
      "link": "https://nos.nl/l/2644415",
      "time": "2026-12-17T21:02:54+01:00",
      "img": "https://images.cdn.nos.nl/6/5/7/y/H/J/mtUyiFwZUV5BuVwxRnKFsHjHqcV22ZCNBAfZ3kC/1019x2x2976x1674-1024x576.webp"
-    },
-    {
-     "title": "Indonesië versoepelt regels rondom doodstraf, maar kritiek blijft",
-     "link": "https://nos.nl/l/2644414",
-     "time": "2026-12-17T20:56:21+01:00",
-     "img": "https://images.cdn.nos.nl/7/6/G/D/d/7/GzP7S77RLN71QZPNn4npRA2hUrwQyKWdzKarFb6/8x52x3984x2241-1024x576.webp"
-    },
-    {
-     "title": "Groningen faliekant tegen 'kleine' kerncentrale, Gelderland juist positief",
-     "link": "https://nos.nl/l/2644413",
-     "time": "2026-12-17T20:55:29+01:00",
-     "img": "https://images.cdn.nos.nl/6/6/n/L/2/V/f6hpCkDiZPPcmHsMoFLmYTtxzHo3QryDZSLkLwc/17x194x544x306-544x306.webp"
     }
    ]
   },
@@ -194,6 +194,12 @@
    "name": "NU.nl",
    "items": [
     {
+     "title": "Justin Timberlake als kind misbruikt door predikant van kinderopvang",
+     "link": "https://www.nu.nl/muziek/6420295/justin-timberlake-als-kind-misbruikt-door-predikant-van-kinderopvang.html",
+     "time": "2026-12-18T07:38:11+01:00",
+     "img": "https://images.nu.nl/m/oyexeiqasty8_sqr256/1104/0/4000/4000/justin-timberlake-als-kind-misbruikt-door-predikant-van-kinderopvang.jpg"
+    },
+    {
      "title": "Omwonenden Schiphol hopen op ingrijpen rechter: 'We zijn echt het afvoerputje'",
      "link": "https://www.nu.nl/binnenland/6420221/omwonenden-schiphol-hopen-op-ingrijpen-rechter-we-zijn-echt-het-afvoerputje.html",
      "time": "2026-12-18T07:02:36+01:00",
@@ -252,12 +258,6 @@
      "link": "https://www.nu.nl/opmerkelijk/6420264/sicilie-gaat-jongeren-500-euro-betalen-om-langer-op-het-eiland-te-blijven.html",
      "time": "2026-12-17T21:47:45+01:00",
      "img": "https://images.nu.nl/m/ukgxpywaadkg_sqr256/342/0/681/681/sicilie-gaat-jongeren-500-euro-betalen-om-langer-op-het-eiland-te-blijven.jpg"
-    },
-    {
-     "title": "Video | Ajax-spits Tolu slaat speler van Getafe en krijgt al na drie minuten rood",
-     "link": "https://www.nu.nl/333333/video/ajax-spits-tolu-slaat-speler-van-getafe-en-krijgt-al-na-drie-minuten-rood.html",
-     "time": "2026-12-17T21:21:23+01:00",
-     "img": "https://images.nu.nl/m/90xxsjaa1fom_sqr256/30/0/281/281/ajax-spits-tolu-slaat-speler-van-getafe-en-krijgt-al-na-drie-minuten-rood.jpg"
     },
     {
      "title": "Deense politie treft bij controle zeven rendieren aan in bestelbusje",
@@ -390,7 +390,132 @@
   }
  ],
  "youtube": {
-  "channels": [],
-  "videos": []
+  "channels": [
+   "Patrick (H) Willems",
+   "The Yard",
+   "Ken"
+  ],
+  "videos": [
+   {
+    "title": "We’re making the Best Game Ever | The Yard",
+    "channel": "The Yard",
+    "link": "https://www.youtube.com/watch?v=OTyiMadNAB8",
+    "thumb": "https://i.ytimg.com/vi/OTyiMadNAB8/mqdefault.jpg",
+    "time": "2026-12-17T18:32:44+00:00",
+    "short": false
+   },
+   {
+    "title": "clash puzzles are braindead",
+    "channel": "Ken",
+    "link": "https://www.youtube.com/watch?v=L45auePKkVs",
+    "thumb": "https://i.ytimg.com/vi/L45auePKkVs/mqdefault.jpg",
+    "time": "2026-12-17T12:25:28+00:00",
+    "short": false
+   },
+   {
+    "title": "aiden reads a swedish message in supers chat.. #theyardpodcast #ludwig #podcast",
+    "channel": "The Yard",
+    "link": "https://www.youtube.com/shorts/NO827VhTVX0",
+    "thumb": "https://i.ytimg.com/vi/NO827VhTVX0/mqdefault.jpg",
+    "time": "2026-12-16T22:19:04+00:00",
+    "short": true
+   },
+   {
+    "title": "The Insane Epic Saga of Oasis",
+    "channel": "Patrick (H) Willems",
+    "link": "https://www.youtube.com/watch?v=_oDD4BGYWBQ",
+    "thumb": "https://i.ytimg.com/vi/_oDD4BGYWBQ/mqdefault.jpg",
+    "time": "2026-12-16T19:08:24+00:00",
+    "short": false
+   },
+   {
+    "title": "I'm really sorry",
+    "channel": "Ken",
+    "link": "https://www.youtube.com/watch?v=IGeaIxtslHQ",
+    "thumb": "https://i.ytimg.com/vi/IGeaIxtslHQ/mqdefault.jpg",
+    "time": "2026-12-16T10:00:33+00:00",
+    "short": false
+   },
+   {
+    "title": "Back on the Force | Yard D&D | S1E71",
+    "channel": "The Yard",
+    "link": "https://www.youtube.com/watch?v=OUDWed0Fmrk",
+    "thumb": "https://i.ytimg.com/vi/OUDWed0Fmrk/mqdefault.jpg",
+    "time": "2026-12-15T16:00:25+00:00",
+    "short": false
+   },
+   {
+    "title": "simple equation",
+    "channel": "Ken",
+    "link": "https://www.youtube.com/watch?v=O0ns8cRzuOU",
+    "thumb": "https://i.ytimg.com/vi/O0ns8cRzuOU/mqdefault.jpg",
+    "time": "2026-12-15T14:30:33+00:00",
+    "short": false
+   },
+   {
+    "title": "this NPC sounds like someone.. #theyardpodcast #ludwig #podcast",
+    "channel": "The Yard",
+    "link": "https://www.youtube.com/shorts/-ESXbMlNeGc",
+    "thumb": "https://i.ytimg.com/vi/-ESXbMlNeGc/mqdefault.jpg",
+    "time": "2026-12-14T20:27:58+00:00",
+    "short": true
+   },
+   {
+    "title": "I'm a genius",
+    "channel": "Ken",
+    "link": "https://www.youtube.com/watch?v=n2OmPgQuctc",
+    "thumb": "https://i.ytimg.com/vi/n2OmPgQuctc/mqdefault.jpg",
+    "time": "2026-12-14T12:11:29+00:00",
+    "short": false
+   },
+   {
+    "title": "crown series",
+    "channel": "Ken",
+    "link": "https://www.youtube.com/watch?v=avwEwjyuhrY",
+    "thumb": "https://i.ytimg.com/vi/avwEwjyuhrY/mqdefault.jpg",
+    "time": "2026-12-14T07:23:26+00:00",
+    "short": false
+   },
+   {
+    "title": "slime couldn't sleep at fast53 #theyardpodcast #ludwig #podcast",
+    "channel": "The Yard",
+    "link": "https://www.youtube.com/shorts/3MsCAUl7Cm8",
+    "thumb": "https://i.ytimg.com/vi/3MsCAUl7Cm8/mqdefault.jpg",
+    "time": "2026-12-13T00:08:29+00:00",
+    "short": true
+   },
+   {
+    "title": "My Movie Is Coming To A Theater Near You",
+    "channel": "Patrick (H) Willems",
+    "link": "https://www.youtube.com/watch?v=ErhwzAtpPPk",
+    "thumb": "https://i.ytimg.com/vi/ErhwzAtpPPk/mqdefault.jpg",
+    "time": "2026-11-17T17:47:07+00:00",
+    "short": false
+   },
+   {
+    "title": "How Did Interstellar Become Every Dude's Favorite Movie?",
+    "channel": "Patrick (H) Willems",
+    "link": "https://www.youtube.com/watch?v=f5iyzbgBTgA",
+    "thumb": "https://i.ytimg.com/vi/f5iyzbgBTgA/mqdefault.jpg",
+    "time": "2026-11-03T14:14:19+00:00",
+    "short": false
+   },
+   {
+    "title": "Is This The Best Directed Movie Ever?",
+    "channel": "Patrick (H) Willems",
+    "link": "https://www.youtube.com/watch?v=_t76HmE8ib4",
+    "thumb": "https://i.ytimg.com/vi/_t76HmE8ib4/mqdefault.jpg",
+    "time": "2026-09-15T13:11:42+00:00",
+    "short": false
+   },
+   {
+    "title": "Come See My New Film In Theaters",
+    "channel": "Patrick (H) Willems",
+    "link": "https://www.youtube.com/watch?v=uuMbBWR-2Xg",
+    "thumb": "https://i.ytimg.com/vi/uuMbBWR-2Xg/mqdefault.jpg",
+    "time": "2026-09-04T22:53:08+00:00",
+    "short": false
+   }
+  ]
  }
 }
