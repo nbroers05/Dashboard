@@ -61,9 +61,9 @@ New version: zip the **contents** of the extension folder, sign it on addons.moz
 
 The `sterrenvoorspeller/` folder in this repo is the dashboard's own copy of the old separate extension's popup. The prediction code itself lives in Letterboxd Wide (`src/sterren/`); copy changes to the formula over by hand.
 
-## 7. Data Action (Letterboxd, cinema, feeds)
+## 7. Data Action (Letterboxd, cinema)
 
-The Action "Dashboard data" runs twice an hour and writes `data/*.json` (Letterboxd for you and friends, LantarenVenster, news/film/YouTube feeds). It needs the secret `TMDB_API_KEY` (step 5). Run it by hand: repo → **Actions** → **Dashboard data** → **Run workflow**.
+The Action "Dashboard data" runs every hour and writes `data/*.json` (Letterboxd for you and friends, LantarenVenster). It needs the secret `TMDB_API_KEY` (step 5). Run it by hand: repo → **Actions** → **Dashboard data** → **Run workflow**.
 
 ## 8. Phone notifications, media and Google tokens (the helper)
 

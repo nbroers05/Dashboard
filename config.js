@@ -23,23 +23,6 @@ window.DASHBOARD_CONFIG = {
     breakMinutes: 10,
     playlist: '43DsRhxuUHK4mphwDGEs2L', // study playlist
   },
-  // ---------- Feeds (only for the phone app since 1.29.0; the Feeds page here is gone) ----------
-  // The GitHub Action fetches news, film news and YouTube every half hour (data/feeds.json); keep the format exactly like this.
-  newsFeeds: [
-    { name: 'NOS', url: 'https://feeds.nos.nl/nosnieuwsalgemeen' },
-    { name: 'NOS Sport', url: 'https://feeds.nos.nl/nossportalgemeen' },
-    { name: 'NU.nl', url: 'https://www.nu.nl/rss/Algemeen' },
-  ],
-  // Film news (replaces Reddit: Reddit doesn't allow new API apps anymore). More sources are fine, same format.
-  filmFeeds: [
-    { name: 'Letterboxd Journal', url: 'https://letterboxd.com/journal/rss/' },
-  ],
-  // YouTube channels: id = channel ID (starts with UC, 24 characters; it's in the channel page's source as "channelId")
-  youtubeChannels: [
-    { name: 'Patrick (H) Willems', id: 'UCF1fG3gT44nGTPU2sVLoFWg' },
-    { name: 'The Yard', id: 'UCGbg3DjQdcqWwqOLHpYHXIg' },
-    { name: 'Ken', id: 'UCiFOL6V9KbvxfXvzdFSsqCw' }, // @kenforrest
-  ],
   // Fast sync (since 1.1.0, sync.js): own Supabase project "dashboard", separate from the planner. README "Supabase".
   // url and anonKey from Supabase › Project Settings › API (the anon/publishable key is meant to be public; the
   // security is in supabase.sql). email = the dashboard's account; it may be an address you use nowhere else,
