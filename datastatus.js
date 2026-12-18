@@ -131,9 +131,6 @@ window.DASH_DATA_STATUS = (() => {
     const hOk = G && G.healthToken();
     row('Google Health', 'Steps (own token)', hOk ? ['linked', 'ok'] : G && G.healthEverGranted() ? ['expired', 'warn'] : ['not linked', 'bad'],
       ...(G ? [btn(hOk ? 'Again' : 'Link', () => G.connectHealth(), !!hOk)] : []));
-    const td = store.get('feeds.twelvedata');
-    row('Twelve Data', 'Prices in Feeds › Markets (free key from twelvedata.com)', td ? ['set', 'ok'] : ['no key', 'off'],
-      keyForm(td ? 'Key saved (empty = remove)' : 'API key', (v) => lsSet('feeds.twelvedata', v)));
     const helper = row('Helper on this PC', 'Phone notifications, media, Google tokens, wishes (helper/start.bat)', ['checking…', 'off']);
     const ctl = new AbortController();
     setTimeout(() => ctl.abort(), 2500);

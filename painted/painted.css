@@ -34,11 +34,9 @@ html.painted[data-art="field"] { --tt: #1a2410; --ts: #fff7cfd0; }
 html.painted[data-art="water"] { --ts: #020d14; }
 html.painted[data-art="shade"] { --ts: #15352fe0; }
 html.painted[data-art="sea"] { --ts: #04283fd9; }
-html.painted[data-art="street"] { --ts: #0a2b4de6; }
-html.painted[data-art="night"] { --ts: #050a2c; }
 html.painted[data-art="market"] { --ts: #0a2a1ee6; }
 /* In the evening the bright paintings get darker; the goldfish water and the night sky already are */
-html.painted[data-unit="red"]:not([data-art="water"], [data-art="night"]) { --dim: #070b26a6; }
+html.painted[data-unit="red"]:not([data-art="water"]) { --dim: #070b26a6; }
 
 /* ---------- Page ---------- */
 html.painted body { font-family: var(--words); line-height: 1.35; color: var(--ink); background: var(--ph); font-variant-numeric: tabular-nums; }
@@ -72,7 +70,7 @@ html.painted :is(.w-sub, .muted, .artist, .times, .w-note, .meta, .w-label, .ws-
 html.painted :is(.w-label, .ws-head, .ci-label, .mm-label) { font-size: .85rem; font-weight: 400; letter-spacing: 0; text-transform: none; }
 html.painted .w-note { line-height: 1.45; }
 /* Big numbers: narrow and heavy */
-html.painted :is(.w-big, .hl-num, .ah-month b, .ah-pay b, .film-score, .cine-score, .f1-count, .hl-stat b, .md-kpi b, .dl-big, .sh-stat b),
+html.painted :is(.w-big, .hl-num, .ah-month b, .ah-pay b, .film-score, .cine-score, .f1-count, .hl-stat b, .md-kpi b, .sh-stat b),
 html.painted.serif-nums :is(.w-big, .hl-num, .ah-month b, .ah-pay b, .film-score, .cine-score, .f1-count, .hl-stat b) {
   font-family: var(--numbers); font-weight: 900; font-stretch: 62.5%; letter-spacing: -.01em; line-height: .95; color: var(--num);
 }
@@ -83,17 +81,16 @@ html.painted .has-late::before { content: ""; position: absolute; left: 0; right
 html.painted .tile.has-late { padding-top: 22px; }
 
 /* ---------- Buttons: main, normal, plain text ---------- */
-html.painted :is(.w-btn, .pill-btn, .cal-nav-btn, .ph-btn, .btn, .dx-btn, .tk-btn, .fd-tabs button, .md-period button, .seg button, .st-tab, .desk-tabbar button, .pt-names-in button, .dl-play, .tb-focus, .tb-min, .th-auto) {
+html.painted :is(.w-btn, .pill-btn, .cal-nav-btn, .ph-btn, .btn, .dx-btn, .tk-btn, .fd-tabs button, .md-period button, .seg button, .st-tab, .desk-tabbar button, .pt-names-in button, .tb-focus, .tb-min, .th-auto) {
   min-height: 40px; padding: 0 14px; border: 1px solid var(--bd); border-radius: 7px;
   background: linear-gradient(var(--btn1), var(--btn2)); color: var(--ink);
   box-shadow: inset 0 1px var(--edge), 0 3px 0 var(--btnsh);
   font: 700 .92rem/1.2 var(--words); letter-spacing: 0; text-transform: none; text-decoration: none; filter: none; opacity: 1; cursor: pointer;
 }
-html.painted a:is(.w-btn, .pill-btn, .dl-play) { display: inline-flex; align-items: center; justify-content: center; }
-html.painted :is(.w-btn, .pill-btn, .cal-nav-btn, .btn, .dx-btn, .fd-tabs button, .md-period button, .seg button, .st-tab, .desk-tabbar button, .pt-names-in button, .dl-play, .tb-focus, .tb-min):hover { filter: brightness(1.06); }
-html.painted :is(.w-btn, .pill-btn, .cal-nav-btn, .btn, .dx-btn, .fd-tabs button, .md-period button, .seg button, .st-tab, .desk-tabbar button, .pt-names-in button, .dl-play, .tb-focus, .tb-min):active { transform: translateY(2px); box-shadow: inset 0 1px 3px #0006, 0 1px 0 var(--btnsh); }
-html.painted :is(.pill-btn, .btn.pill, .w-btn.main, .dl-play,
-  :is(.fd-tabs button, .md-period button, .seg button, .dx-btn, .tb-focus, .pt-names-in button)[aria-pressed="true"], .st-tab[aria-selected="true"], .desk-tabbar button[aria-selected="true"], .pt-names-in button[aria-current="true"], .th-auto[aria-pressed="true"]) {
+html.painted a:is(.w-btn, .pill-btn) { display: inline-flex; align-items: center; justify-content: center; }
+html.painted :is(.w-btn, .pill-btn, .cal-nav-btn, .btn, .dx-btn, .fd-tabs button, .md-period button, .seg button, .st-tab, .desk-tabbar button, .pt-names-in button, .tb-focus, .tb-min):hover { filter: brightness(1.06); }
+html.painted :is(.w-btn, .pill-btn, .cal-nav-btn, .btn, .dx-btn, .fd-tabs button, .md-period button, .seg button, .st-tab, .desk-tabbar button, .pt-names-in button, .tb-focus, .tb-min):active { transform: translateY(2px); box-shadow: inset 0 1px 3px #0006, 0 1px 0 var(--btnsh); }
+html.painted :is(.pill-btn, .btn.pill, .w-btn.main, :is(.fd-tabs button, .md-period button, .seg button, .dx-btn, .tb-focus, .pt-names-in button)[aria-pressed="true"], .st-tab[aria-selected="true"], .desk-tabbar button[aria-selected="true"], .pt-names-in button[aria-current="true"], .th-auto[aria-pressed="true"]) {
   background: var(--main); color: var(--at); border-color: var(--a2); box-shadow: inset 0 1px #fff6, 0 3px 0 var(--a2);
 }
 html.painted :is(.w-btn, .pill-btn, .btn):disabled { opacity: .45; cursor: default; }
@@ -112,15 +109,15 @@ html.painted ::placeholder { color: var(--mut); opacity: 1; }
 html.painted :is(input[type="checkbox"], input[type="radio"], input[type="range"]) { accent-color: var(--a); }
 
 /* ---------- Lists: rows with a thin line in between ---------- */
-html.painted :is(.al-item, .ml-item, .ds-row, .cv-item, .td-item, .ws-item, .ws-list li, .fd-item, .fd-film-item, .fd-mkt-row, .tk-item, .tk-row, .fr-item, .sh-row) {
+html.painted :is(.al-item, .ml-item, .ds-row, .cv-item, .td-item, .ws-item, .ws-list li, .tk-item, .tk-row, .fr-item, .sh-row) {
   border: 0; border-top: 1px solid var(--line); border-radius: 0; background: none; box-shadow: none; color: var(--ink);
 }
-html.painted :is(button.al-item, a.fd-item, a.fd-film-item):hover { background: color-mix(in srgb, var(--ac) 9%, transparent); }
+html.painted :is(button.al-item):hover { background: color-mix(in srgb, var(--ac) 9%, transparent); }
 html.painted :is(.u-late .cv-when, .u-red .cv-when, .td-late, .late .tk-when, .tk-late) { color: var(--red); font-weight: 700; }
 html.painted .u-orange .cv-when { color: var(--mut); }
 html.painted .lv-urgent :is(b, strong) { color: var(--ink); }
 /* Round tick */
-html.painted :is(.cv-check, .td-check, .tk-check, .dl-tick) {
+html.painted :is(.cv-check, .td-check, .tk-check) {
   width: 27px; height: 27px; border-radius: 50%; border: 2px solid var(--bd); background: var(--well); box-shadow: inset 0 2px 3px #0003; color: transparent;
 }
 
@@ -172,7 +169,7 @@ html.painted .rail.dock .rail-btn { border-radius: 10px; }
 html.painted .rail.dock .rail-btn::before { display: none; }
 html.painted .rail.dock .rail-btn svg { width: 27px; height: 27px; }
 html.painted .rail.dock .rail-lbl { font: 700 .95rem/1 var(--words); }
-html.painted :is(.rail-dot, .dock-badge) { background: #d8131b; box-shadow: none; }
+html.painted :is(.dock-badge) { background: #d8131b; box-shadow: none; }
 
 /* ---------- Pop-ups ---------- */
 html.painted .panel-dialog { border: 1px solid var(--bd); border-radius: 10px; background: var(--tile); color: var(--ink); box-shadow: inset 0 1px var(--edge), 0 24px 60px #000a; }
@@ -214,7 +211,7 @@ html.painted :is(#w-alerts, #w-canvas) { border-color: var(--bd) !important; }
 /* No capitals with wide spacing anywhere: the big title does the shouting */
 html.painted body * { text-transform: none; letter-spacing: normal; }
 html.painted .tile { --dx-red: var(--a); }
-html.painted .tile :is(li, p, .sp-item, .film-info, .film3-txt, .fd-item) a:not(.w-btn) { color: inherit; }
+html.painted .tile :is(li, p, .sp-item, .film-info, .film3-txt) a:not(.w-btn) { color: inherit; }
 html.painted .pt-balloon { display: none; }
 html.painted .pt-bday .pt-balloon { display: inline; }
 html.painted .tile :is(.fr-name, .film3-rank) { color: #fff; }

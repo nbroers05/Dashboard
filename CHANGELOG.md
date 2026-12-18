@@ -3,6 +3,12 @@
 Every dashboard version, newest first, one table per day. Version is `1.MINOR.PATCH` (big request = MINOR, small fix = PATCH).
 Everything before 1.0.0 (versions 1 to 0.60.2): `docs/archive/CHANGELOG-pre-1.0.md`.
 
+## 18 December 2026
+
+| Version | What |
+|---|---|
+| 1.29.0 | **Feeds and Games are gone.** You didn't use them. The tabs are now Today, Planner, Data, Shop and Settings (no Shop on the phone). The daily puzzles went too, with their badge and the "puzzles left" line at the top, and so did the Twelve Data key in Settings. The phone app keeps its own Feeds filter. Old puzzle scores are not deleted. |
+
 ## 16 December 2026
 
 | Version | What |

@@ -8,12 +8,12 @@
 //   opens their pop-up/page. Data via DASH_WEATHER, DASH_DAYLINE, DASH_CANVAS, DASH.allAlerts(), DASH_CHECKIN.
 // - Agenda: own list per day with a day strip (dots per category), a countdown for a deadline today and
 //   a rain check under AH shifts; "Week" shows the normal agenda (calendar.js) in week view.
-// - Media: big player + lyrics, filter chips (All/Film/Series/F1, Feeds opens the Feeds page), film with
+// - Media: big player + lyrics, filter chips (All/Film/Series/F1), film with
 //   a Last watched tab, Episodes, F1, friends, Spotify month.
 // - Data: check-in (fill in only), key numbers (Spotify and PC hours this week, AH this month, outside, steps),
 //   a spot for Memory Lane, health, and "All charts" to My data.
 // Mini player above the tab bar (not on Media) while Spotify has something. Tab in phone.tab and in the address
-// (#today, #agenda, #media, #data), so the back button works; other addresses (#checkin-…, #feeds, #canvas) stay
+// (#today, #agenda, #media, #data), so the back button works; other addresses (#checkin-…, #canvas) stay
 // with their own script. The old address #vandaag still works.
 window.DASH_PHONE = (() => {
   const { h, store, fmtTime, startOfDay, addDays, startOfWeek, isAH, dec } = DASH;
@@ -24,16 +24,14 @@ window.DASH_PHONE = (() => {
     agenda: '<svg viewBox="0 0 24 24"><path d="M7 2h2v2h6V2h2v2h2a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2V2zM5 9v10h14V9H5zm2 2h4v4H7v-4z"/></svg>',
     media: '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7L8 5z"/></svg>',
     data: '<svg viewBox="0 0 24 24"><path d="M5 13h3v7H5v-7zm5.5-5h3v12h-3V8zM16 3h3v17h-3V3z"/></svg>',
-    feeds: '<svg viewBox="0 0 24 24"><path d="M4 4h13v14a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2V4zm15 4h2v10a2 2 0 0 1-2 2V8zM7 7v3h7V7H7zm0 5v2h7v-2H7zm0 4v2h7v-2H7z"/></svg>',
-    games: '<svg viewBox="0 0 24 24"><path d="M6 8h12a4 4 0 0 1 4 4v3a3 3 0 0 1-5.4 1.8L15 15H9l-1.6 1.8A3 3 0 0 1 2 15v-3a4 4 0 0 1 4-4zm1 2v1.5H5.5v1.5H7v1.5h1.5V13H10v-1.5H8.5V10H7zm9.5 1a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm2 2a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"/></svg>',
     settings: '<svg viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94s-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96a7 7 0 0 0-1.62-.94l-.36-2.54a.48.48 0 0 0-.48-.41h-3.84a.47.47 0 0 0-.47.41l-.36 2.54a7.4 7.4 0 0 0-1.62.94l-2.39-.96a.48.48 0 0 0-.59.22L2.74 8.87a.47.47 0 0 0 .12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54a7 7 0 0 0 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32a.48.48 0 0 0-.12-.61l-2.01-1.58zM12 15.6a3.6 3.6 0 1 1 0-7.2 3.6 3.6 0 0 1 0 7.2z"/></svg>',
   };
   // Panes: Media is part of the Today tab since 1.11.0 ("One website"). The bar has the same tabs as every screen:
-  // Today, Planner (the old Agenda pane, address #agenda), Data, Feeds, Games, Settings (those three open their page / dialog).
+  // Today, Planner (the old Agenda pane, address #agenda), Data, Settings (opens its dialog).
   const TABS = [['today', 'Today'], ['agenda', 'Planner'], ['media', 'Media'], ['data', 'Data']];
-  const BAR = [['today', 'Today'], ['agenda', 'Planner'], ['data', 'Data'], ['feeds', 'Feeds'], ['games', 'Games'], ['settings', 'Settings']];
-  const OPEN_BTN = { feeds: '.tb-feeds', games: '.tb-games', settings: '.tb-settings', mydata: '.tb-mydata' };
-  const OPEN_CLS = { feeds: 'feeds-open', games: 'games-open', mydata: 'mydata-open' };
+  const BAR = [['today', 'Today'], ['agenda', 'Planner'], ['data', 'Data'], ['settings', 'Settings']];
+  const OPEN_BTN = { settings: '.tb-settings', mydata: '.tb-mydata' };
+  const OPEN_CLS = { mydata: 'mydata-open' };
   const isTab = (t) => TABS.some(([id]) => id === t);
   const OLD_TAB = { vandaag: 'today' };   // addresses and saved tabs from before 1.7.0
 
@@ -47,7 +45,7 @@ window.DASH_PHONE = (() => {
   const bar = h('nav', 'ph-bar');
   bar.setAttribute('aria-label', 'Tabs');
   const barBtns = {};
-  // Close a page (Feeds, Data, Games) that is open over the tabs, with its own button so the address stays right
+  // Close a page (Data) that is open over the tabs, with its own button so the address stays right
   function closePages() {
     for (const [id, cls] of Object.entries(OPEN_CLS)) {
       if (document.body.classList.contains(cls)) { const b = document.querySelector(OPEN_BTN[id]); if (b) b.click(); }
@@ -59,31 +57,17 @@ window.DASH_PHONE = (() => {
     b.innerHTML = `<span class="ph-tab-icon">${ICON[id]}</span>`;
     b.append(h('span', 'ph-tab-label', label));
     b.onclick = () => {
-      if (OPEN_BTN[id] && id !== 'mydata') {
-        const btn = document.querySelector(OPEN_BTN[id]);
-        if (id === 'settings') { if (btn) btn.click(); return; }
-        if (document.body.classList.contains(OPEN_CLS[id])) return;
-        if (btn) btn.click();
-        return;
-      }
+      if (id === 'settings') { const btn = document.querySelector(OPEN_BTN.settings); if (btn) btn.click(); return; }
       closePages();
       setTab(id, true);
     };
     barBtns[id] = b;
     bar.append(b);
   }
-  // Games: red badge with the daily puzzles still to play today (daily.js)
-  const gBadge = h('span', 'dock-badge');
-  gBadge.hidden = true;
-  barBtns.games.append(gBadge);
-  const puzzles = () => { const n = window.DASH_DAILY ? DASH_DAILY.left() : 0; gBadge.hidden = !n; gBadge.textContent = String(n); };
-  window.addEventListener('dash:daily', puzzles);
-  puzzles();
-  // Which bar tab is current: a page that is open (Feeds, Games) wins over the pane
+  // Which bar tab is current
   function markBar() {
-    const openPage = Object.keys(OPEN_CLS).find((id) => id !== 'mydata' && document.body.classList.contains(OPEN_CLS[id]));
     for (const [id] of BAR) {
-      const on = openPage ? id === openPage : id === (tab === 'media' ? 'today' : tab);
+      const on = id === (tab === 'media' ? 'today' : tab);
       barBtns[id].setAttribute('aria-current', on ? 'page' : 'false');
     }
     const st = document.querySelector('.tb-settings');
@@ -522,13 +506,12 @@ window.DASH_PHONE = (() => {
   const KIND = { 'w-stars': 'film', 'w-letterboxd': 'film', 'w-friends': 'film', 'w-episodes': 'series', 'w-f1': 'f1', 'w-sptop': 'music' };
   const mediaChips = h('div', 'ph-filter');
   const filmTabs = h('div', 'seg ph-seg ph-filmtabs');
-  const FILTERS = [['all', 'All'], ['film', 'Film'], ['series', 'Series'], ['f1', 'F1'], ['feeds', 'Feeds']];
+  const FILTERS = [['all', 'All'], ['film', 'Film'], ['series', 'Series'], ['f1', 'F1']];
   for (const [f, label] of FILTERS) {
     const b = h('button', 'ph-fchip', label);
     b.type = 'button';
     b.dataset.f = f;
     b.onclick = () => {
-      if (f === 'feeds') { const fb = document.querySelector('.tb-feeds'); if (fb) fb.click(); return; }
       store.set('phone.mediaFilter', f);
       renderMedia();
     };

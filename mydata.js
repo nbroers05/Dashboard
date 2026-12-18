@@ -1,6 +1,6 @@
 'use strict';
 
-// My data: a page of its own (same style as Feeds) with charts of everything in the PRIVATE archive.
+// My data: a page of its own with charts of everything in the PRIVATE archive.
 // Open/close with the chart icon in the top bar, Esc or the back button (address #mydata).
 // The data is NOT in this (public) repo: the page only reads the small summaries
 // data/aggregates/*.json from the private repo (config.dataRepo) via the GitHub API, with the token from localStorage
@@ -1128,7 +1128,7 @@
     if (open) {
       window.dispatchEvent(new CustomEvent('dash:page', { detail: 'mydata' }));
       if (!fromHash && location.hash !== '#mydata') {
-        if (['#feeds', '#games', '#shop'].includes(location.hash)) history.replaceState(null, '', '#mydata');
+        if (location.hash === '#shop') history.replaceState(null, '', '#mydata');
         else { history.pushState(null, '', '#mydata'); pushed = true; }
       }
       window.scrollTo(0, 0);
@@ -1145,7 +1145,7 @@
     window.addEventListener('dash:look', () => { if (DASH_LOOK.state.unit !== unit) { unit = DASH_LOOK.state.unit; if (!page.hidden && state === 'ready') render(); } });   // other chart colours in the evening
   }
   btn.onclick = () => setOpen(page.hidden);
-  // Feeds and My data are in the same place: when one opens, the other closes
+  // The pages are in the same place: when one opens, the other closes
   window.addEventListener('dash:page', (e) => { if (e.detail !== 'mydata' && !page.hidden) setOpen(false, true); });
   window.addEventListener('popstate', () => setOpen(location.hash === '#mydata', true));
   window.addEventListener('dash:data-token', () => { data = null; if (!page.hidden) load(true); });

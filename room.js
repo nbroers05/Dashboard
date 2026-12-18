@@ -9,7 +9,7 @@
 (() => {
   const root = document.documentElement;
   const params = new URLSearchParams(location.search);
-  const SKIP_HASH = /^#(dashboard|feeds|mydata|games|canvas|agenda|checkin)/;
+  const SKIP_HASH = /^#(dashboard|mydata|canvas|agenda|checkin)/;
   const minimal = (() => { try { return JSON.parse(localStorage.getItem('dash.minimal')) === true; } catch { return false; } })();
   const want = params.has('room')
     && !params.has('mini') && !params.has('code') && !SKIP_HASH.test(location.hash) && !minimal;

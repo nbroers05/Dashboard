@@ -15,7 +15,7 @@ window.DASH_LOOK = (() => {
 
   const params = new URLSearchParams(location.search);
   const urlPart = /^(morning|afternoon|evening)$/.test(params.get('part') || '') ? params.get('part') : null;
-  const PAGES = [['agenda-open', 'planner'], ['mydata-open', 'mydata'], ['feeds-open', 'feeds'], ['games-open', 'games'], ['shop-open', 'shop']];
+  const PAGES = [['agenda-open', 'planner'], ['mydata-open', 'mydata'], ['shop-open', 'shop']];
   const FRONT = { clouds: 1, 'clouds-wide': 1, shade: 1, 'shade-wide': 1 };   // clouds and leaves that hang in front of the title
   const src = (name) => `painted/art/${name}.webp?v=${DASH.VERSION}`;
 

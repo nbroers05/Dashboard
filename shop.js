@@ -1,7 +1,7 @@
 'use strict';
 
 // Shop (since 1.17.0): Noah's Vinted shop, which Claude runs. Replaces the separate Vinted Shop app on the PC.
-// A page of its own like Feeds: the Shop tab in the dock/rail, the bag icon in the top bar, or address #shop.
+// A page of its own: the Shop tab in the dock/rail, the bag icon in the top bar, or address #shop.
 // Data:
 //   on the PC   the helper (helper/shop.py, 127.0.0.1:8765): /shop/state and POST /shop/<action>, instant.
 //   elsewhere   Supabase row `_vinted.state` (pushed by the helper every 2 min); actions go as rows `_vinted.cmd.<id>`
@@ -526,7 +526,7 @@ window.DASH_SHOP = (() => {
       load(true);
       fast = setInterval(() => load(false), 5000);   // only while the page is open
       if (!fromHash && location.hash !== '#shop') {
-        if (['#feeds', '#mydata', '#games', '#agenda'].includes(location.hash)) history.replaceState(null, '', '#shop');
+        if (['#mydata', '#agenda'].includes(location.hash)) history.replaceState(null, '', '#shop');
         else { history.pushState(null, '', '#shop'); pushed = true; }
       }
       page.scrollTop = 0;

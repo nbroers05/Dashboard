@@ -48,10 +48,6 @@ window.DASH_HOUSESTYLE = (() => {
     'md-body': ['body.exe', '体'],
     'md-pc': ['computer.exe', '電脳'],
     'md-overlap': ['overlap.exe', '重なり'],
-    'fd-news': ['news.exe', '新聞'],
-    'fd-film': ['filmnews.exe', '映画'],
-    'fd-yt': ['youtube.exe', '動画'],
-    'fd-mkt': ['markets.xls', '相場'],
   };
 
   // ---------- Holidays and seasons (design system › Holidays, since 1.4.0) ----------
@@ -174,7 +170,7 @@ window.DASH_HOUSESTYLE = (() => {
       const eyebrow = el.querySelector(':scope > .eyebrow, :scope > .w-row > .eyebrow');
       if (eyebrow) Object.assign(eyebrow.dataset, { nhExe: exe, nhName: exe.replace(/\.exe$/, ''), nhKanji: kanji });
     }
-    // Data and Feeds tiles: their heading row also holds tabs, so the bar is drawn on the tile itself (.nh-win, like the player)
+    // Data tiles: their heading row also holds tabs, so the bar is drawn on the tile itself (.nh-win, like the player)
     for (const [id, [exe, kanji]] of Object.entries(PAGE_WINDOWS)) {
       const el = document.getElementById(id);
       if (!el) continue;

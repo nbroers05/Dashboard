@@ -11,7 +11,7 @@
 //   keys via /vault/keys, and writes vault.json and pushes it). Since 0.48.0 Google and Spotify refresh themselves.
 window.DASH_VAULT = (() => {
   const ITER = 600000;
-  const KEYS = ['data.token', 'feeds.twelvedata'];   // from this browser
+  const KEYS = ['data.token'];   // from this browser
   const HELPER_KEYS = ['google.refresh', 'spotify.tokens'];   // from the helper (lasting keys, see below)
   const FLAG = 'vault.session';                      // in sessionStorage: this tab isn't remembered
   const MARK = 'vault.unlocked';                     // in the chosen storage: logged in via the bundle

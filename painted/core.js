@@ -25,7 +25,7 @@ globalThis.DASH_LOOK_CORE = (() => {
 
   // ---------- Paintings ----------
   const TODAY = { morning: 'field', afternoon: 'clouds', evening: 'water' };
-  const FIXED = { planner: 'shade', mydata: 'sea', feeds: 'street', games: 'night', shop: 'market' };
+  const FIXED = { planner: 'shade', mydata: 'sea', shop: 'market' };
   const painting = (page, part, wide) => `${FIXED[page] || TODAY[part]}${wide ? '-wide' : ''}`;
 
   // ---------- Lettering ----------
@@ -139,8 +139,5 @@ globalThis.DASH_LOOK_CORE = (() => {
     });
   }
 
-  // ---------- Feeds: the newest story with a picture goes on the cover ----------
-  const cover = (items) => (items || []).filter((x) => x && x.img).sort((a, b) => (Date.parse(b.time) || 0) - (Date.parse(a.time) || 0))[0] || null;
-
-  return { readStyle, hhmm, dayPart, unit, painting, esc, wrap, letters, nextUp, daySentence, roomState, shownDays, capped, hourHeight, facts, cover };
+  return { readStyle, hhmm, dayPart, unit, painting, esc, wrap, letters, nextUp, daySentence, roomState, shownDays, capped, hourHeight, facts };
 })();

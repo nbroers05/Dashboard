@@ -23,7 +23,7 @@ window.DASHBOARD_CONFIG = {
     breakMinutes: 10,
     playlist: '43DsRhxuUHK4mphwDGEs2L', // study playlist
   },
-  // ---------- Feeds page (newspaper icon in the top bar) ----------
+  // ---------- Feeds (only for the phone app since 1.29.0; the Feeds page here is gone) ----------
   // The GitHub Action fetches news, film news and YouTube every half hour (data/feeds.json); keep the format exactly like this.
   newsFeeds: [
     { name: 'NOS', url: 'https://feeds.nos.nl/nosnieuwsalgemeen' },
@@ -39,15 +39,6 @@ window.DASHBOARD_CONFIG = {
     { name: 'Patrick (H) Willems', id: 'UCF1fG3gT44nGTPU2sVLoFWg' },
     { name: 'The Yard', id: 'UCGbg3DjQdcqWwqOLHpYHXIg' },
     { name: 'Ken', id: 'UCiFOL6V9KbvxfXvzdFSsqCw' }, // @kenforrest
-  ],
-  // Markets: only the price, today's change and a line for the last month. No advice.
-  // Stocks/indexes via Twelve Data (free key, you fill it in on the Feeds page itself; it stays in your browser).
-  // Crypto via CoinGecko (no key): add coingecko: '<id>'.
-  markets: [
-    // The AEX (and other indexes) isn't in Twelve Data's free plan
-    { symbol: 'ASML', name: 'ASML' },
-    { symbol: 'AAPL', name: 'Apple' },
-    { symbol: 'BTC', name: 'Bitcoin', coingecko: 'bitcoin' },
   ],
   // Fast sync (since 1.1.0, sync.js): own Supabase project "dashboard", separate from the planner. README "Supabase".
   // url and anonKey from Supabase › Project Settings › API (the anon/publishable key is meant to be public; the

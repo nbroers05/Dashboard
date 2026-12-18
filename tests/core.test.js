@@ -28,8 +28,8 @@ test('paintings', () => {
   assert.equal(C.painting('today', 'morning', false), 'field');
   assert.equal(C.painting('today', 'afternoon', true), 'clouds-wide');
   assert.equal(C.painting('today', 'evening', false), 'water');
-  assert.deepEqual(['planner', 'mydata', 'feeds', 'games', 'shop'].map((p) => C.painting(p, 'evening', false)),
-    ['shade', 'sea', 'street', 'night', 'market']);
+  assert.deepEqual(['planner', 'mydata', 'shop'].map((p) => C.painting(p, 'evening', false)),
+    ['shade', 'sea', 'market']);
 });
 test('lettering stays in its box', () => {
   assert.deepEqual(C.wrap('Reading about the history of public health', 16, 2), ['Reading about', 'the history of…']);
@@ -72,18 +72,13 @@ test('which days are shown', () => {
   assert.deepEqual(dst.map((t) => new Date(t).getHours()), [0, 0, 0]);
 });
 
-// ---------- Data and Feeds ----------
+// ---------- Data ----------
 test('one big fact', () => {
   assert.deepEqual(C.facts({ films: 92, visits: null, videos: 0 }, 'this year'), [{ big: '92 FILMS', small: 'Watched this year.' }]);
   assert.deepEqual(C.facts({ films: 1 }, 'this month')[0], { big: '1 FILM', small: 'Watched this month.' });
   assert.equal(C.facts({ videos: 12345 }, '')[0].big, '12,345 VIDEOS');
   assert.equal(C.facts({ videos: 5 }, '')[0].small, 'Watched on YouTube.');
   assert.deepEqual(C.facts({}, 'this year'), []);
-});
-test('cover story', () => {
-  const a = { title: 'A', img: 'x', time: '2026-12-15T10:00:00Z' }, b = { title: 'B', time: '2026-12-15T12:00:00Z' }, c = { title: 'C', img: 'y' };
-  assert.equal(C.cover([c, b, a]).title, 'A'); assert.equal(C.cover([c]).title, 'C');
-  assert.equal(C.cover([b]), null); assert.equal(C.cover([]), null);
 });
 test('the next appointment today', () => {
   const ev = (title, h, o = {}) => ({ title, start: at(h), end: at(h + 1), ...o }), isAH = (e) => /^AH/.test(e.title);

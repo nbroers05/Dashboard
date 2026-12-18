@@ -46,16 +46,10 @@
       late: items.filter((i) => !i.done && i.due < now).length,
     });
   }
-  function puzzles() {
-    const n = window.DASH_DAILY ? DASH_DAILY.left() : 0;
-    return n ? `${n} puzzle${n === 1 ? ' is' : 's are'} waiting.` : 'All puzzles are done.';
-  }
   const PAGE = {
     today: () => [[weekday()], sentence()],
     planner: () => [[week()], sentence()],
     mydata: () => [['DATA'], ''],
-    feeds: () => [['FEEDS'], ''],
-    games: () => [['PLAY'], puzzles()],
     shop: () => [['SHOP'], (window.DASH_SHOP && DASH_SHOP.dayline && DASH_SHOP.dayline()) || ''],
   };
 
@@ -79,6 +73,6 @@
   draw();
   balloon();
   window.addEventListener('dash:theme', balloon);
-  for (const ev of ['dash:look', 'dash:dayline', 'dash:calendar', 'dash:canvas', 'dash:daily', 'dash:shop', 'dash:wake', 'resize']) window.addEventListener(ev, draw);
+  for (const ev of ['dash:look', 'dash:dayline', 'dash:calendar', 'dash:canvas', 'dash:shop', 'dash:wake', 'resize']) window.addEventListener(ev, draw);
   DASH.every(30 * 1000, draw);
 })();

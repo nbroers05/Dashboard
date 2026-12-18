@@ -188,11 +188,11 @@ html.nh :is(.player, #calendar, .nh-win)::after {
   letter-spacing: .1em;
 }
 
-/* Data, Feeds and game tiles (1.18.0): same bar; the heading row keeps only its tabs */
+/* Data tiles (1.18.0): same bar; the heading row keeps only its tabs */
 html.nh .nh-win { padding-top: calc(var(--nh-bar) + 12px) !important; }
-html.nh .nh-win :is(.md-tile-head, .fd-head) > .eyebrow { display: none; }
-html.nh .nh-win :is(.md-tile-head, .fd-head) { justify-content: flex-end; }
-html.nh .nh-win :is(.md-tile-head, .fd-head):not(:has(> :not(.eyebrow))) { display: none; }
+html.nh .nh-win :is(.md-tile-head) > .eyebrow { display: none; }
+html.nh .nh-win :is(.md-tile-head) { justify-content: flex-end; }
+html.nh .nh-win :is(.md-tile-head):not(:has(> :not(.eyebrow))) { display: none; }
 
 /* Digital Future: a glossy title bar; the decoration squares have round corners, the last one red */
 html.nh[data-mood="digital"] .tile > .eyebrow,
@@ -567,7 +567,6 @@ html.nh .rail.dock .rail-lbl { font-family: var(--font-pixel); font-weight: 400;
 html.nh[data-mood="titlecard"] .rail.dock .rail-btn::before { top: 0; height: 3px; left: 8%; right: 8%; background: var(--red); }
 html.nh[data-mood="digital"] .rail.dock { border-top: 3px solid var(--titlebar); }
 html.nh[data-mood="digital"] .rail.dock .rail-btn::before { top: auto; bottom: 5px; height: 4px; left: 22%; right: 22%; border-radius: 2px; background: var(--eva); }
-html.nh .rail-dot { border-radius: 0; background: var(--red); }
 html.nh .desk-tabs { border-radius: 0; border: 1px solid var(--line); background: var(--paper-raised); box-shadow: var(--shadow-window); }
 html.nh .desk-tabs > .tile { border: 0 !important; box-shadow: none; padding-top: 12px !important; }
 /* The tab bar is the title bar: no second title bar (friends.exe) under the FRIENDS tab (1.7.5) */
@@ -722,17 +721,8 @@ html.nh .dx-ev, html.nh .dx-tk, html.nh .dx-chip, html.nh .tk-pop { border-radiu
 html.nh .dx-pill, html.nh .tk-chip { border-radius: 99px; }
 html.nh .st-version { color: var(--nh-muted); font-family: var(--font-pixel); border-top-color: var(--line-soft); }
 
-/* Daily puzzles (1.15.0): square corners, the house red badge */
-html.nh .dl-row, html.nh .dl-dcard, html.nh .dl-pop, html.nh .dl-play { border-radius: 0; }
-html.nh .dl-row:not(.done) { background: var(--paper); border-color: var(--ink); }
-html.nh .dl-tick { border-color: var(--ink); background: var(--paper-raised); }
-html.nh .dl-row.done .dl-tick { border-color: var(--ink); }
-html.nh .dl-play { border-color: var(--ink); color: #fff; }
-html.nh .dl-seg i { border-color: var(--ink); opacity: 1; background: var(--paper); }
-html.nh .dl-seg i.on { background: var(--eva); }
-html.nh .dl-dcard { background: var(--paper); }
+/* Count badge: square corners, the house red */
 html.nh .dock-badge { border-radius: 0; background: var(--red); }
-html.nh .dl-big, html.nh .dl-of { font-family: var(--font-display); }
 
 /* Shop page (1.17.0): flat Huisstijl boxes instead of the soft rounded ones */
 html.nh :is(.sh-stat, .sh-todo, .sh-item, .sh-note) { border-radius: 0; background: var(--paper-raised); color: var(--ink); box-shadow: 2px 2px 0 var(--ink); }
@@ -744,12 +734,11 @@ html.nh :is(.sh-thumb, .sh-tag, .sh-col i, .tb-shop-badge) { border-radius: 0; }
 html.nh .sh-col i { background: var(--sky); }
 html.nh .sh-box { border-bottom-color: color-mix(in srgb, var(--ink) 20%, transparent); }
 
-/* 1.18.0: one look for the selected tab pill on every page (it was blue on Data, red on Feeds, purple on Games, teal on Shop) */
-html.nh :is(.fd-tabs, .gm-modes, .md-period) button[aria-pressed="true"] { background: var(--dx-red, #e0453a); border-color: var(--dx-red, #e0453a); color: #fff; }
+/* 1.18.0: one look for the selected tab pill on every page */
+html.nh :is(.fd-tabs, .md-period) button[aria-pressed="true"] { background: var(--dx-red, #e0453a); border-color: var(--dx-red, #e0453a); color: #fff; }
 /* 1.18.0: readable on the light Digital Future paper (yellow and light green were too pale), and dark map buttons in every mood */
 html.nh[data-mood="digital"] .sh-tag.t-price { color: #8a5a00; }
-html.nh[data-mood="digital"] :is(.sh-tag.t-sale, .sh-tag.t-ship, .fd-mkt-chg.up) { color: #1a7a45; }
-html.nh[data-mood="digital"] .fd-spark.up polyline { stroke: #1a7a45; }
+html.nh[data-mood="digital"] :is(.sh-tag.t-sale, .sh-tag.t-ship) { color: #1a7a45; }
 html.nh .leaflet-bar a, html.nh .leaflet-bar a:hover { color: #16130f; }
 html.nh .leaflet-control-attribution a { color: #1556cf; }
 /* Title card: the Appie tile keeps a line of AH blue under its title bar, so it reads as AH like in Digital Future */

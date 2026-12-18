@@ -1,18 +1,17 @@
 'use strict';
 
 // The one navigation of the website (since 1.11.0, big idea "One website"): the same tabs on every screen, in the same
-// order: Today, Planner, Data, Feeds, Games, Shop (1.17.0), Settings. Desk/laptop: narrow icon bar on the left (with the logo that turns on
+// order: Today, Planner, Data, Shop (1.17.0), Settings (Feeds and Games were removed in 1.29.0). Desk/laptop: narrow icon bar on the left (with the logo that turns on
 // minimal mode). Portrait (tall): the same tabs as a dock at the bottom, where the More bar used to be; after 5 minutes
 // without mouse or keyboard it goes back to Today by itself. The phone has its own tab bar (phone.js) with the same tabs.
 // desk.js turns it on and off: DASH_RAIL.enter(dash, 'desk' | 'tall').
 // - Today = the dashboard: closes the open page (via its own button, so the address and the back button are right).
-// - Data, Feeds and Games = the existing pages (their top-bar buttons .tb-mydata/.tb-feeds/.tb-games are hidden here).
+// - Data and Shop = pages of their own (their top-bar buttons .tb-mydata/.tb-shop are hidden here).
 //   Check-in sits at the top of Data (the tile moves there while the page is open).
 // - Planner = the agenda (#calendar) and the to-do list full screen in their own layer, address #agenda; Esc or back = Today.
 // - Settings = the settings dialog; Wishes is a tab in it. Focus is a button in the top bar, not a tab.
-// - Red dot on Feeds: data/feeds.json has something newer than the last time you opened Feeds (feeds.seen).
 window.DASH_RAIL = (() => {
-  const { h, store } = DASH;
+  const { h } = DASH;
   const $ = (sel) => document.querySelector(sel);
   let active = false, dash = null;
 
@@ -22,7 +21,6 @@ window.DASH_RAIL = (() => {
     today: '<svg viewBox="0 0 24 24"><path d="M4 4h7v7H4V4zm9 0h7v7h-7V4zM4 13h7v7H4v-7zm9 0h7v7h-7v-7z"/></svg>',
     planner: '<svg viewBox="0 0 24 24"><path d="M7 2h2v2h6V2h2v2h2a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2V2zM5 9v10h14V9H5zm2 2h4v4H7v-4z"/></svg>',
     mydata: '<svg viewBox="0 0 24 24"><path d="M5 13h3v7H5v-7zm5.5-5h3v12h-3V8zM16 3h3v17h-3V3z"/></svg>',
-    feeds: '<svg viewBox="0 0 24 24"><path d="M4 4h13v14a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2V4zm15 4h2v10a2 2 0 0 1-2 2V8zM7 7v3h7V7H7zm0 5v2h7v-2H7zm0 4v2h7v-2H7z"/></svg>',
     settings: '<svg viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94s-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96a7 7 0 0 0-1.62-.94l-.36-2.54a.48.48 0 0 0-.48-.41h-3.84a.47.47 0 0 0-.47.41l-.36 2.54a7.4 7.4 0 0 0-1.62.94l-2.39-.96a.48.48 0 0 0-.59.22L2.74 8.87a.47.47 0 0 0 .12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54a7 7 0 0 0 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32a.48.48 0 0 0-.12-.61l-2.01-1.58zM12 15.6a3.6 3.6 0 1 1 0-7.2 3.6 3.6 0 0 1 0 7.2z"/></svg>',
   };
   const btns = {};
@@ -45,24 +43,12 @@ window.DASH_RAIL = (() => {
     ? '<svg viewBox="0 0 58 44" aria-hidden="true"><path d="M2 32q4-14 18-13l10-4q9-2 10 6l7 3-8 2q-4 12-16 11L-1 43z" fill="#8f86e0"/><path d="M40 20l10 4-9 2z" fill="#ff8a2a"/><circle cx="35" cy="20" r="1.8" fill="#7dffc0"/></svg>'   // Painted: the crow
     : '<img src="favicon.svg" alt="">';
   logo.onclick = () => { const m = $('.tb-min'); if (m) m.click(); };
-  // Games: the same icon as its (hidden here) top-bar button
+  // Shop: the same icon as its (hidden here) top-bar button
   const copyIcon = (sel) => { const b = $(sel); const svg = b && b.querySelector('svg'); return svg ? svg.outerHTML : ''; };
-  ICON.games = copyIcon('.tb-games');
   ICON.shop = copyIcon('.tb-shop');
   const top = h('div', 'rail-top');
   top.append(logo, item('today', 'Today', () => go('today')), item('planner', 'Planner', () => go('planner')),
-    item('mydata', 'Data', () => go('mydata')), item('feeds', 'Feeds', () => go('feeds')),
-    item('games', 'Games', () => go('games')), ...($('.tb-shop') ? [item('shop', 'Shop', () => go('shop'))] : []));
-  const dot = h('i', 'rail-dot');
-  dot.hidden = true;
-  btns.feeds.append(dot);
-  // Games: red badge with the daily puzzles still to play today (daily.js); gone at 0 and after 23:00
-  const badge = h('span', 'dock-badge');
-  badge.hidden = true;
-  btns.games.append(badge);
-  const puzzles = () => { const n = window.DASH_DAILY ? DASH_DAILY.left() : 0; badge.hidden = !n; badge.textContent = String(n); btns.games.title = n ? `Games · ${n} puzzle${n === 1 ? '' : 's'} left` : 'Games'; };
-  window.addEventListener('dash:daily', puzzles);
-  puzzles();
+    item('mydata', 'Data', () => go('mydata')), ...($('.tb-shop') ? [item('shop', 'Shop', () => go('shop'))] : []));
   // Shop: red badge with the open Vinted to-dos (shop.js)
   if (btns.shop) {
     const sBadge = h('span', 'dock-badge');
@@ -75,7 +61,7 @@ window.DASH_RAIL = (() => {
   rail.append(top, item('settings', 'Settings', () => { const s = $('.tb-settings'); if (s) s.click(); }));
 
   // ---------- Which page is open ----------
-  const PAGES = { feeds: ['feeds-open', '.tb-feeds'], mydata: ['mydata-open', '.tb-mydata'], games: ['games-open', '.tb-games'], shop: ['shop-open', '.tb-shop'] };
+  const PAGES = { mydata: ['mydata-open', '.tb-mydata'], shop: ['shop-open', '.tb-shop'] };
   function current() {
     if (document.body.classList.contains('agenda-open')) return 'planner';
     for (const [id, [cls]] of Object.entries(PAGES)) if (document.body.classList.contains(cls)) return id;
@@ -88,7 +74,6 @@ window.DASH_RAIL = (() => {
     const stOpen = !!st && st.getAttribute('aria-pressed') === 'true';
     for (const [id, b] of Object.entries(btns)) if (id !== 'settings') b.setAttribute('aria-current', id === cur && !stOpen ? 'page' : 'false');
     btns.settings.setAttribute('aria-pressed', String(stOpen));
-    if (cur === 'feeds') seen();
     checkinHome(cur === 'mydata');
   }
   let idleStamp = Date.now();
@@ -143,7 +128,7 @@ window.DASH_RAIL = (() => {
       document.body.classList.add('agenda-open');
       placeLayer();
       if (!fromHash && location.hash !== '#agenda') {
-        if (['#feeds', '#mydata', '#games', '#shop'].includes(location.hash)) history.replaceState(null, '', '#agenda');
+        if (['#mydata', '#shop'].includes(location.hash)) history.replaceState(null, '', '#agenda');
         else { history.pushState(null, '', '#agenda'); pushed = true; }
       }
     } else {
@@ -213,28 +198,6 @@ window.DASH_RAIL = (() => {
     idleStamp = Date.now();
   }
 
-  // ---------- Red dot: news since you last opened Feeds ----------
-  let newest = null;
-  function seen() {
-    if (newest) store.set('feeds.seen', newest);
-    dot.hidden = true;
-  }
-  async function checkFeeds() {
-    if (!active) return;
-    try {
-      const d = await DASH.getJSON(`data/feeds.json?t=${Math.floor(Date.now() / 600000)}`);
-      const times = [...(d.news || []), ...(d.film || [])].flatMap((s) => (s.items || []).map((it) => it.time))
-        .concat(((d.youtube || {}).videos || []).map((v) => v.time)).filter(Boolean).map((t) => new Date(t).toISOString()).sort();
-      newest = times[times.length - 1] || null;
-      if (!newest) return;
-      const last = store.get('feeds.seen');
-      if (!last) store.set('feeds.seen', newest);   // first time: nothing "new"
-      dot.hidden = !last || newest <= last || current() === 'feeds';
-      btns.feeds.title = dot.hidden ? 'Feeds' : 'Feeds · there\'s something new';
-    } catch (e) { console.warn('[zijbalk] feeds', e); }
-  }
-  DASH.every(10 * 60 * 1000, checkFeeds);
-
   const watch = new MutationObserver(mark);
 
   // ---------- On and off (from desk.js) ----------
@@ -258,7 +221,6 @@ window.DASH_RAIL = (() => {
     }
     if (location.hash === '#agenda') setAgenda(true, true);
     mark();
-    checkFeeds();
   }
   function leave() {
     if (!layer.hidden) setAgenda(false, true);
