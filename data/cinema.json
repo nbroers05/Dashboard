@@ -1,5 +1,5 @@
 {
- "day": "2026-12-17",
+ "day": "2026-12-18",
  "sources": [
   "LantarenVenster"
  ],
@@ -639,6 +639,20 @@
    ]
   },
   {
+   "title": "Filmconcert: Filip Wauters x 'Dead Man' (Jim Jarmusch)",
+   "key": "filmconcertfilipwautersxdeadmanjimjarmusch",
+   "poster": null,
+   "shows": [
+    {
+     "cinema": "LantarenVenster",
+     "url": "https://www.lantarenvenster.nl/programma/filmconcert-filip-wauters-x-dead-man-jim-jarmusch/",
+     "day": null,
+     "next": null,
+     "until": null
+    }
+   ]
+  },
+  {
    "title": "Filmconcert: Metropolis",
    "key": "filmconcertmetropolis",
    "poster": null,
@@ -716,6 +730,20 @@
     {
      "cinema": "LantarenVenster",
      "url": "https://www.lantarenvenster.nl/programma/flesh-and-fuel/",
+     "day": null,
+     "next": null,
+     "until": null
+    }
+   ]
+  },
+  {
+   "title": "Flesh and Fuel - Queer Cinema Preview",
+   "key": "fleshandfuelqueercinemapreview",
+   "poster": null,
+   "shows": [
+    {
+     "cinema": "LantarenVenster",
+     "url": "https://www.lantarenvenster.nl/programma/flesh-and-fuel-queer-cinema-preview/",
      "day": null,
      "next": null,
      "until": null
@@ -802,7 +830,7 @@
      "url": "https://www.lantarenvenster.nl/programma/incendies-re-release/",
      "day": null,
      "next": null,
-     "until": null
+     "until": "2026-12-27"
     }
    ]
   },
@@ -1082,7 +1110,7 @@
      "url": "https://www.lantarenvenster.nl/programma/la-vie-dune-femme/",
      "day": null,
      "next": null,
-     "until": null
+     "until": "2026-12-30"
     }
    ]
   },
@@ -1136,6 +1164,20 @@
     {
      "cinema": "LantarenVenster",
      "url": "https://www.lantarenvenster.nl/programma/licks-brains-funky-xmas-met-mrs-hips-jared-grant/",
+     "day": null,
+     "next": null,
+     "until": null
+    }
+   ]
+  },
+  {
+   "title": "Liefs, Julia",
+   "key": "liefsjulia",
+   "poster": null,
+   "shows": [
+    {
+     "cinema": "LantarenVenster",
+     "url": "https://www.lantarenvenster.nl/programma/liefs-julia/",
      "day": null,
      "next": null,
      "until": null
@@ -1346,6 +1388,20 @@
     {
      "cinema": "LantarenVenster",
      "url": "https://www.lantarenvenster.nl/programma/nt-live-2027-the-misanthrope/",
+     "day": null,
+     "next": null,
+     "until": null
+    }
+   ]
+  },
+  {
+   "title": "Orchestre Partout & New European Ensemble",
+   "key": "orchestrepartoutandneweuropeanensemble",
+   "poster": null,
+   "shows": [
+    {
+     "cinema": "LantarenVenster",
+     "url": "https://www.lantarenvenster.nl/programma/orchestre-partout-new-european-ensemble/",
      "day": null,
      "next": null,
      "until": null
@@ -1619,20 +1675,6 @@
    ]
   },
   {
-   "title": "The Debut - Aanschuiftafel",
-   "key": "thedebutaanschuiftafel",
-   "poster": null,
-   "shows": [
-    {
-     "cinema": "LantarenVenster",
-     "url": "https://www.lantarenvenster.nl/programma/the-debut-aanschuiftafel/",
-     "day": null,
-     "next": null,
-     "until": null
-    }
-   ]
-  },
-  {
    "title": "The Debut - Film&Kerstontbijt",
    "key": "thedebutfilmandkerstontbijt",
    "poster": null,
@@ -1726,7 +1768,7 @@
      "url": "https://www.lantarenvenster.nl/programma/tin-castle/",
      "day": null,
      "next": null,
-     "until": null
+     "until": "2026-12-28"
     }
    ]
   },
