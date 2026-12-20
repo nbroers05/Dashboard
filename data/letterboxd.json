@@ -2,6 +2,17 @@
  "user": "nbroers05",
  "logs": [
   {
+   "title": "Dune: Part Three",
+   "year": 2026,
+   "rating": 4.0,
+   "watched": "2026-12-19",
+   "rewatch": false,
+   "liked": true,
+   "link": "https://letterboxd.com/nbroers05/film/dune-part-three/",
+   "tmdbId": "1170608",
+   "poster": "https://image.tmdb.org/t/p/w342/grg52RywkcHKmxx2a8N1xWvnNyL.jpg"
+  },
+  {
    "title": "Gail Daughtry and the Celebrity Sex Pass",
    "year": 2026,
    "rating": 2.5,
@@ -99,17 +110,6 @@
    "link": "https://letterboxd.com/nbroers05/film/planet-of-the-apes/",
    "tmdbId": "871",
    "poster": "https://image.tmdb.org/t/p/w342/2r9iKnlSYEk4daQadsXfcjHfIjQ.jpg"
-  },
-  {
-   "title": "Teenage Sex and Death at Camp Miasma",
-   "year": 2026,
-   "rating": 3.0,
-   "watched": "2026-09-22",
-   "rewatch": false,
-   "liked": false,
-   "link": "https://letterboxd.com/nbroers05/film/teenage-sex-and-death-at-camp-miasma/",
-   "tmdbId": "1240889",
-   "poster": "https://image.tmdb.org/t/p/w342/pW7Ee4eRM4ezWbev6YzYi0zWJKI.jpg"
   }
  ]
 }
