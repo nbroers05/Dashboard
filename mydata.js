@@ -356,7 +356,7 @@
   const COVER = [
     ['YouTube', ['youtube-history']], ['Spotify', ['spotify', 'spotify-history']], ['Letterboxd', ['letterboxd-export', 'letterboxd']],
     ['Agenda', ['calendar']], ['Maps', ['maps-timeline']], ['Bank', ['bank']], ['Health', ['fit-daily', 'health-daily', 'health-sleep', 'health-heartrate']],
-    ['Check-ins', ['self-report']], ['PC', ['pc-window', 'pc-web', 'pc-sessions', 'pc-afk']], ['Phone', ['activitywatch-android']],
+    ['Check-ins', ['self-report']], ['PC', ['pc-window', 'pc-web', 'pc-sessions', 'pc-afk']], ['Phone', ['phone-days', 'activitywatch-android']],
     ['Notifications', ['notifications']], ['Steam', ['steam']], ['Weather', ['weather', 'weather-daily']],
     ['PC on/off', ['pc-power']], ['Firefox', ['firefox-history']], ['Series', ['episodes-left']], ['Photos', ['photos']],
     ['Search', ['google-search']], ['Public transport', ['ov-trips']], ['Claude', ['claude-conversations']], ['Messages', ['messages-daily']],
@@ -682,9 +682,10 @@
     if (!G('body')) return body.append(note('No health data yet.'));
     const b = autoBucket(r);
     const avgNote = b === 'day' ? '' : ' (average per day)';
+    const guess = anyIn('body', 'sleep_estimated', r);   // nights worked out from phone and PC use, not measured
     const parts = [
       ['steps', `Steps${avgNote}`, (v) => `${dec(v)} steps`, 'No steps in this period.'],
-      ['sleep_h', `Sleep${avgNote}`, (v) => `${dec(v, 1)} h`, 'No sleep data yet: Google Health only passes on steps right now.'],
+      ['sleep_h', `Sleep${guess ? ', estimated from when your phone and PC were left alone' : ''}${avgNote}`, (v) => `${dec(v, 1)} h`, 'No sleep data yet: it comes by itself once phone use is on in the phone app.'],
       ['resting_hr', 'Resting heart rate', (v) => `${dec(v)} bpm`, null],
       ['avg_hr', 'Average heart rate', (v) => `${dec(v)} bpm`, 'No heart rate yet: it comes along by itself when your watch or phone passes it on.'],
     ];

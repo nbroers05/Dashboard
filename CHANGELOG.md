@@ -3,6 +3,12 @@
 Every dashboard version, newest first, one table per day. Version is `1.MINOR.PATCH` (big request = MINOR, small fix = PATCH).
 Everything before 1.0.0 (versions 1 to 0.60.2): `docs/archive/CHANGELOG-pre-1.0.md`.
 
+## 21 December 2026
+
+| Version | What |
+|---|---|
+| 1.29.2 | **Ready for phone use.** Phone app 1.1.0 can send how long you use your phone. On the Data page sleep then says "estimated" when it was worked out from phone and PC use instead of measured. |
+
 ## 18 December 2026
 
 | Version | What |
