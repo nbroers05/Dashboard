@@ -1,5 +1,5 @@
 {
- "day": "2026-12-23",
+ "day": "2026-12-24",
  "sources": [
   "LantarenVenster"
  ],
@@ -611,6 +611,20 @@
    ]
   },
   {
+   "title": "Filmcollege: The Galaxy of Star Wars - Star Wars (1977)",
+   "key": "filmcollegethegalaxyofstarwarsstarwars1977",
+   "poster": null,
+   "shows": [
+    {
+     "cinema": "LantarenVenster",
+     "url": "https://www.lantarenvenster.nl/programma/filmcollege-the-galaxy-of-star-wars-star-wars-1977/",
+     "day": null,
+     "next": null,
+     "until": null
+    }
+   ]
+  },
+  {
    "title": "Filmconcert: Filip Wauters x 'Dead Man' (Jim Jarmusch)",
    "key": "filmconcertfilipwautersxdeadmanjimjarmusch",
    "poster": null,
@@ -723,20 +737,6 @@
    ]
   },
   {
-   "title": "Forêt ivre",
-   "key": "foretivre",
-   "poster": null,
-   "shows": [
-    {
-     "cinema": "LantarenVenster",
-     "url": "https://www.lantarenvenster.nl/programma/foret-ivre/",
-     "day": null,
-     "next": null,
-     "until": "2026-12-23"
-    }
-   ]
-  },
-  {
    "title": "Hanna Paulsberg, Vigleik Storaas, Trygve Fiske, Hans Hulbækmo",
    "key": "hannapaulsbergvigleikstoraastrygvefiskehanshulbkmo",
    "poster": null,
@@ -761,6 +761,20 @@
      "day": null,
      "next": null,
      "until": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "title": "Hoelang nog",
+   "key": "hoelangnog",
+   "poster": null,
+   "shows": [
+    {
+     "cinema": "LantarenVenster",
+     "url": "https://www.lantarenvenster.nl/programma/hoelang-nog/",
+     "day": null,
+     "next": null,
+     "until": "2027-02-04"
     }
    ]
   },
@@ -830,7 +844,7 @@
      "url": "https://www.lantarenvenster.nl/programma/ink/",
      "day": null,
      "next": null,
-     "until": null
+     "until": "2027-01-03"
     }
    ]
   },
@@ -1003,20 +1017,6 @@
    ]
   },
   {
-   "title": "Killer Of Sheep (1978) - 4K Restoration",
-   "key": "killerofsheep19784krestoration",
-   "poster": null,
-   "shows": [
-    {
-     "cinema": "LantarenVenster",
-     "url": "https://www.lantarenvenster.nl/programma/killer-of-sheep-1978-4k-restoration/",
-     "day": null,
-     "next": null,
-     "until": "2026-12-23"
-    }
-   ]
-  },
-  {
    "title": "Kraak & Smaak",
    "key": "kraakandsmaak",
    "poster": null,
@@ -1094,20 +1094,6 @@
     {
      "cinema": "LantarenVenster",
      "url": "https://www.lantarenvenster.nl/programma/les-amants-du-pont-neuf-1991-4k-restoration/",
-     "day": null,
-     "next": null,
-     "until": null
-    }
-   ]
-  },
-  {
-   "title": "Licks & Brains' Funky Xmas met Mrs. Hips & Jared Grant",
-   "key": "licksandbrainsfunkyxmasmetmrshipsandjaredgrant",
-   "poster": null,
-   "shows": [
-    {
-     "cinema": "LantarenVenster",
-     "url": "https://www.lantarenvenster.nl/programma/licks-brains-funky-xmas-met-mrs-hips-jared-grant/",
      "day": null,
      "next": null,
      "until": null
@@ -1381,6 +1367,20 @@
    ]
   },
   {
+   "title": "Rehearsals for a Revolution",
+   "key": "rehearsalsforarevolution",
+   "poster": null,
+   "shows": [
+    {
+     "cinema": "LantarenVenster",
+     "url": "https://www.lantarenvenster.nl/programma/rehearsals-for-a-revolution/",
+     "day": null,
+     "next": null,
+     "until": "2027-01-28"
+    }
+   ]
+  },
+  {
    "title": "Rembrandt Trio",
    "key": "rembrandttrio",
    "poster": null,
@@ -1619,20 +1619,6 @@
    ]
   },
   {
-   "title": "The Wizard of Oz - 35mm",
-   "key": "thewizardofoz35mm",
-   "poster": null,
-   "shows": [
-    {
-     "cinema": "LantarenVenster",
-     "url": "https://www.lantarenvenster.nl/programma/the-wizard-of-oz/",
-     "day": null,
-     "next": null,
-     "until": null
-    }
-   ]
-  },
-  {
    "title": "Theatercollege Jeroen Hendrikse: Humor met inhoud",
    "key": "theatercollegejeroenhendriksehumormetinhoud",
    "poster": null,
@@ -1838,7 +1824,7 @@
      "url": "https://www.lantarenvenster.nl/programma/you-can-see-everything/",
      "day": null,
      "next": null,
-     "until": "2027-01-07"
+     "until": "2027-01-13"
     }
    ]
   },
