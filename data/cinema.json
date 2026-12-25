@@ -1,5 +1,5 @@
 {
- "day": "2026-12-24",
+ "day": "2026-12-25",
  "sources": [
   "LantarenVenster"
  ],
@@ -8,6 +8,20 @@
   "Pathé": "pathe.nl refuses requests from a GitHub Action (403)"
  },
  "films": [
+  {
+   "title": "A Long Winter",
+   "key": "alongwinter",
+   "poster": null,
+   "shows": [
+    {
+     "cinema": "LantarenVenster",
+     "url": "https://www.lantarenvenster.nl/programma/a-long-winter/",
+     "day": null,
+     "next": null,
+     "until": null
+    }
+   ]
+  },
   {
    "title": "A Talent For Murder",
    "key": "atalentformurder",
@@ -186,7 +200,7 @@
      "url": "https://www.lantarenvenster.nl/programma/camembert-family-quiz/",
      "day": null,
      "next": null,
-     "until": null
+     "until": "2026-12-30"
     }
    ]
   },
@@ -359,20 +373,6 @@
    ]
   },
   {
-   "title": "Delicatessen (1991)",
-   "key": "delicatessen1991",
-   "poster": null,
-   "shows": [
-    {
-     "cinema": "LantarenVenster",
-     "url": "https://www.lantarenvenster.nl/programma/delicatessen-1991/",
-     "day": null,
-     "next": null,
-     "until": "2026-12-24"
-    }
-   ]
-  },
-  {
    "title": "Dial Q Filmquiz",
    "key": "dialqfilmquiz",
    "poster": null,
@@ -527,6 +527,20 @@
    ]
   },
   {
+   "title": "Eternity",
+   "key": "eternity",
+   "poster": null,
+   "shows": [
+    {
+     "cinema": "LantarenVenster",
+     "url": "https://www.lantarenvenster.nl/programma/eternity/",
+     "day": null,
+     "next": null,
+     "until": null
+    }
+   ]
+  },
+  {
    "title": "Everest: The Other Side",
    "key": "everesttheotherside",
    "poster": null,
@@ -550,7 +564,7 @@
      "url": "https://www.lantarenvenster.nl/programma/everybody-digs-bill-evans/",
      "day": null,
      "next": null,
-     "until": null
+     "until": "2026-12-30"
     }
    ]
   },
@@ -1157,6 +1171,20 @@
    ]
   },
   {
+   "title": "Mahjong & Movie: Reclaiming Dragons",
+   "key": "mahjongandmoviereclaimingdragons",
+   "poster": null,
+   "shows": [
+    {
+     "cinema": "LantarenVenster",
+     "url": "https://www.lantarenvenster.nl/programma/mahjong-movie-reclaiming-dragons/",
+     "day": null,
+     "next": null,
+     "until": null
+    }
+   ]
+  },
+  {
    "title": "Maite Hontelé & La Novia",
    "key": "maitehonteleandlanovia",
    "poster": null,
@@ -1461,6 +1489,20 @@
      "day": null,
      "next": null,
      "until": "2027-05-11"
+    }
+   ]
+  },
+  {
+   "title": "Salsa aan de haven",
+   "key": "salsaaandehaven",
+   "poster": null,
+   "shows": [
+    {
+     "cinema": "LantarenVenster",
+     "url": "https://www.lantarenvenster.nl/programma/salsa-aan-de-haven-4/",
+     "day": null,
+     "next": null,
+     "until": null
     }
    ]
   },
