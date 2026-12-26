@@ -15,6 +15,20 @@
  ],
  "logs": [
   {
+   "title": "La La Land",
+   "year": 2016,
+   "rating": 5.0,
+   "watched": "2026-12-26",
+   "rewatch": true,
+   "liked": false,
+   "link": "https://letterboxd.com/marijn2005/film/la-la-land/2/",
+   "slug": "la-la-land",
+   "tmdbId": "313369",
+   "poster": "https://image.tmdb.org/t/p/w342/pZBaRsMzROK0ubnJJukbwwXcBgC.jpg",
+   "user": "marijn2005",
+   "name": "Marijn"
+  },
+  {
    "title": "Avengers: Doomsday",
    "year": 2026,
    "rating": 4.0,
@@ -417,20 +431,6 @@
    "slug": "the-creator-2023",
    "tmdbId": "670292",
    "poster": "https://a.ltrbxd.com/resized/film-poster/5/9/5/0/2/9/595029-the-creator-0-600-0-900-crop.jpg?v=b921bf1d45",
-   "user": "marijn2005",
-   "name": "Marijn"
-  },
-  {
-   "title": "Obsession",
-   "year": 2025,
-   "rating": 4.0,
-   "watched": "2026-06-06",
-   "rewatch": false,
-   "liked": false,
-   "link": "https://letterboxd.com/marijn2005/film/obsession-2025/",
-   "slug": "obsession-2025",
-   "tmdbId": "1339713",
-   "poster": "https://a.ltrbxd.com/resized/film-poster/1/2/3/4/4/7/2/1234472-obsession-2025-2-0-600-0-900-crop.jpg?v=cff6fc00b6",
    "user": "marijn2005",
    "name": "Marijn"
   }
