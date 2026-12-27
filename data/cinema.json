@@ -1,5 +1,5 @@
 {
- "day": "2026-12-26",
+ "day": "2026-12-27",
  "sources": [
   "LantarenVenster"
  ],
@@ -33,20 +33,6 @@
      "day": null,
      "next": null,
      "until": "2026-12-30"
-    }
-   ]
-  },
-  {
-   "title": "A Talent For Murder - Film&Kerstontbijt",
-   "key": "atalentformurderfilmandkerstontbijt",
-   "poster": null,
-   "shows": [
-    {
-     "cinema": "LantarenVenster",
-     "url": "https://www.lantarenvenster.nl/programma/a-talent-for-murder-filmkerstontbijt/",
-     "day": null,
-     "next": null,
-     "until": null
     }
    ]
   },
@@ -789,20 +775,6 @@
      "day": null,
      "next": null,
      "until": "2027-02-04"
-    }
-   ]
-  },
-  {
-   "title": "Home Alone (6+)",
-   "key": "homealone6",
-   "poster": null,
-   "shows": [
-    {
-     "cinema": "LantarenVenster",
-     "url": "https://www.lantarenvenster.nl/programma/home-alone-2025/",
-     "day": null,
-     "next": null,
-     "until": "2026-12-26"
     }
    ]
   },
