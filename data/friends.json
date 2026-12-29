@@ -15,6 +15,20 @@
  ],
  "logs": [
   {
+   "title": "The Conjuring",
+   "year": 2013,
+   "rating": 5.0,
+   "watched": "2026-12-29",
+   "rewatch": false,
+   "liked": false,
+   "link": "https://letterboxd.com/marrie01/film/the-conjuring/",
+   "slug": "the-conjuring",
+   "tmdbId": "138843",
+   "poster": "https://image.tmdb.org/t/p/w342/wVYREutTvI2tmxr6ujrHT704wGF.jpg",
+   "user": "Marrie01",
+   "name": "Margriet"
+  },
+  {
    "title": "La La Land",
    "year": 2016,
    "rating": 5.0,
@@ -265,20 +279,6 @@
    "poster": "https://image.tmdb.org/t/p/w342/qVubJghBJTesmmtKa1NFdTPDm93.jpg",
    "user": "loekatheactor",
    "name": "Loeka"
-  },
-  {
-   "title": "Verity",
-   "year": 2026,
-   "rating": 1.5,
-   "watched": "2026-11-05",
-   "rewatch": false,
-   "liked": false,
-   "link": "https://letterboxd.com/marrie01/film/verity-2026/",
-   "slug": "verity-2026",
-   "tmdbId": "1283515",
-   "poster": "https://image.tmdb.org/t/p/w342/gUAWodBBFn35ODmgdEOL6dLj3p4.jpg",
-   "user": "Marrie01",
-   "name": "Margriet"
   },
   {
    "title": "The End of Oak Street",
