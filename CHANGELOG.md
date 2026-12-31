@@ -3,6 +3,12 @@
 Every dashboard version, newest first, one table per day. Version is `1.MINOR.PATCH` (big request = MINOR, small fix = PATCH).
 Everything before 1.0.0 (versions 1 to 0.60.2): `docs/archive/CHANGELOG-pre-1.0.md`.
 
+## 31 December 2026
+
+| Version | What |
+|---|---|
+| 1.30.0 | **Server.** The rotating tile on the portrait screen has a new part, Server: what's new, free space, whether everything is running and last night's check. It only appears once the server has reported. Problems also show in Notifications. |
+
 ## 21 December 2026
 
 | Version | What |

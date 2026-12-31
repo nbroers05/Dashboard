@@ -1,0 +1,144 @@
+'use strict';
+
+// Server (since 1.30.0): the home server, as the server bridge writes it into the Supabase row `_server.status`
+// every few minutes. Tall only, one more part of the rotating tile (desk.js). No row, no tile: it never shows a
+// login screen or an error. Problems also go to notifications (DASH.alert), in every layout.
+// The item fields in the row are Dutch words (soort, titel, tekst), the night check too (goed, meldingen, niveau).
+DASH.widget('w-server', (card, body, guard) => {
+  const { h, fmtTime, fmtDay } = DASH;
+  const ROW = '_server.status';
+  const STALE = 60 * 60000;   // the bridge writes at least every 15 minutes
+  let data = null;
+
+  const when = (at) => {
+    const t = Date.parse(at);
+    return Number.isNaN(t) ? '' : `${fmtDay(t)} ${fmtTime(t)}`;
+  };
+  const size = (b) => (b >= 1e12 ? `${DASH.dec(b / 1e12)} TB` : `${Math.round(b / 1e9)} GB`);
+  const stale = () => !(Date.now() - Date.parse(data.at) < STALE);
+  const problems = () => (data.events || []).filter((e) => e && e.soort === 'problem');
+
+  function column(title) {
+    const c = h('div', 'srv-col');
+    c.append(h('p', 'srv-head', title));
+    return c;
+  }
+  function line(main, sub, cls) {
+    const row = h('p', `srv-line ${cls || ''}`.trim());
+    row.append(h('b', null, main));
+    if (sub) row.append(h('span', 'w-sub', sub));
+    return row;
+  }
+
+  function newColumn() {
+    const c = column('New on the server');
+    const items = (data.new || []).slice(0, 5);
+    if (!data.new) c.append(h('p', 'w-sub', 'Not known right now'));
+    else if (!items.length) c.append(h('p', 'w-sub', 'Nothing new yet'));
+    items.forEach((i) => c.append(line(i.titel, i.tekst)));
+    return c;
+  }
+
+  function nowColumn() {
+    const c = column('Right now');
+    const box = data.containers;
+    if (stale()) c.append(line(`No news since ${when(data.at)}`, null, 'srv-bad'));
+    else if (box) {
+      const down = box.stopped || [];
+      c.append(down.length ? line(`Stopped: ${down.join(', ')}`, null, 'srv-bad') : line('Everything is running', `${box.total} apps`, 'srv-good'));
+    }
+    (data.disks || []).forEach((d) => {
+      if (!d.total) return;
+      const used = Math.min(100, Math.round(100 * (1 - d.free / d.total)));
+      const bar = h('span', 'srv-bar');
+      const fill = h('i');
+      fill.style.width = `${used}%`;
+      bar.append(fill);
+      const row = line(`${size(d.free)} free`, d.name);
+      row.append(bar);
+      c.append(row);
+    });
+    const dl = data.downloads || [];
+    dl.slice(0, 2).forEach((d) => c.append(line(d.titel, `downloading ${d.procent}%`)));
+    if (dl.length > 2) c.append(h('p', 'w-sub', `+${dl.length - 2} more downloading`));
+    return c;
+  }
+
+  function checkColumn() {
+    const c = column('Last night\'s check');
+    const check = data.check;
+    if (!check) {
+      c.append(h('p', 'w-sub', 'No check yet'));
+      return c;
+    }
+    const bad = (check.meldingen || []).filter((m) => m.niveau !== 'info');
+    c.append(line(check.goed ? 'All good' : `${bad.length || 'Some'} ${bad.length === 1 ? 'thing' : 'things'} to look at`, when(check.tijd), check.goed ? 'srv-good' : 'srv-bad'));
+    bad.slice(0, 3).forEach((m) => c.append(h('p', `srv-msg ${m.niveau === 'fout' ? 'srv-bad' : ''}`.trim(), m.tekst)));
+    if (bad.length > 3) c.append(h('p', 'w-sub', `+${bad.length - 3} more`));
+    return c;
+  }
+
+  // Only the portrait screen has a place for it (the rotating tile)
+  function place() {
+    const tall = !!card.closest('.dashboard.tall');
+    const show = !!data && tall;
+    if (card.hidden === !show) return;
+    card.hidden = !show;
+    window.dispatchEvent(new CustomEvent('dash:server'));
+  }
+
+  function alerts() {
+    if (!data) return DASH.alert('server', null);
+    const list = stale()
+      ? [{ level: 'warn', icon: '🖥️', text: 'The server stopped reporting', sub: `Last news ${when(data.at)}` }]
+      : problems().map((e) => ({ level: 'warn', icon: '🖥️', text: e.titel, sub: e.tekst }));
+    DASH.alert('server', list);
+  }
+
+  function render() {
+    alerts();
+    if (data) {
+      const grid = h('div', 'srv-grid');
+      grid.append(newColumn(), nowColumn(), checkColumn());
+      body.replaceChildren(grid);
+    }
+    place();
+  }
+
+  function demo() {
+    const ago = (min) => new Date(Date.now() - min * 60000).toISOString();
+    return {
+      at: ago(3), ok: false,
+      containers: { total: 9, stopped: [] },
+      disks: [{ name: 'Media', free: 2.6e12, total: 4e12 }, { name: 'System', free: 41e9, total: 64e9 }],
+      check: { tijd: ago(540), goed: false, meldingen: [{ niveau: 'waarschuwing', tekst: 'Container sonarr is 2 keer herstart sinds de vorige controle.' }] },
+      new: [
+        { soort: 'episode', titel: 'Frieren', tekst: 'S02E03 · A made-up title', at: ago(40) },
+        { soort: 'film', titel: 'Perfect Blue', tekst: '1997', at: ago(300) },
+        { soort: 'episode', titel: 'Dandadan', tekst: 'S02E07', at: ago(1500) },
+        { soort: 'film', titel: 'Heat', tekst: '1995', at: ago(1700) },
+      ],
+      downloads: [{ titel: 'Ran', procent: 45 }],
+      events: [{ id: 'problem-demo', soort: 'problem', titel: 'Night check', tekst: 'Container sonarr is 2 keer herstart sinds de vorige controle.', at: ago(540) }],
+    };
+  }
+
+  const load = guard(async () => {
+    if (DASH.DEMO) data = demo();
+    else {
+      const S = window.DASH_SB;
+      if (S && S.linked()) {
+        try {
+          const row = await S.flag(ROW);
+          data = row && row.at ? row : null;
+        } catch (e) { S.fail(e); }   // keep what was there; alerts() still notices when it gets old
+      } else data = null;
+    }
+    render();
+  });
+
+  window.addEventListener('dash:layout', guard(place));
+  window.addEventListener('dash:sb-linked', load);
+  load();
+  DASH.every(5 * 60000, load);
+});

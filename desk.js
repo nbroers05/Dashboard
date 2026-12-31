@@ -91,13 +91,13 @@
   const nav = h('div', 'tall-nav');
   nav.append(prevBtn, dots, nextBtn);
   rot.append(nav);
-  const ROT = ['w-letterboxd', 'w-memory', 'w-friends', 'w-stars', 'w-sptop', 'w-episodes'];   // w-memory = Memory Lane (0.60.0, tall only); health is fixed in the Canvas/Notifications row since 0.59.0
+  const ROT = ['w-letterboxd', 'w-memory', 'w-friends', 'w-stars', 'w-sptop', 'w-episodes', 'w-server'];   // w-server only shows when the server reports (1.30.0); w-memory = Memory Lane (0.60.0, tall only); health is fixed in the Canvas/Notifications row since 0.59.0
   const ROT_MS = 12000;
   let rotIndex = 0, rotTimer = null, pausedUntil = 0, hover = false;
   const calm = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   // A part without data (still loading, not linked, no extension): skip it
   const hasData = (el) => !!el && !el.querySelector(':scope > .w-body > .w-empty, :scope > .w-body > .w-note:only-child');
-  const slides = () => ROT.map($).filter(Boolean);
+  const slides = () => ROT.map($).filter((el) => el && !(el.id === 'w-server' && el.hidden));
   function show(i) {
     const list = slides();
     rotIndex = (i + list.length) % list.length;
@@ -120,7 +120,7 @@
   prevBtn.onclick = () => { next(-1); pausedUntil = Date.now() + 30000; };
   nextBtn.onclick = () => { next(1); pausedUntil = Date.now() + 30000; };
   // Painted: buttons with a name instead of dots and arrows; after a click it stays for 2 minutes instead of 30 seconds
-  const NAMES = { 'w-letterboxd': 'Last watched', 'w-memory': 'In the past', 'w-friends': 'Friends', 'w-stars': 'Film tonight', 'w-sptop': 'Spotify month', 'w-episodes': 'Episodes left' };
+  const NAMES = { 'w-letterboxd': 'Last watched', 'w-memory': 'In the past', 'w-friends': 'Friends', 'w-stars': 'Film tonight', 'w-sptop': 'Spotify month', 'w-episodes': 'Episodes left', 'w-server': 'Server' };
   let namesTimer = null;
   if (PT) { nav.className = 'pt-names'; nav.replaceChildren(dots); dots.className = 'pt-names-in'; }
   const PAUSE = PT ? 120000 : 30000;
@@ -227,7 +227,7 @@
         if ($('w-memory')) $('w-memory').hidden = true;   // rot is still in the page here
         clearInterval(rotTimer);
         clearInterval(namesTimer);
-        slides().forEach((el) => { el.classList.remove('on'); el.removeAttribute('aria-hidden'); });
+        ROT.map($).filter(Boolean).forEach((el) => { el.classList.remove('on'); el.removeAttribute('aria-hidden'); });
         [ptTop, row3, row2, rot, hidden].forEach((el) => el.remove());
       },
     },
@@ -238,6 +238,12 @@
   };
 
   let current = null;
+  // The server part appears or disappears after the tile is built: redo the buttons (1.30.0)
+  window.addEventListener('dash:server', () => {
+    if (current !== 'tall') return;
+    buildDots();
+    show(rotIndex);
+  });
   function setMode(mode) {
     if (mode === current) return;
     if (current) {
