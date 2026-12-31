@@ -3103,3 +3103,16 @@ html:not(.desk-mode) .sh-mcols { grid-template-columns: repeat(2, minmax(0, 1fr)
   .sh-items { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) { .shop-page { animation: none; } }
+
+/* ---------- Server (widgets/server.js, 1.30.0): three columns in the rotating tile ---------- */
+#w-server[hidden] { display: none; }
+.srv-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+.srv-col { min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.srv-head { margin: 0 0 2px; font-weight: 700; font-size: .85rem; opacity: .7; }
+.srv-line { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 8px; min-width: 0; }
+.srv-line b, .srv-line .w-sub { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.srv-bar { flex: 0 0 100%; height: 7px; margin-top: 3px; border-radius: 99px; background: rgba(128, 128, 128, .28); overflow: hidden; }
+.srv-bar i { display: block; height: 100%; background: var(--ac, var(--accent)); }
+.srv-msg { margin: 0; font-size: .9rem; line-height: 1.35; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.srv-good b { color: #3fae74; }
+.srv-bad b, .srv-msg.srv-bad { color: #e5484d; }

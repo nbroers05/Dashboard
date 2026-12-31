@@ -283,3 +283,10 @@ html.painted .cvp-title { color: var(--ink) !important; }
 html.painted .th-cards { grid-template-columns: repeat(auto-fill, minmax(138px, 1fr)); }
 html.painted .ci-opt, html.painted .ci-opts button { background: #7d8592; border: 1px solid var(--bd); }
 html.painted .tb-shop-badge { background: #d8131b; }
+
+/* Server (widgets/server.js): its own column heads and colours that read on the Painted tile */
+html.painted .srv-head { color: var(--mut); opacity: 1; }
+html.painted .srv-good b { color: var(--ink); }
+html.painted .srv-bad b, html.painted .srv-msg.srv-bad { color: var(--a); }
+html.painted[data-unit="red"] .srv-bad b, html.painted[data-unit="red"] .srv-msg.srv-bad { color: var(--ac); }
+html.painted .srv-bar { background: var(--well); border: 1px solid var(--bd); }

@@ -36,6 +36,7 @@ window.DASH_HOUSESTYLE = (() => {
     'w-rhythm': ['rhythm.exe', '律動'],
     'w-wrap': ['plan.exe', '計画'],
     'w-wishes': ['wishes.exe', '願い'],
+    'w-server': ['server.exe', '電脳'],
     'calendar': ['agenda.exe', '予定'],
   };
   const PAGE_WINDOWS = {
