@@ -2,6 +2,9 @@
 
 // Episodes you still have to watch, passed on by the Episodes Left extension (v0.1.2+).
 // Covers come from AniList (free, no key needed) and are kept for a month.
+// Since 1.32.0: when the server bridge writes the Supabase row `_server.anime` (what comes out the next 7 days from the
+// own anime app on the home server), the tile shows Today and Tomorrow from that row, with the LiveChart count next to
+// it. Without the row (or older than 2 days) the tile is as before.
 DASH.widget('w-episodes', (card, body, guard) => {
   const { h, store, img } = DASH;
   const KEY = 'episodes.data';
@@ -13,6 +16,56 @@ DASH.widget('w-episodes', (card, body, guard) => {
   let lastJson = null;
   let inflight = null;
   let retryTimer = null;
+
+  const ANIME_ROW = '_server.anime';
+  const ANIME_OLD = 2 * DAY;
+  let anime = null;   // { at, items: [{ title, ep, at, cover, url }] }
+
+  const usable = (row) => !!row && Array.isArray(row.items) && Date.now() - Date.parse(row.at) < ANIME_OLD;
+  const safeUrl = (u) => (/^https:\/\//.test(u || '') ? u : null);
+
+  function release(item, withDay) {
+    const url = safeUrl(item.url);
+    const a = h(url ? 'a' : 'div', 'ep-rel');
+    if (url) { a.href = url; a.target = '_blank'; a.rel = 'noopener'; }
+    const txt = h('span', 'ep-rel-txt');
+    const t = Date.parse(item.at);
+    txt.append(h('b', null, item.title), h('span', 'w-sub', `${item.ep != null ? `ep ${item.ep} · ` : ''}${withDay ? `${DASH.fmtDay(t)} ` : ''}${DASH.fmtTime(t)}`));
+    a.append(img(safeUrl(item.cover), 'ep-rel-cover', ''), txt);
+    return a;
+  }
+
+  function animeView(rows) {
+    const today = DASH.startOfDay(Date.now()), tomorrow = DASH.addDays(today, 1), after = DASH.addDays(today, 2);
+    const items = anime.items.filter((i) => i && i.title && Date.parse(i.at) >= today).sort((a, b) => Date.parse(a.at) - Date.parse(b.at));
+    const grid = h('div', 'ep-days');
+    const column = (title, from, to) => {
+      const c = h('div', 'ep-day');
+      c.append(h('p', 'ep-head', title));
+      const list = items.filter((i) => Date.parse(i.at) >= from && Date.parse(i.at) < to);
+      list.slice(0, 3).forEach((i) => c.append(release(i)));
+      if (list.length > 3) c.append(h('p', 'w-sub', `+${list.length - 3} more`));
+      if (!list.length) c.append(h('p', 'w-sub', 'Nothing comes out'));
+      return c;
+    };
+    const first = column('Today', today, tomorrow), second = column('Tomorrow', tomorrow, after);
+    grid.append(first, second);
+    // Nothing in either day: show what's next, so the tile still says something
+    const next = items.find((i) => Date.parse(i.at) >= after);
+    if (next && !items.some((i) => Date.parse(i.at) < after)) second.append(h('p', 'ep-head ep-next', 'Next up'), release(next, true));
+    if (rows.length) {
+      const c = h('div', 'ep-day');
+      const total = rows.reduce((a, r) => a + r.left, 0);
+      c.append(h('p', 'ep-head', `${total} ${total === 1 ? 'episode' : 'episodes'} to go`));
+      rows.slice(0, 5).forEach((r) => {
+        const line = h('p', 'ep-left');
+        line.append(h('span', null, r.title), h('b', null, `+${r.left}`));
+        c.append(line);
+      });
+      grid.append(c);
+    }
+    return grid;
+  }
 
   function emptyState() {
     const box = h('div', 'w-empty');
@@ -98,6 +151,12 @@ DASH.widget('w-episodes', (card, body, guard) => {
 
   function render(data, covers = store.get(COVERS) || {}) {
     current = data;
+    if (usable(anime)) {
+      const rows = data && data.rows ? data.rows.filter((r) => r.left > 0).sort((a, b) => b.left - a.left || a.title.localeCompare(b.title)) : [];
+      if (data && data.rows) newEpisodeAlerts(data.rows);
+      body.replaceChildren(animeView(rows));
+      return;
+    }
     if (!data || !data.rows) return emptyState();
     const rows = data.rows.filter((r) => r.left > 0).sort((a, b) => b.left - a.left || a.title.localeCompare(b.title));
     if (!rows.length) {
@@ -144,7 +203,24 @@ DASH.widget('w-episodes', (card, body, guard) => {
     render(data);
   }));
 
+  const loadAnime = guard(async () => {
+    const S = window.DASH_SB;
+    if (!S || !S.linked()) return;
+    const had = usable(anime);
+    try { anime = await S.flag(ANIME_ROW); } catch (e) { S.fail(e); }   // keep what was there
+    if (usable(anime) || had) render(current);
+  });
+
   if (DASH.DEMO) {
+    const at = (day, hour) => { const d = new Date(DASH.addDays(DASH.startOfDay(Date.now()), day)); d.setHours(hour, 30); return d.toISOString(); };
+    anime = {
+      at: new Date().toISOString(),
+      items: [
+        { title: 'Frieren: Beyond Journey\'s End Season 2', ep: 5, at: at(0, 17) },
+        { title: 'Dandadan', ep: 8, at: at(0, 19) },
+        { title: 'The Apothecary Diaries', ep: 3, at: at(1, 18) },
+      ],
+    };
     return render({
       updatedAt: new Date().toISOString(),
       rows: [
@@ -158,5 +234,8 @@ DASH.widget('w-episodes', (card, body, guard) => {
   }
 
   render(store.get(KEY));
+  window.addEventListener('dash:sb-linked', loadAnime);
+  loadAnime();
+  DASH.every(5 * 60000, loadAnime);
   window.postMessage({ type: 'episodes-left:request' }, location.origin);
 });
