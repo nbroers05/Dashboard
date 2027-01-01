@@ -7,6 +7,7 @@ Everything before 1.0.0 (versions 1 to 0.60.2): `docs/archive/CHANGELOG-pre-1.0.
 
 | Version | What |
 |---|---|
+| 1.31.0 | **Server part.** When the server hasn't reported for an hour it says so in a bar across the part, with how long and from when the numbers are. It also shows up to three downloads of the TV stack (or that nothing is downloading) and tips or new series other server programs send along. |
 | 1.30.1 | **Small repairs.** A connection hiccup no longer wipes a tile that already shows something. Formula 1 retries after 5 minutes when it had nothing yet. In the morning the failed weather tile is readable again. The buttons under Canvas and Notifications aren't cut off, the Data page has no orange line any more, and the Shop sentence no longer runs under the walker. |
 
 ## 31 December 2026
