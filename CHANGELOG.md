@@ -3,6 +3,12 @@
 Every dashboard version, newest first, one table per day. Version is `1.MINOR.PATCH` (big request = MINOR, small fix = PATCH).
 Everything before 1.0.0 (versions 1 to 0.60.2): `docs/archive/CHANGELOG-pre-1.0.md`.
 
+## 1 January 2027
+
+| Version | What |
+|---|---|
+| 1.30.1 | **Small repairs.** A connection hiccup no longer wipes a tile that already shows something. Formula 1 retries after 5 minutes when it had nothing yet. In the morning the failed weather tile is readable again. The buttons under Canvas and Notifications aren't cut off, the Data page has no orange line any more, and the Shop sentence no longer runs under the walker. |
+
 ## 31 December 2026
 
 | Version | What |

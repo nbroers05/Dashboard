@@ -50,7 +50,8 @@
     today: () => [[weekday()], sentence()],
     planner: () => [[week()], sentence()],
     mydata: () => [['DATA'], ''],
-    shop: () => [['SHOP'], (window.DASH_SHOP && DASH_SHOP.dayline && DASH_SHOP.dayline()) || ''],
+    // Without "Vinted": the page is the shop already, and the longer sentence ran under the walker
+    shop: () => [['SHOP'], ((window.DASH_SHOP && DASH_SHOP.dayline && DASH_SHOP.dayline()) || '').replace(/Vinted /g, '')],
   };
 
   let last = '';

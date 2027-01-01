@@ -59,7 +59,7 @@ DASH.widget('w-f1', (card, body, guard) => {
         if (!sessions.some((s) => s.end > Date.now())) sessions = sessions.concat(await fetchYear(year + 1));
         store.set(KEY, { at: Date.now(), sessions });
       } catch (e) {
-        if (!cached) throw e;
+        if (!cached) { setTimeout(load, 5 * 60000); throw e; }   // nothing to show yet: sooner than the hourly round
         sessions = cached.sessions;
       }
     }

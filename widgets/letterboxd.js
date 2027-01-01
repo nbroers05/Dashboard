@@ -48,6 +48,7 @@ DASH.widget('w-letterboxd', (card, body, guard) => {
       // A fresh version once per quarter hour (the Action updates it at most every hour)
       render(await DASH.getJSON(`data/letterboxd.json?t=${Math.floor(Date.now() / 900000)}`));
     } catch (e) {
+      if (DASH.keepOnError(e, body)) return console.warn('[letterboxd]', e);
       body.replaceChildren(DASH.problem('Letterboxd data couldn\'t load. The GitHub Action makes it every hour (see README).', 'Try again', load));
       console.warn('[letterboxd]', e);
     }

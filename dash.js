@@ -112,6 +112,13 @@ window.DASH = (() => {
   // "Link agenda" button for tiles that need Google Calendar
   const connectGoogle = () => (window.DASH_GOOGLE ? window.DASH_GOOGLE.connect() : document.getElementById('cal-connect') && document.getElementById('cal-connect').click());
 
+  // A connection hiccup (after sleep, wifi gone, a service briefly down) must not wipe a tile that already shows
+  // something: keep it, the next round (every / dash:wake) refreshes it. With nothing to show yet, the message appears.
+  const transient = (e) => !!e && (e.name === 'AbortError' || /fetch|networkerror|load failed|^HTTP (429|5\d\d)/i.test(e.message || ''));
+  function keepOnError(e, body) {
+    return transient(e) && !!body.firstElementChild && !body.querySelector(':scope > .w-problem, :scope > .w-empty, :scope > .w-note:only-child');
+  }
+
   // Start a tile. fn(card, body, guard) may be async; guard(fn) protects later callbacks (timers, events).
   function widget(id, fn) {
     const card = document.getElementById(id);
@@ -120,6 +127,7 @@ window.DASH = (() => {
     // Failed: a short message with a button, instead of an empty tile
     const fail = (e) => {
       console.error(`[${id}]`, e);
+      if (keepOnError(e, body)) return;
       body.replaceChildren(problem('This tile couldn\'t load. It will try again later.', 'Reload now', () => location.reload()));
     };
     const guard = (f) => (...args) => {
@@ -384,5 +392,5 @@ window.DASH = (() => {
     return { dialog, head, body: content, open: () => dialog.showModal(), close: () => dialog.close() };
   }
 
-  return { VERSION, DEMO, MINI, boot, loadAll, problem, connectGoogle, coverTint, tint, tintFront, h, store, getJSON, widget, every, onCalendar, HOME, radar, RAIN_MIN, alert, allAlerts, isAH, startOfDay, addDays, startOfWeek, fmtTime, fmtWeekday, fmtDay, dec, img, panel };
+  return { VERSION, DEMO, MINI, boot, loadAll, problem, keepOnError, connectGoogle, coverTint, tint, tintFront, h, store, getJSON, widget, every, onCalendar, HOME, radar, RAIN_MIN, alert, allAlerts, isAH, startOfDay, addDays, startOfWeek, fmtTime, fmtWeekday, fmtDay, dec, img, panel };
 })();

@@ -170,6 +170,7 @@ DASH.widget('w-health', (card, body, guard) => {
       render(await fetchAll());
     } catch (e) {
       if (e.auth) return message('Access to your health data has expired.', 'Refresh', () => G.connectHealth());
+      if (DASH.keepOnError(e, body)) return console.warn('[health]', e);
       // Show Google's own error: helps with setting up (API off, app not linked, ...)
       message(`Google Health returned an error: ${e.message} (README, step 9)`, 'Link again', () => G.connectHealth());
       console.warn('[health]', e);

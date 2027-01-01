@@ -47,6 +47,7 @@ DASH.widget('w-friends', (card, body, guard) => {
       render();
     } catch (e) {
       console.warn('[friends]', e);
+      if (DASH.keepOnError(e, body)) return;
       body.replaceChildren(DASH.problem('Friends data couldn\'t load. The GitHub Action makes it every hour.', 'Try again', load));
     }
   });

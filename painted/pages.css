@@ -824,3 +824,15 @@ html.painted.tall-mode #w-memory .mm-stats:has(.mm-stat:nth-child(4)) .mm-stat {
 html.painted.tall-mode #w-memory .mm-stats:has(.mm-stat:nth-child(4)) .mm-stat b { flex: none; }
 html.painted.tall-mode #w-memory .mm-stats:has(.mm-stat:nth-child(4)) .mm-stat .mm-label { min-width: 0; overflow: hidden; text-overflow: clip; }
 html.painted.tall-mode #w-memory .mm-stats:has(.mm-stat:nth-child(4)) .mm-stat:not([data-k="pc"]) .mm-label { display: none; }
+
+/* A tile that couldn't load, on the painted sky: white words and button stay readable (1.30.1) */
+html.painted .desk-weather .w-problem p { color: #fff; }
+html.painted :is(.desk-weather, #w-f1) .w-problem .w-btn { background: #0006; border-color: #fff9; color: #fff; box-shadow: none; }
+/* Canvas and notifications in the row: the button under the list isn't cut off (1.30.1) */
+html.painted.tall-mode .tall-auto .cv-list { gap: 3px; margin-top: 0; }
+html.painted.tall-mode .tall-auto :is(.cv-more, .al-more) { margin-bottom: 4px; }
+html.painted.tall-mode .tall-auto #w-alerts .al-item { padding-top: 5px; padding-bottom: 5px; }
+/* The Data and Shop pages get the keyboard focus by themselves: no orange ring around the whole page (1.30.1) */
+html.painted :is(.md-page, .feeds-page):focus-visible { outline: none; }
+/* Long course names in a narrow column break at a syllable (1.30.1) */
+html.painted .dx-school b { hyphens: auto; }
