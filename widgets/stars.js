@@ -4,6 +4,9 @@
 // "Predict a film" opens the real Sterrenvoorspeller popup in a panel.
 // With Sterrenvoorspeller 0.2.2+ in Firefox the extension sends your updated watchlist here,
 // and since 0.3.1 also the films you've watched (those drop out of the ranking).
+// Since 1.33.0: the server bridge writes the films on the home server to the Supabase row `_server.films`
+// ({ at, items: [{ tmdb, title, year, minutes }] }). Such a film gets "On your server", wins a tie in the
+// prediction, and "On the server" shows only those. No row, or older than 2 days: none of this.
 DASH.widget('w-stars', async (card, body, guard) => {
   const { h, store, dec, img } = DASH;
   const KEY = 'lbv:wl';
@@ -11,6 +14,10 @@ DASH.widget('w-stars', async (card, body, guard) => {
   const POSTERS = 'tmdb.posters';
   const TMDB_KEY = (window.DASHBOARD_CONFIG || {}).tmdbApiKey || '';
   const BASE = 'sterrenvoorspeller/';
+  const SERVER_ROW = '_server.films';
+  const SERVER_OLD = 2 * 86400000;
+  const ONLY = 'film.onServer';   // the "On the server" choice, per device
+  let server = null;              // the row as read
 
   const loadScript = (src) => new Promise((res, rej) => {
     const s = document.createElement('script');
@@ -30,10 +37,38 @@ DASH.widget('w-stars', async (card, body, guard) => {
     loeka: f.loeka, marijn: f.marijn == null ? null : f.marijn, regie: f.regisseur,
   }).value;
 
-  function topFilms(n) {
-    return watchlist().filter((f) => f.crowd != null).map((f) => ({ ...f, p: predict(f) })).sort((a, b) => b.p - a.p).slice(0, n);
+  // only = just the films on the server (the "On the server" choice)
+  function topFilms(n, only) {
+    const here = onServer();
+    const shown = (v) => Math.round(v * 100);   // the prediction as you see it: equal there = a tie
+    return watchlist().filter((f) => f.crowd != null).map((f) => ({ ...f, p: predict(f), here: !!here && here(f) }))
+      .filter((f) => !only || f.here)
+      .sort((a, b) => (here && (shown(b.p) - shown(a.p) || b.here - a.here)) || b.p - a.p)
+      .slice(0, n);
   }
   const topFilm = () => topFilms(1)[0];
+
+  // null when there's no usable row; else a test "is this watchlist film on the server?"
+  function onServer() {
+    if (!server || !Array.isArray(server.items) || !(Date.now() - Date.parse(server.at) < SERVER_OLD)) return null;
+    const ids = new Set(server.items.map((m) => String(m.tmdb)));
+    return (f) => {
+      const id = f.tmdb || f.tmdbId;
+      if (id && ids.has(String(id))) return true;
+      const title = norm(f.film);
+      return !!title && server.items.some((m) => norm(m.title) === title && (!f.jaar || !m.year || Math.abs(Number(f.jaar) - m.year) <= 1));
+    };
+  }
+  const onlyServer = () => !!onServer() && !!store.get(ONLY);
+  const badge = () => h('span', 'film-server', 'On your server');
+  function addServerChoice(actions) {
+    if (!onServer()) return;
+    const b = h('button', 'w-btn ghost film-only', 'On the server');
+    b.setAttribute('aria-pressed', String(onlyServer()));
+    b.onclick = () => { store.set(ONLY, !onlyServer()); render(); };
+    actions.classList.add('has-server');
+    actions.append(b);
+  }
 
   // For other tiles (Friends, cinema): your predicted rating for a film on your watchlist, or null
   const norm = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '');
@@ -82,18 +117,19 @@ DASH.widget('w-stars', async (card, body, guard) => {
   }
 
   function renderTop3() {
-    const films = topFilms(3);
+    const films = topFilms(3, onlyServer());
     const row = h('div', 'film3');
     films.forEach((f, k) => {
       const a = h('a', 'film3-item');
       a.href = `https://letterboxd.com/film/${f.slug}/`;
       a.target = '_blank';
       a.rel = 'noopener';
-      a.title = `${f.film}${f.jaar ? ` (${f.jaar})` : ''} · predicted ${dec(f.p, 2)}`;
+      a.title = `${f.film}${f.jaar ? ` (${f.jaar})` : ''} · predicted ${dec(f.p, 2)}${f.here ? ' · on your server' : ''}`;
       const pbox = img(null, 'film-poster', f.film);
       pbox.append(h('span', 'film-score', dec(f.p, 1)), h('span', 'film3-rank', String(k + 1)));
       const txt = h('div', 'film3-txt');
       txt.append(h('b', null, f.film), h('span', 'w-sub', [f.jaar, `predicted ${dec(f.p, 2)}`].filter(Boolean).join(' · ')), h('span', 'film-stars', stars(f.p)));
+      if (f.here) txt.append(badge());
       a.append(pbox, txt);
       row.append(a);
       addPoster(f, pbox);
@@ -102,6 +138,7 @@ DASH.widget('w-stars', async (card, body, guard) => {
     const more = h('button', 'w-btn ghost', 'Predict a film');
     more.onclick = openPanel;
     actions.append(more);
+    addServerChoice(actions);
     body.replaceChildren(row, actions);
     addCinema();
   }
@@ -189,10 +226,17 @@ DASH.widget('w-stars', async (card, body, guard) => {
   }
 
   async function render() {
-    if (wide() && topFilms(3).length) return renderTop3();
-    const f = topFilm();
+    const only = onlyServer();
+    if (wide() && topFilms(3, only).length) return renderTop3();
+    const f = topFilms(1, only)[0];
     if (!f) {
-      body.replaceChildren(h('p', 'w-note', 'No films found in your watchlist.'));
+      const note = h('p', 'w-note', only ? 'No film from your watchlist is on your server yet.' : 'No films found in your watchlist.');
+      const actions = h('div', 'film-actions film3-actions');
+      const more = h('button', 'w-btn ghost', 'Predict a film');
+      more.onclick = openPanel;
+      actions.append(more);
+      addServerChoice(actions);
+      body.replaceChildren(note, actions);
       return;
     }
     const url = `https://letterboxd.com/film/${f.slug}/`;
@@ -206,6 +250,7 @@ DASH.widget('w-stars', async (card, body, guard) => {
       h('div', 'film-stars', stars(f.p)),
       h('div', 'w-sub', `predicted ${dec(f.p, 2)} · crowd ${dec(f.crowd, 2)}`),
     );
+    if (f.here) info.append(badge());
     const actions = h('div', 'film-actions');
     const lb = h('a', 'w-btn lb', 'Letterboxd ↗');
     lb.href = url;
@@ -214,6 +259,7 @@ DASH.widget('w-stars', async (card, body, guard) => {
     const more = h('button', 'w-btn ghost', 'Predict a film');
     more.onclick = openPanel;
     actions.append(lb, more);
+    addServerChoice(actions);
     wrap.append(pbox, info);
     body.replaceChildren(wrap, actions);
     addCinema();
@@ -241,8 +287,33 @@ DASH.widget('w-stars', async (card, body, guard) => {
   }));
   window.postMessage({ type: 'sterrenvoorspeller:request' }, location.origin);
 
+  // Made-up server list for ?demo: a few films of the watchlist
+  function demoServer() {
+    const films = topFilms(7);
+    return { at: new Date().toISOString(), items: [1, 4, 6].map((i) => films[i]).filter(Boolean).map((f) => ({ tmdb: null, title: f.film, year: Number(f.jaar) || null, minutes: 100 })) };
+  }
+  let serverMark = 'null';
+  const loadServer = guard(async () => {
+    const S = window.DASH_SB;
+    if (DASH.DEMO) server = server || demoServer();
+    else if (S && S.linked()) {
+      try {
+        const row = await S.flag(SERVER_ROW);
+        server = row && row.at ? row : null;
+      } catch (e) { S.fail(e); }   // keep what was there; it stops counting after 2 days
+    } else server = null;
+    const here = onServer();
+    const mark = JSON.stringify(here ? server.items : null);
+    if (mark === serverMark) return;   // nothing new: don't redraw
+    serverMark = mark;
+    await render();
+  });
+  window.addEventListener('dash:sb-linked', loadServer);
+
   share();
   await render();
+  loadServer();
+  DASH.every(3600 * 1000, loadServer);
   loadCinema();
   DASH.every(3 * 3600 * 1000, loadCinema);
 });

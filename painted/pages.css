@@ -836,3 +836,12 @@ html.painted.tall-mode .tall-auto #w-alerts .al-item { padding-top: 5px; padding
 html.painted :is(.md-page, .feeds-page):focus-visible { outline: none; }
 /* Long course names in a narrow column break at a syllable (1.30.1) */
 html.painted .dx-school b { hyphens: auto; }
+
+/* Film tile with the "On the server" choice (1.33.0): one button more in the rows above */
+html.painted .film-server { color: var(--ink, inherit); border-color: var(--bd); background: var(--well); }
+html.painted .film-actions.has-server:has(> .cine) { grid-template-columns: auto auto auto minmax(0, 1fr); }
+html.painted.tall-mode .tall .film3-actions.has-server:has(> .cine) { grid-template-columns: auto auto minmax(0, 1fr); }
+html.painted .desk #w-stars .w-body:has(.film-actions > .cine) > .film-actions.has-server { grid-template-columns: auto auto auto minmax(0, 1fr); }
+@media (max-height: 800px) { html.painted .desk #w-stars .w-body:has(.film-actions > .cine) > .film-actions.has-server { grid-template-columns: 1fr 1fr 1fr; } }
+html.painted .desk #w-stars .film-actions.has-server:not(:has(> .cine)) { gap: 3px; }
+html.painted .desk #w-stars .film-actions.has-server:not(:has(> .cine)) > .w-btn { min-height: 0; height: 32px; padding: 2px 8px; }

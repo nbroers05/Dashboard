@@ -7,6 +7,7 @@ Everything before 1.0.0 (versions 1 to 0.60.2): `docs/archive/CHANGELOG-pre-1.0.
 
 | Version | What |
 |---|---|
+| 1.33.0 | **Films on your server.** Film tonight knows which films of your watchlist are ready on the home server: they get "On your server" and come first when two predictions are equal. The new button "On the server" shows only those. Until the server has sent the list, or when it's older than two days, the tile looks as before. |
 | 1.32.2 | **Shop with the PC off.** The open Shop page asks the online copy every 30 seconds instead of every 5. When the home server keeps the shop, it says that and no longer warns that the PC is offline. |
 | 1.32.1 | **No black window at startup.** helper/start-silent.vbs starts the helper without a window (README step 8.4). A failed update of its parts no longer leaves a hidden window waiting for a key. The old Dutch helper addresses are gone. |
 | 1.32.0 | **Anime releases.** The Episodes part of the rotating tile shows what comes out today and tomorrow from your own anime app on the server (shows you're watching or plan to watch), with the LiveChart count next to it. When nothing comes out, it shows what's next. Until the server has sent the list, the part looks as before. |
