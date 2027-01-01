@@ -103,6 +103,9 @@ window.DASH_SHOP = (() => {
   }
   const itemTitle = (id) => ((S.items || []).find((i) => i.id === id) || {}).title || '';
   const pcOnline = () => source === 'pc' || (S && S.at && Date.now() - Date.parse(S.at) < 6 * 60000);
+  // When the home server keeps the shop (row version "server"), it does what you send while the PC is off; `at` is then
+  // when the PC was last heard of. Runs still wait for the PC.
+  const byServer = () => source === 'cloud' && !!S && S.version === 'server';
 
   // ---------- Loading ----------
   async function fromHelper() {
@@ -119,15 +122,26 @@ window.DASH_SHOP = (() => {
     const rows = await DASH_SB.rest('dashboard_settings?select=value&key=eq._vinted.state');
     return rows && rows[0] ? JSON.stringify(rows[0].value) : null;
   }
+  // While the page is open it asks every 5 s; Supabase only needs that every 30 s (the row changes every 2 minutes)
+  const CLOUD_EVERY = 30000;
+  let cloud = { at: 0, txt: null };
   async function load(force) {
     if (busy && !force) return;
+    busy = true;
+    try { await fetchState(force); } finally { busy = false; }
+  }
+  async function fetchState(force) {
     let txt = null, src = null;
     if (DASH.DEMO) { txt = JSON.stringify(demo()); src = 'demo'; }
     else {
       txt = await fromHelper();
       src = txt ? 'pc' : null;
       if (!txt) {
-        try { txt = await fromSupabase(); src = txt ? 'cloud' : null; } catch (e) { console.warn('[shop] supabase', e); }
+        try {
+          if (force || Date.now() - cloud.at >= CLOUD_EVERY) cloud = { at: Date.now(), txt: await fromSupabase() };
+          txt = cloud.txt;
+          src = txt ? 'cloud' : null;
+        } catch (e) { console.warn('[shop] supabase', e); }
       }
     }
     if (!txt) {
@@ -169,7 +183,7 @@ window.DASH_SHOP = (() => {
     toast('That only works on the PC.');
     return false;
   }
-  const sentMsg = (local, remote) => (source === 'pc' ? local : `${remote} The PC picks it up within a minute${pcOnline() ? '' : ' once it\'s on'}.`);
+  const sentMsg = (local, remote) => (source === 'pc' ? local : byServer() && !/^Run /.test(remote) ? `${remote} The server picks it up within a minute.` : `${remote} The PC picks it up within a minute${pcOnline() ? '' : ' once it\'s on'}.`);
 
   // ---------- Money ----------
   function money() {
@@ -201,7 +215,7 @@ window.DASH_SHOP = (() => {
       stat('To-do', String(open), open ? 'waiting on you' : 'nothing waiting');
       stat('Profit', eur(m.profit), m.revenue ? `${eur(m.revenue)} sold` : 'no sales yet', true);
     }
-    const where = source === 'demo' ? 'Demo shop (made up)' : source === 'pc' ? 'On this PC' : pcOnline() ? `PC online · synced ${ago(S.at)}` : `PC offline since ${S.at ? ago(S.at) : '?'}: what you do here waits until it's back`;
+    const where = source === 'demo' ? 'Demo shop (made up)' : source === 'pc' ? 'On this PC' : byServer() ? `Kept by the server · PC last seen ${ago(S.at)}` : pcOnline() ? `PC online · synced ${ago(S.at)}` : `PC offline since ${S.at ? ago(S.at) : '?'}: what you do here waits until it's back`;
     const acts = h('div', 'sh-actions');
     acts.append(
       button(c.paused ? '▶ Reopen shop' : '❚❚ Pause shop', c.paused ? '' : 'ghost', async () => {
@@ -221,7 +235,7 @@ window.DASH_SHOP = (() => {
     model.onchange = async () => { if (await send('model', { model: model.value })) toast(sentMsg(`Runs now use ${model.value}`, 'Model change sent.')); };
     acts.append(model, button('Settings ›', 'ghost', () => { if (window.DASH_SETTINGS) DASH_SETTINGS.open('shop'); }));
     C.status.replaceChildren(row, acts);
-    if (!DASH_LOOK.on || source !== 'pc') C.status.append(h('p', `w-sub sh-where${pcOnline() || source === 'demo' ? '' : ' bad'}`, where));
+    if (!DASH_LOOK.on || source !== 'pc') C.status.append(h('p', `w-sub sh-where${pcOnline() || source === 'demo' || byServer() ? '' : ' bad'}`, where));
   }
 
   function renderTodo() {
