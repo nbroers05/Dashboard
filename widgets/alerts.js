@@ -157,8 +157,7 @@ DASH.widget('w-alerts', (card, body, guard) => {
     try {
       const ctrl = new AbortController();
       const timer = setTimeout(() => ctrl.abort(), 4000);
-      let res = await fetch(`${HELPER}/notifications`, { signal: ctrl.signal, cache: 'no-store' });
-      if (res.status === 404) res = await fetch(`${HELPER}/meldingen`, { signal: ctrl.signal, cache: 'no-store' });   // helper from before 1.7.0
+      const res = await fetch(`${HELPER}/notifications`, { signal: ctrl.signal, cache: 'no-store' });
       clearTimeout(timer);
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
@@ -178,7 +177,7 @@ DASH.widget('w-alerts', (card, body, guard) => {
   async function dismissPhone(id) {
     phone = (phone || []).filter((n) => n.id !== id);
     render();
-    try { const r = await fetch(`${HELPER}/dismiss/${id}`, { method: 'POST' }); if (r.status === 404 || r.status === 403) await fetch(`${HELPER}/weg/${id}`, { method: 'POST' }); } catch {}
+    try { await fetch(`${HELPER}/dismiss/${id}`, { method: 'POST' }); } catch {}
   }
 
   window.addEventListener('dash:alerts', guard(render));

@@ -9,7 +9,7 @@ if not exist ".venv\Scripts\pythonw.exe" (
   python -m venv .venv || (echo Python not found. Install Python from python.org or the Microsoft Store. & pause & exit /b 1)
 )
 rem Update every time: new parts (e.g. media) are added automatically this way; if everything is already there, this is quick
-".venv\Scripts\python.exe" -m pip install --quiet --disable-pip-version-check -r requirements.txt || (echo Installing failed. & pause & exit /b 1)
+".venv\Scripts\python.exe" -m pip install --quiet --disable-pip-version-check -r requirements.txt || (echo Installing failed, starting with what is already there. & timeout /t 10 >nul)
 start "" ".venv\Scripts\pythonw.exe" server.py
 echo Helper started.
 if not exist "tokens.json" (

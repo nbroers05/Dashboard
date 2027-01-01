@@ -7,6 +7,7 @@ Everything before 1.0.0 (versions 1 to 0.60.2): `docs/archive/CHANGELOG-pre-1.0.
 
 | Version | What |
 |---|---|
+| 1.32.1 | **No black window at startup.** helper/start-hidden.vbs starts the helper without a window (README step 8.4). A failed update of its parts no longer leaves a hidden window waiting for a key. The old Dutch helper addresses are gone. |
 | 1.32.0 | **Anime releases.** The Episodes part of the rotating tile shows what comes out today and tomorrow from your own anime app on the server (shows you're watching or plan to watch), with the LiveChart count next to it. When nothing comes out, it shows what's next. Until the server has sent the list, the part looks as before. |
 | 1.31.0 | **Server part.** When the server hasn't reported for an hour it says so in a bar across the part, with how long and from when the numbers are. It also shows up to three downloads of the TV stack (or that nothing is downloading) and tips or new series other server programs send along. |
 | 1.30.1 | **Small repairs.** A connection hiccup no longer wipes a tile that already shows something. Formula 1 retries after 5 minutes when it had nothing yet. In the morning the failed weather tile is readable again. The buttons under Canvas and Notifications aren't cut off, the Data page has no orange line any more, and the Shop sentence no longer runs under the walker. |

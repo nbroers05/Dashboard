@@ -139,7 +139,9 @@ def start_run(model, remote=False):
         subprocess.Popen(["wt", "-w", "new", "--title", "Vinted shop run", "-d", str(PROJECT), *ps],
                          creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
     except OSError:
-        subprocess.Popen(["cmd", "/c", "start", "Vinted shop run", *ps], cwd=str(PROJECT))
+        # No window of its own for cmd: only the run's window opens, nothing flashes first
+        subprocess.Popen(["cmd", "/c", "start", "Vinted shop run", *ps], cwd=str(PROJECT),
+                         creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
 
 
 def open_link(url):

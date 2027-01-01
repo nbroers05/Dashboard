@@ -12,8 +12,7 @@ from that memory. The daily task of the private repo dashboard-data counts the n
 Since dashboard 1.17.0 it also runs the Vinted shop (shop.py): /shop/state, /shop/photo/<path>, POST /shop/<action>,
 and the shop's Supabase sync in the background.
 
-Endpoints: /notifications, /dismiss/<id>, /link (Google and Spotify linking page). The old Dutch names /meldingen,
-/weg/<id> and /koppel still work as aliases for one version (dashboard 1.7.x); remove them after that.
+Endpoints: /notifications, /dismiss/<id>, /link (Google and Spotify linking page).
 /oauth and /spotify-oauth keep their names: they are registered redirect URIs.
 """
 
@@ -216,11 +215,6 @@ a.k{{display:inline-block;margin:6px 8px 6px 0;padding:12px 20px;border-radius:9
     def do_GET(self):
         path, _, query = self.path.partition("?")
         params = dict(urllib.parse.parse_qsl(query))
-        # Old Dutch paths (before dashboard 1.7.1): same pages for one version
-        if path == "/koppel" or path.startswith("/koppel/"):
-            path = "/link" + path[len("/koppel"):]
-        if path == "/meldingen":
-            path = "/notifications"
         if path == "/link":
             return self.link_page()
         if path == "/vault" and self.headers.get("Origin") in ALLOWED:
@@ -305,7 +299,7 @@ a.k{{display:inline-block;margin:6px 8px 6px 0;padding:12px 20px;border-radius:9
             if not shop.available():
                 return self.reply(404, {"error": f"No shop folder at {shop.ROOT}"})
             return self.reply(200, shop.state())
-        if path in ("/wishes", "/wensen"):
+        if path == "/wishes":
             # Wish list (WISHES.md next to the repos), read-only and only for the dashboard
             if self.headers.get("Origin") not in ALLOWED:
                 return self.reply(403, {"error": "not allowed"})
@@ -377,8 +371,8 @@ a.k{{display:inline-block;margin:6px 8px 6px 0;padding:12px 20px;border-radius:9
                 return self.reply(200, {"ok": bool(ok)})
             except (KeyError, ValueError) as e:
                 return self.reply(404, {"error": str(e)})
-        # /dismiss/123 (old: /weg/123): remove a notification (also from the Windows notification center)
-        if not (self.path.startswith("/dismiss/") or self.path.startswith("/weg/")) or self.headers.get("Origin") not in ALLOWED:
+        # /dismiss/123: remove a notification (also from the Windows notification center)
+        if not self.path.startswith("/dismiss/") or self.headers.get("Origin") not in ALLOWED:
             return self.reply(403, {"error": "not allowed"})
         try:
             with notif_lock:
