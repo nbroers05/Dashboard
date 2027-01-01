@@ -69,10 +69,10 @@ The Action "Dashboard data" runs every hour and writes `data/*.json` (Letterboxd
 
 A small program on your PC passes on what a website can't reach itself: phone notifications (via Phone Link), what's playing (YouTube, VLC…), fresh Google tokens every hour, your wish list, and saving the login bundle. Only the dashboard may talk to it.
 
-1. Open the folder `dashboard\helper` and double-click **start.bat**. The first time it installs what it needs. After that it runs invisibly (**start-hidden.vbs** does the same without showing the black window).
+1. Open the folder `dashboard\helper` and double-click **start.bat**. The first time it installs what it needs. After that it runs invisibly (**start-silent.vbs** does the same without showing the black window).
 2. If Windows asks for access to notifications: **Settings** → **Privacy & security** → **Notifications** → allow apps access.
 3. Linking Google and Spotify: open `http://127.0.0.1:8765/link` and click the link buttons. For Spotify, paste the Client Secret (Spotify app → **Settings** → **View client secret**) first.
-4. Start with Windows: **Windows key + R** → `shell:startup` → Enter. Right-click **start-hidden.vbs** → **Create shortcut** and drag the shortcut into that folder. Remove an older shortcut to **start.bat** from there, otherwise a black window still shows at startup.
+4. Start with Windows: **Windows key + R** → `shell:startup` → Enter. Right-click **start-silent.vbs** → **Create shortcut** and drag the shortcut into that folder. Remove an older shortcut to **start.bat** from there, otherwise a black window still shows at startup.
 
 After the helper is updated: double-click **start.bat** again (it stops the old one first).
 Stop it: Task Manager → **pythonw** → **End task**. Revoke Google access at myaccount.google.com/permissions and delete `helper\tokens.json`.

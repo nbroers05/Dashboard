@@ -12,3 +12,5 @@ helper/meldingen-log.csv
 .obsidian/
 wensen/
 wishes/
+# the copy of start-silent.vbs that was put on the PC by hand on 01-01-2027
+helper/start-hidden.vbs
