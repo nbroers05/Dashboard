@@ -2,6 +2,17 @@
  "user": "nbroers05",
  "logs": [
   {
+   "title": "Kamikaze Girls",
+   "year": 2004,
+   "rating": 4.5,
+   "watched": "2027-01-01",
+   "rewatch": false,
+   "liked": false,
+   "link": "https://letterboxd.com/nbroers05/film/kamikaze-girls/",
+   "tmdbId": "26275",
+   "poster": "https://image.tmdb.org/t/p/w342/7Ltjksp85LxXa3tuhn7UCBV4c8q.jpg"
+  },
+  {
    "title": "Dune: Part Three",
    "year": 2026,
    "rating": 4.0,
@@ -99,17 +110,6 @@
    "link": "https://letterboxd.com/nbroers05/film/clueless/",
    "tmdbId": "9603",
    "poster": "https://image.tmdb.org/t/p/w342/8AwVTcgpTnmeOs4TdTWqcFDXEsA.jpg"
-  },
-  {
-   "title": "Planet of the Apes",
-   "year": 1968,
-   "rating": 3.5,
-   "watched": "2026-09-27",
-   "rewatch": false,
-   "liked": false,
-   "link": "https://letterboxd.com/nbroers05/film/planet-of-the-apes/",
-   "tmdbId": "871",
-   "poster": "https://image.tmdb.org/t/p/w342/2r9iKnlSYEk4daQadsXfcjHfIjQ.jpg"
   }
  ]
 }
